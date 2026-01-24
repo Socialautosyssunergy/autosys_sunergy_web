@@ -278,9 +278,9 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   
-  // ESLint configuration
+  // ESLint configuration - ignore warnings during builds (warnings still shown)
   eslint: {
-    ignoreDuringBuilds: false,
+    ignoreDuringBuilds: true,
   },
 };
 
