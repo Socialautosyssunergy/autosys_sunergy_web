@@ -188,7 +188,7 @@ const Footer = () => {
             <motion.div variants={itemVariants}>
               <div className="text-center mb-2">
                 <div className="flex justify-center mb-4">
-                  <div className="h-16 w-48 relative bg-white rounded-lg p-2">
+                  <div className="h-24 w-24 relative bg-white rounded-xl p-2 shadow-lg">
                     <OptimizedImageComponent 
                       src="/Autosys_sunergy_logo_v2.jpg" 
                       alt={companyProfile.name}
@@ -351,7 +351,7 @@ const Footer = () => {
             {/* Desktop Company Info */}
             <motion.div variants={itemVariants} className="lg:col-span-1">
               <div className="mb-6">
-                <div className="h-20 w-56 relative bg-white rounded-xl p-2 shadow-lg">
+                <div className="h-28 w-28 relative bg-white rounded-xl p-2 shadow-lg">
                   <OptimizedImageComponent 
                     src="/Autosys_sunergy_logo_v2.jpg" 
                     alt={companyProfile.name}
