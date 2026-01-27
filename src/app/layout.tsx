@@ -63,10 +63,10 @@ export const metadata: Metadata = {
   ),
   icons: {
     icon: [
-      { url: '/Autosys_sunergy_logo.jpg', type: 'image/jpeg' },
+      { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },
     ],
     apple: [
-      { url: '/Autosys_sunergy_logo.jpg', type: 'image/jpeg' },
+      { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },
     ],
   },
 };

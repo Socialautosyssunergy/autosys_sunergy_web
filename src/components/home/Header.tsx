@@ -88,7 +88,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                 : 'bg-white border-white/50 shadow-lg'
             }`}>
               <OptimizedImageComponent 
-                src="/Autosys_sunergy_logo.jpg" 
+                src="/Autosys_sunergy_logo_v2.jpg" 
                 alt="Autosys Sunergy Logo" 
                 fill={true}
                 priority={true} 

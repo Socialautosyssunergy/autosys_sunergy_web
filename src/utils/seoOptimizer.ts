@@ -141,7 +141,7 @@ export class SEOOptimizer {
       '@type': 'Organization',
       name: 'Autosys Sunergy',
       url: this.baseUrl,
-      logo: `${this.baseUrl}/Autosys_sunergy_logo.jpg`,
+      logo: `${this.baseUrl}/Autosys_sunergy_logo_v2.jpg`,
       sameAs: [
         'https://www.facebook.com/autosyssunergy',
         'https://www.linkedin.com/company/autosyssunergy',

@@ -99,7 +99,7 @@ export default async function BlogPage() {
       url: 'https://autosynsunergy.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://autosynsunergy.com/Autosys_sunergy_logo.jpg'
+        url: 'https://autosynsunergy.com/Autosys_sunergy_logo_v2.jpg'
       }
     },
     mainEntity: {

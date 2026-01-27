@@ -189,7 +189,7 @@ export default function UniquePage() {
       subtitle: "Platinum Recognition for Industry Leadership",
       description: "Dual Platinum awards for 'Best Solar EPC Company' and 'Maximum Rooftop Capacity Achievement' by Madhya Pradesh Government, setting industry benchmarks.",
       icon: "🥇",
-      image: "/Autosys_sunergy_logo.jpg",
+      image: "/Autosys_sunergy_logo_v2.jpg",
       category: "Industry Recognition",
       keyBenefits: [
         "Dual Platinum awards winner",

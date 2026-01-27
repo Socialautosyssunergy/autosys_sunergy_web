@@ -190,7 +190,7 @@ const Footer = () => {
                 <div className="flex justify-center mb-4">
                   <div className="h-16 w-48 relative bg-white rounded-lg p-2">
                     <OptimizedImageComponent 
-                      src="/Autosys_sunergy_logo.jpg" 
+                      src="/Autosys_sunergy_logo_v2.jpg" 
                       alt={companyProfile.name}
                       fill={true}
                       imgClassName="object-contain"
@@ -353,7 +353,7 @@ const Footer = () => {
               <div className="mb-6">
                 <div className="h-20 w-56 relative bg-white rounded-xl p-2 shadow-lg">
                   <OptimizedImageComponent 
-                    src="/Autosys_sunergy_logo.jpg" 
+                    src="/Autosys_sunergy_logo_v2.jpg" 
                     alt={companyProfile.name}
                     fill={true}
                     imgClassName="object-contain"

@@ -37,7 +37,7 @@ export const MEDIA_CONFIG = {
 
   // Logo and images
   images: {
-    logo: '/Autosys_sunergy_logo.jpg',
+    logo: '/Autosys_sunergy_logo_v2.jpg',
     microtek_logo: '/microtek_solar_inverter_logo.png',
     novasys_logo: '/novasys_logo.png',
     sample_solar: '/sample_solar_image.jpg',

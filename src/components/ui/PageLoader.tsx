@@ -38,7 +38,7 @@ export default function PageLoader() {
         <div className={`w-24 h-24 mx-auto mb-8 rounded-xl overflow-hidden shadow-lg ${
           isDay ? 'bg-white border border-blue-200' : 'bg-slate-800 border border-slate-600'
         }`}>
-          <OptimizedImageComponent src="/Autosys_sunergy_logo.jpg" alt="Autosys Sunergy" width={100} height={100} priority={true} />
+          <OptimizedImageComponent src="/Autosys_sunergy_logo_v2.jpg" alt="Autosys Sunergy" width={100} height={100} priority={true} />
         </div>
 
         {/* Company Name */}
