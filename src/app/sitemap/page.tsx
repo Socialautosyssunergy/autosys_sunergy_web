@@ -33,10 +33,10 @@ export default function SitemapPage() {
       icon: Briefcase,
       links: [
         { name: 'All Services', href: '/services', description: 'Comprehensive solar solutions' },
-        { name: 'Residential Solar', href: '/services/residential', description: 'Home solar installations' },
-        { name: 'Commercial Solar', href: '/services/commercial', description: 'Business solar solutions' },
-        { name: 'Industrial Solar', href: '/services/industrial', description: 'Large-scale installations' },
-        { name: 'Maintenance', href: '/services/maintenance', description: 'System maintenance and support' },
+        { name: 'Residential Solar', href: '/services', description: 'Home solar installations' },
+        { name: 'Commercial Solar', href: '/services', description: 'Business solar solutions' },
+        { name: 'Industrial Solar', href: '/services', description: 'Large-scale installations' },
+        { name: 'Maintenance', href: '/services', description: 'System maintenance and support' },
       ]
     },
     {
@@ -44,10 +44,10 @@ export default function SitemapPage() {
       icon: FileText,
       links: [
         { name: 'All Products', href: '/products', description: 'Solar equipment and components' },
-        { name: 'Solar Panels', href: '/products/solar-panels', description: 'High-efficiency solar panels' },
-        { name: 'Inverters', href: '/products/inverters', description: 'Power conversion systems' },
-        { name: 'Batteries', href: '/products/batteries', description: 'Energy storage solutions' },
-        { name: 'Accessories', href: '/products/accessories', description: 'Mounting and accessories' },
+        { name: 'Solar Panels', href: '/products', description: 'High-efficiency solar panels' },
+        { name: 'Inverters', href: '/products', description: 'Power conversion systems' },
+        { name: 'Batteries', href: '/products', description: 'Energy storage solutions' },
+        { name: 'Accessories', href: '/products', description: 'Mounting and accessories' },
       ]
     },
     {
@@ -56,7 +56,7 @@ export default function SitemapPage() {
       links: [
         { name: 'Projects', href: '/projects', description: 'Our completed installations' },
         { name: 'Gallery', href: '/gallery', description: 'Photo gallery of our work' },
-        { name: 'Case Studies', href: '/projects/case-studies', description: 'Detailed project analysis' },
+        { name: 'Case Studies', href: '/projects', description: 'Detailed project analysis' },
       ]
     },
     {

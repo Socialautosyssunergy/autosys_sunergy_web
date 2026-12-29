@@ -44,9 +44,9 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: 'Email Us',
-      value: 'sales@autosyssunergy.com',
+      value: 'social@autosyssunergy.com',
       desc: 'Detailed Inquiry',
-      action: 'mailto:sales@autosyssunergy.com',
+      action: 'mailto:social@autosyssunergy.com',
       color: isDay ? 'text-blue-600' : 'text-blue-400'
     },
     {
@@ -174,7 +174,7 @@ export default function ContactPage() {
                 </h3>
                 <div className="space-y-2">
                   {[
-                    { icon: Award, text: '18+ Years Experience' },
+                    { icon: Award, text: 'Industrial & Commercial EPC' },
                     { icon: Shield, text: '25-Year Warranty' },
                     { icon: Zap, text: 'Premium Components' },
                     { icon: Headphones, text: '24/7 Support' }

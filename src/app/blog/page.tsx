@@ -25,23 +25,23 @@ export const metadata: Metadata = {
     description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates from AutoSys Sunergy.',
     images: [
       {
-        url: 'https://autosynsunergy.com/solar_services_sample_image.jpg',
+        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
         width: 1200,
         height: 630,
         alt: 'AutoSys Sunergy Solar Blog - Latest Solar Energy Insights',
       }
     ],
-    url: 'https://autosynsunergy.com/blog',
+    url: 'https://www.autosyssunergy.com/blog',
     siteName: 'AutoSys Sunergy',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Solar Energy Blog | AutoSys Sunergy',
     description: 'Expert insights on solar energy, installation guides, and industry updates.',
-    images: ['https://autosynsunergy.com/solar_services_sample_image.jpg'],
+    images: ['https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg'],
   },
   alternates: {
-    canonical: 'https://autosynsunergy.com/blog',
+    canonical: 'https://www.autosyssunergy.com/blog',
   },
   robots: {
     index: true,
@@ -92,14 +92,14 @@ export default async function BlogPage() {
     '@type': 'Blog',
     name: 'AutoSys Sunergy Solar Energy Blog',
     description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates.',
-    url: 'https://autosynsunergy.com/blog',
+    url: 'https://www.autosyssunergy.com/blog',
     publisher: {
       '@type': 'Organization',
       name: 'AutoSys Sunergy',
-      url: 'https://autosynsunergy.com',
+      url: 'https://www.autosyssunergy.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://autosynsunergy.com/Autosys_sunergy_logo_v2.jpg'
+        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg'
       }
     },
     mainEntity: {
@@ -109,7 +109,7 @@ export default async function BlogPage() {
         position: index + 1,
         headline: post.title,
         description: post.excerpt,
-        url: `https://autosynsunergy.com/blog/${post.slug.current}`,
+        url: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
         datePublished: post.publishDate,
         author: {
           '@type': 'Person',

@@ -252,56 +252,6 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
         </div>
       </section>
 
-      {/* Newsletter Subscription */}
-      <section className={`py-20 relative transition-all duration-500 ${
-        isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-      }`}>
-        <div className="w-full max-w-4xl mx-auto px-8 text-center">
-          <div className={`p-12 rounded-3xl transition-all duration-500 ${
-            isDay 
-              ? 'bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200/30' 
-              : 'bg-gradient-to-br from-blue-900/30 to-purple-900/30 border-2 border-blue-500/20'
-          } backdrop-blur-xl shadow-2xl`}>
-            <div className="text-5xl mb-6">📬</div>
-            <h3 className={`text-3xl font-black mb-4 transition-colors duration-500 ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Stay Updated with Solar Insights
-            </h3>
-            <p className={`text-lg mb-8 transition-colors duration-500 ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Get the latest articles, industry news, and exclusive insights delivered to your inbox
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className={`flex-1 px-6 py-4 rounded-xl transition-all duration-300 ${
-                  isDay 
-                    ? 'bg-white border-2 border-blue-200 text-slate-800 placeholder-slate-500 focus:border-blue-500' 
-                    : 'bg-slate-800 border-2 border-blue-500/30 text-white placeholder-slate-400 focus:border-blue-400'
-                } focus:outline-none`}
-              />
-              <button className={`px-8 py-4 rounded-xl font-bold transition-all duration-300 ${
-                isDay 
-                  ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg hover:shadow-xl' 
-                  : 'bg-gradient-to-r from-blue-400 to-purple-400 text-slate-900 shadow-lg hover:shadow-xl'
-              } transform hover:scale-105`}>
-                Subscribe
-              </button>
-            </div>
-            
-            <p className={`text-sm mt-4 ${
-              isDay ? 'text-slate-500' : 'text-slate-400'
-            }`}>
-              Join 5,000+ subscribers. No spam, unsubscribe anytime.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <Footer />
 
       {/* Global Styles */}

@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       subject: body.subject?.trim() || 'Solar Inquiry from Website',
       message: body.message?.trim() || '',
       form_type: body.form_type?.trim() || 'contact',
-      user_type: body.user_type?.trim() || 'residential',
+      user_type: body.user_type?.trim() || 'industrial',
       location: body.location?.trim() || undefined,
       system_type: body.system_type?.trim() || undefined,
       monthly_bill: body.monthly_bill?.trim() || undefined,

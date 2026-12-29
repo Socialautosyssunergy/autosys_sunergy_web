@@ -48,7 +48,7 @@ export default function CareersPage() {
       type: 'Full-time',
       experience: '2-4 years',
       salary: '₹3.5-5.5 LPA',
-      description: 'Design and oversee solar panel installations for residential and commercial projects.',
+      description: 'Design and oversee solar panel installations for commercial and industrial projects.',
       requirements: [
         'B.Tech/Diploma in Electrical/Electronics Engineering',
         'Experience in solar PV systems',
@@ -70,7 +70,7 @@ export default function CareersPage() {
       type: 'Full-time',
       experience: '1-3 years',
       salary: '₹2.5-4 LPA + Incentives',
-      description: 'Drive sales growth by promoting solar energy solutions to residential and commercial clients.',
+      description: 'Drive sales growth by promoting solar energy solutions to commercial and industrial clients.',
       requirements: [
         'Graduate in any field',
         'Excellent communication skills',
@@ -156,8 +156,8 @@ export default function CareersPage() {
   // const companyStats = [
   //   { number: '17+', label: 'Years of Excellence' },
   //   { number: '500+', label: 'Projects Completed' },
-  //   { number: '50+', label: 'Team Members' },
-  //   { number: '98%', label: 'Employee Satisfaction' }
+  //   { number: 'MP', label: 'Indore, Madhya Pradesh' },
+  //   { number: 'Growth', label: 'Learning & Field Exposure' }
   // ];
 
   return (
@@ -198,7 +198,7 @@ export default function CareersPage() {
           <p className={`text-xl max-w-3xl mx-auto leading-relaxed mb-8 ${
             theme === 'day' ? 'text-slate-600' : 'text-slate-300'
           }`}>
-            Join India&apos;s leading solar energy company and be part of the renewable energy revolution. 
+            Join an Indore-based solar EPC and distribution company and be part of the renewable energy revolution. 
             Build your career while building a sustainable future.
           </p>
 
@@ -225,10 +225,10 @@ export default function CareersPage() {
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {[
-              { number: '18+', label: 'Years of Excellence', icon: <Award className="w-4 h-4" /> },
-              { number: '50+', label: 'Team Members', icon: <Users className="w-4 h-4" /> },
-              { number: '2000+', label: 'Happy Customers', icon: <Star className="w-4 h-4" /> },
-              { number: '98%', label: 'Employee Satisfaction', icon: <Heart className="w-4 h-4" /> }
+              { number: 'EPC', label: 'Industrial & Commercial', icon: <Award className="w-4 h-4" /> },
+              { number: 'MP', label: 'Indore, Madhya Pradesh', icon: <Users className="w-4 h-4" /> },
+              { number: 'B2B', label: 'Business Clients', icon: <Star className="w-4 h-4" /> },
+              { number: 'Growth', label: 'Learning & Field Exposure', icon: <Heart className="w-4 h-4" /> }
             ].map((stat, index) => (
               <div key={index} className={`text-center p-4 rounded-lg ${
                 theme === 'day' ? 'bg-white/50 border border-blue-200' : 'bg-slate-800/50 border border-slate-600'
@@ -448,58 +448,6 @@ export default function CareersPage() {
               </div>
             </div>
           </div>
-
-          {/* Employee Testimonials */}
-          <div className="mb-16">
-            <h3 className={`text-3xl font-bold text-center mb-12 ${
-              theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-            }`}>What Our Team Says</h3>
-            
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                {
-                  name: "Priya Sharma",
-                  role: "Solar Engineer",
-                  quote: "The innovation culture here is incredible. I&apos;ve grown more in 2 years than I did in my previous 5 years elsewhere.",
-                  rating: 5
-                },
-                {
-                  name: "Rajesh Kumar",
-                  role: "Project Manager",
-                  quote: "Work-life balance is real here. Flexible hours and supportive leadership make all the difference.",
-                  rating: 5
-                },
-                {
-                  name: "Anita Patel",
-                  role: "Sales Director",
-                  quote: "Being part of India&apos;s renewable energy transformation while building my career has been incredibly fulfilling.",
-                  rating: 5
-                }
-              ].map((testimonial, index) => (
-                <div key={index} className={`p-6 rounded-xl transition-all duration-300 ${hoverEffects.scale} ${
-                  theme === 'day' ? 'bg-white border border-blue-200 shadow-md hover:shadow-lg' : 'bg-slate-800 border border-slate-600 shadow-lg hover:shadow-xl'
-                }`}>
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className={`mb-4 leading-relaxed italic text-sm ${
-                    theme === 'day' ? 'text-slate-700' : 'text-slate-300'
-                  }`}>&quot;{testimonial.quote}&quot;</p>
-                  <div>
-                    <div className={`font-semibold ${
-                      theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                    }`}>{testimonial.name}</div>
-                    <div className={`text-sm ${
-                      theme === 'day' ? 'text-blue-600' : 'text-blue-400'
-                    }`}>{testimonial.role}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* CTA Section */}
           <div className="text-center">
             <button className={`inline-flex items-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform ${hoverEffects.scale} ${

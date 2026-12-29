@@ -53,13 +53,12 @@ export const metadata: Metadata = {
         "commercial solar systems Indore",
         
         "solar power plant installation",
-        "MNRE approved solar installer",
         "Autosys Sunergy",
         "solar company Indore",
         "solar installation services MP",
         
       ],
-      ogImage: "/og-home.jpg",
+      ogImage: "/Autosys_sunergy_logo_v2.jpg",
     }),
     DEFAULT_MIDGROW_CONFIG
   ),

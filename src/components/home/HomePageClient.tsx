@@ -411,7 +411,7 @@ export default function HomePageClient() {
             ].map((service, index) => (
               <Link 
                 key={index}
-                href={`/services/${service.type.toLowerCase()}`}
+                href="/services"
                 className="relative block group"
                 aria-label={`Learn more about our ${service.type} solar services`}
                 data-aos="fade-up"
@@ -850,7 +850,7 @@ export default function HomePageClient() {
               ].map((project, index) => (
                 <Link 
                   key={index} 
-                  href={`/projects/${index + 1}`}
+                  href="/projects"
                   aria-label={`View details for project: ${project.title}`}
                   className="flex-shrink-0 w-64 block rounded-xl shadow-lg border hover:shadow-xl cursor-pointer transition-all duration-300 overflow-hidden group"
                   style={{ transitionDelay: `${index * 150}ms` }}
@@ -981,7 +981,7 @@ export default function HomePageClient() {
             ].map((project, index) => (
               <Link 
                 key={index} 
-                href={`/projects/${index + 1}`}
+                href="/projects"
                 aria-label={`View details for project: ${project.title}`}
                 className={getStaggeredAnimation('projects', index, `block rounded-xl shadow-lg border hover:shadow-xl cursor-pointer transition-all duration-300 overflow-hidden group`)}
                 style={{ transitionDelay: `${index * 150}ms` }}
@@ -1160,9 +1160,9 @@ export default function HomePageClient() {
                     { 
                       icon: <Mail className="w-5 h-5" />, 
                       title: 'Email Consultation', 
-                      value: 'info@autosysindore.com', 
+                      value: 'social@autosyssunergy.com', 
                       desc: 'Detailed project discussions',
-                      action: 'mailto:info@autosysindore.com',
+                      action: 'mailto:social@autosyssunergy.com',
                       color: 'text-blue-600'
                     },
                     { 
@@ -1297,7 +1297,7 @@ export default function HomePageClient() {
                   </a>
                   
                   <Link 
-                    href="/video-test" 
+                    href="/gallery" 
                     className="w-full px-3 lg:px-6 py-2.5 lg:py-4 rounded-lg lg:rounded-xl font-bold border lg:border-2 border-white text-white hover:bg-white/10 transition-all duration-300 flex items-center justify-center space-x-2 lg:space-x-3 group"
                   >
                     <Play className="w-4 h-4 lg:w-5 lg:h-5 group-hover:scale-110 transition-transform duration-300" />

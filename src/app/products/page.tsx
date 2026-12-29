@@ -556,7 +556,7 @@ const ProductsPage = () => {
               isDay ? 'text-slate-600' : 'text-slate-300'
             }`} data-aos="fade-up" data-aos-delay="300">
               Comprehensive range of premium solar products for dealers, installers, and system integrators. 
-              Competitive wholesale pricing with technical support and fast delivery.
+              Enquiry-based pricing with technical support for dealers and installers.
             </p>
           </div>
 
@@ -566,7 +566,7 @@ const ProductsPage = () => {
               { label: 'Products', value: `${stats.totalProducts}+`, icon: Package },
               { label: 'Brands', value: `${stats.brands}+`, icon: Award },
               { label: 'Categories', value: `${stats.categories}`, icon: Grid3X3 },
-              { label: 'Avg Rating', value: `${stats.avgRating}★`, icon: Star }
+              { label: 'Enquiry', value: 'B2B', icon: Star }
             ].map((stat, index) => (
               <div key={index} className={`text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl backdrop-blur-sm border ${
                 isDay 
@@ -776,8 +776,8 @@ const ProductsPage = () => {
         </div>
       </section>
 
-      {/* Customer Testimonials - Compact Mobile */}
-      <section className="py-8 sm:py-16 bg-gradient-to-br from-blue-50 to-blue-100">
+      {/* Customer Testimonials - only when verified reviews exist */}
+      {testimonials.length > 0 && (<section className="py-8 sm:py-16 bg-gradient-to-br from-blue-50 to-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 sm:mb-12">
             <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2 sm:mb-4`}>What Our B2B Partners Say</h2>
@@ -854,7 +854,7 @@ const ProductsPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* CTA Section - Compact Mobile */}
       <section className="py-8 sm:py-16 bg-blue-600">
@@ -863,7 +863,7 @@ const ProductsPage = () => {
             Ready to Partner with Us?
           </h2>
           <p className="text-sm sm:text-xl text-blue-100 mb-4 sm:mb-8">
-            Join hundreds of dealers and installers who trust Autosys Sunergy for their solar product needs
+            Talk to our team about dealer and installer supply for your next project
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <Link
@@ -874,11 +874,11 @@ const ProductsPage = () => {
               Contact Our Sales Team
             </Link>
             <Link
-              href="/catalog"
+              href="/contact"
               className="border-2 border-white text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
             >
               <Download className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-              Download Catalog
+              Request Catalog
             </Link>
           </div>
         </div>

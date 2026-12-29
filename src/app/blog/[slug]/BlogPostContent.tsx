@@ -62,7 +62,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
   // Share functionality
   const sharePost = async (platform: string) => {
     setIsSharing(true);
-    const url = `https://autosynsunergy.com/blog/${post.slug.current}`;
+    const url = `https://www.autosyssunergy.com/blog/${post.slug.current}`;
     const text = `${post.title} - ${post.excerpt}`;
 
     try {

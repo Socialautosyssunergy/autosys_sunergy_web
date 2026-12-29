@@ -1,11 +1,11 @@
 /**
- * Sanity CMS Integration - Blog/SEO Only
+ * Sanity CMS Integration - Blog + Site Media
  * 
  * This module provides access to Sanity CMS for blog content management.
  * 
  * ⚠️ IMPORTANT:
- * - Sanity is used EXCLUSIVELY for blog posts, categories, and authors
- * - Products, services, projects, and other business data use Supabase
+ * - Sanity: blog posts, categories, authors, siteMedia photos/videos
+ * - Products/services/projects data is static in code; demo media fallback in src/config/demoMedia.ts
  * - Do NOT add product/service schemas to Sanity
  */
 

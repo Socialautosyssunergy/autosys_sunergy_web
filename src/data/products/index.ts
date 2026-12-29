@@ -228,43 +228,7 @@ export const getProductStats = () => {
 /**
  * Get product testimonials/reviews
  */
-export const getProductTestimonials = () => {
-  return [
-    {
-      id: 1,
-      customerName: "Rajesh Kumar",
-      company: "Kumar Electronics",
-      location: "Indore, MP",
-      product: "Solar Panels & Inverters",
-      testimonial: "Excellent quality products with competitive pricing. The technical support team is very knowledgeable and responsive.",
-      rating: 5,
-      date: "2024-12-15",
-      avatar: "/api/placeholder/50/50"
-    },
-    {
-      id: 2,
-      customerName: "Priya Sharma",
-      company: "Green Energy Solutions",
-      location: "Bhopal, MP",
-      product: "Complete Solar Kit",
-      testimonial: "Fast delivery and genuine products. The mounting systems are robust and easy to install. Highly recommended for B2B purchases.",
-      rating: 5,
-      date: "2024-12-10",
-      avatar: "/api/placeholder/50/50"
-    },
-    {
-      id: 3,
-      customerName: "Amit Patel",
-      company: "Solar Tech Services",
-      location: "Jabalpur, MP",
-      product: "Lithium Batteries",
-      testimonial: "Great quality batteries with excellent warranty terms. The BMS system works perfectly and provides good protection.",
-      rating: 4,
-      date: "2024-12-05",
-      avatar: "/api/placeholder/50/50"
-    }
-  ];
-};
+export const getProductTestimonials = () => [];
 
 // ============================================================================
 // ASYNC WRAPPERS (For Compatibility with Existing Code)

@@ -225,27 +225,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/solar-panel',
-        destination: '/products/solar-panels',
+        destination: '/products',
         permanent: true,
       },
       {
         source: '/solar-inverter',
-        destination: '/products/solar-inverters',
+        destination: '/products',
         permanent: true,
       },
       {
         source: '/residential',
-        destination: '/services/residential-solar',
+        destination: 'https://www.autosyssolar.com',
         permanent: true,
       },
       {
         source: '/commercial',
-        destination: '/services/commercial-solar',
+        destination: '/services',
         permanent: true,
       },
       {
         source: '/industrial',
-        destination: '/services/industrial-solar',
+        destination: '/services',
         permanent: true,
       },
     ];
@@ -260,7 +260,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/solar-panels-:state',
-        destination: '/products/solar-panels?state=:state',
+        destination: '/products?state=:state',
       },
     ];
   },

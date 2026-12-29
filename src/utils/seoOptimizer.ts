@@ -21,7 +21,7 @@ export class SEOOptimizer {
   private static instance: SEOOptimizer;
   private baseUrl: string = 'https://www.autosyssunergy.com';
   private siteName: string = 'Autosys Sunergy';
-  private defaultImage: string = '/og-default.jpg';
+  private defaultImage: string = '/Autosys_sunergy_logo_v2.jpg';
 
   static getInstance(): SEOOptimizer {
     if (!SEOOptimizer.instance) {
@@ -45,7 +45,7 @@ export class SEOOptimizer {
       schemaType = 'Organization'
     } = config;
 
-    const fullTitle = `${title} | ${this.siteName}`;
+    const fullTitle = title.includes(this.siteName) ? title : `${title} | ${this.siteName}`;
     const canonicalUrl = canonical || this.baseUrl;
     const imageUrl = ogImage.startsWith('http') ? ogImage : `${this.baseUrl}${ogImage}`;
 
@@ -71,7 +71,7 @@ export class SEOOptimizer {
         title: fullTitle,
         description,
         url: canonicalUrl,
-        siteName: 'Midgrow Studio',
+        siteName: 'Autosys Sunergy',
         images: [
           {
             url: imageUrl,

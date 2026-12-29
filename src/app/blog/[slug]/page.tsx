@@ -47,13 +47,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.metaDescription || post.excerpt,
       images: [
         {
-          url: `https://autosynsunergy.com${post.coverImage}`,
+          url: `https://www.autosyssunergy.com${post.coverImage}`,
           width: 1200,
           height: 630,
           alt: (post.coverImage as { alt?: string })?.alt || post.title,
         }
       ],
-      url: `https://autosynsunergy.com/blog/${post.slug.current}`,
+      url: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
       siteName: 'AutoSys Sunergy',
       authors: [authorName],
       publishedTime: post.publishDate,
@@ -65,10 +65,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       card: 'summary_large_image',
       title: post.metaTitle || post.title,
       description: post.metaDescription || post.excerpt,
-      images: [`https://autosynsunergy.com${post.coverImage}`],
+      images: [`https://www.autosyssunergy.com${post.coverImage}`],
     },
     alternates: {
-      canonical: `https://autosynsunergy.com/blog/${post.slug.current}`,
+      canonical: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
     },
     robots: {
       index: true,

@@ -88,10 +88,7 @@ const Footer = () => {
     { name: 'Facebook', icon: FaFacebookF, href: companyProfile.social.facebook, color: '#1877F2' },
     { name: 'Instagram', icon: FaInstagram, href: `https://instagram.com/${companyProfile.social.instagram}`, color: '#E4405F' },
     { name: 'LinkedIn', icon: FaLinkedinIn, href: companyProfile.social.linkedin, color: '#0A66C2' },
-    { name: 'Twitter', icon: FaTwitter, href: '#', color: '#1DA1F2' },
-    { name: 'YouTube', icon: FaYoutube, href: '#', color: '#FF0000' },
-    { name: 'WhatsApp', icon: FaWhatsapp, href: `https://wa.me/91${companyProfile.contact.phone.replace(/\D/g, '')}`, color: '#25D366' },
-    { name: 'Telegram', icon: FaTelegramPlane, href: '#', color: '#0088CC' }
+    { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/918818880540', color: '#25D366' },
   ];
 
   const containerVariants = {
@@ -224,12 +221,12 @@ const Footer = () => {
                 </motion.a>
                 
                 <motion.a
-                  href="mailto:info@autosysindore.com"
+                  href="mailto:social@autosyssunergy.com"
                   className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-xs p-1 rounded footer-glass-effect border border-white/10"
                   whileHover={{ scale: 1.02 }}
                 >
                   <EnvelopeIcon className="w-3 h-3 flex-shrink-0" />
-                  <span className="truncate">info@autosysindore.com</span>
+                  <span className="truncate">social@autosyssunergy.com</span>
                 </motion.a>
               </div>
 
@@ -385,12 +382,12 @@ const Footer = () => {
                 </motion.a>
                 
                 <motion.a
-                  href="mailto:info@autosysindore.com"
+                  href="mailto:social@autosyssunergy.com"
                   className="flex items-center space-x-2 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-sm p-1"
                   whileHover={{ x: 3 }}
                 >
                   <EnvelopeIcon className="w-4 h-4 flex-shrink-0" />
-                  <span>info@autosysindore.com</span>
+                  <span>social@autosyssunergy.com</span>
                 </motion.a>
               </div>
             </motion.div>

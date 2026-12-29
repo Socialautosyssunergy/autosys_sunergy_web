@@ -52,20 +52,20 @@ export default function AboutPage() {
       description: "Autosys Sunergy was established in Indore, Madhya Pradesh, with a revolutionary vision to transform solar energy adoption across India.",
       icon: SunIcon,
       color: "from-blue-400 to-blue-600",
-      achievements: ["Company established", "First solar installations", "Team of 5 pioneers"]
+      achievements: ["Company established", "First solar installations", "Indore base"]
     },
     {
       year: "2011",
       title: "Growth & Expansion",
-      description: "Expanded operations across Madhya Pradesh, building strong foundations in residential and commercial solar markets.",
+      description: "Expanded operations across Madhya Pradesh, building strong foundations in commercial and industrial solar markets.",
       icon: ChartBarIcon,
       color: "from-green-400 to-green-600",
-      achievements: ["50+ installations", "Regional expansion", "Technology partnerships"]
+      achievements: ["Madhya Pradesh focus", "Regional expansion", "Technology partnerships"]
     },
     {
       year: "2015",
       title: "Strategic Partnerships",
-      description: "Became authorized distributor of Novasys Greenergy Panels and Mikrotek Solar Inverters, ensuring premium quality solutions.",
+      description: "Became authorized distributor of Novasys Greenergy Panels and Microtek Solar Inverters, ensuring premium quality solutions.",
       icon: BuildingOfficeIcon,
       color: "from-purple-400 to-purple-600",
       achievements: ["Authorized partnerships", "Premium product portfolio", "Quality certifications"]
@@ -73,26 +73,26 @@ export default function AboutPage() {
     {
       year: "2019",
       title: "Market Leadership",
-      description: "Established as a leading solar EPC company with innovative mounting structures and comprehensive service offerings.",
+      description: "Built solar EPC capability with mounting structures and comprehensive service offerings.",
       icon: TrophyIcon,
       color: "from-amber-400 to-amber-600",
-      achievements: ["500+ customers", "Industrial projects", "Innovation leadership"]
+      achievements: ["Commercial projects", "Industrial projects", "Innovation leadership"]
     },
     {
       year: "2023",
       title: "Excellence Recognition",
-      description: "Achieved maximum rooftop solar capacity recognition and state-level awards for outstanding performance and innovation.",
+      description: "Expanded industrial rooftop work with mounting structures and comprehensive service offerings.",
       icon: SparklesIcon,
       color: "from-red-400 to-red-600",
-      achievements: ["State recognition", "1000+ kW capacity", "Multiple awards"]
+      achievements: ["Industrial focus", "Structure fabrication", "O&M support"]
     },
     {
       year: "2024",
-      title: "Platinum Achievements",
-      description: "Won dual Platinum awards for Solar EPC Company and System Integrator of the Year, cementing industry leadership.",
+      title: "Industrial Focus",
+      description: "Autosys Sunergy Pvt. Ltd. focuses on commercial and industrial solar EPC, distribution and maintenance.",
       icon: CheckBadgeIcon,
       color: "from-indigo-400 to-indigo-600",
-      achievements: ["Platinum awards", "2000+ customers", "5.4 MW projects"]
+      achievements: ["Industrial EPC", "Trading & distribution", "AMC support"]
     }
   ];
 

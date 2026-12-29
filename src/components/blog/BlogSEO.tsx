@@ -42,18 +42,18 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       worksFor: {
         '@type': 'Organization',
         name: 'AutoSys Sunergy',
-        url: 'https://autosynsunergy.com',
+        url: 'https://www.autosyssunergy.com',
         description: 'Leading solar energy solutions provider in Madhya Pradesh, India'
       }
     },
     publisher: {
       '@type': 'Organization',
       name: 'AutoSys Sunergy',
-      url: 'https://autosynsunergy.com',
+      url: 'https://www.autosyssunergy.com',
       description: 'Premier solar energy installation and consulting company',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://autosynsunergy.com/Autosys_sunergy_logo_v2.jpg',
+        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
         width: 300,
         height: 150
       },
@@ -97,10 +97,10 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
   const organizationData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://autosynsunergy.com/#organization',
+    '@id': 'https://www.autosyssunergy.com/#organization',
     name: 'AutoSys Sunergy',
-    url: 'https://autosynsunergy.com',
-    logo: 'https://autosynsunergy.com/Autosys_sunergy_logo_v2.jpg',
+    url: 'https://www.autosyssunergy.com',
+    logo: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
     description: 'Leading provider of solar energy solutions in Madhya Pradesh, India',
     address: {
       '@type': 'PostalAddress',
@@ -133,19 +133,19 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://autosynsunergy.com'
+        item: 'https://www.autosyssunergy.com'
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: 'https://autosynsunergy.com/blog'
+        item: 'https://www.autosyssunergy.com/blog'
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: post.category.name,
-        item: `https://autosynsunergy.com/blog?category=${post.category.slug.current}`
+        item: `https://www.autosyssunergy.com/blog?category=${post.category.slug.current}`
       },
       {
         '@type': 'ListItem',

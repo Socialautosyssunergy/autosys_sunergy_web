@@ -1500,7 +1500,7 @@ export default function ProductDetailPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center">
               <a
-                href="tel:+917415100300"
+                href="tel:+918818880540"
                 className="bg-white text-blue-600 px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center text-sm md:text-base"
               >
                 <Phone className="w-4 h-4 md:w-5 md:h-5 mr-2" />
@@ -1508,7 +1508,7 @@ export default function ProductDetailPage() {
                 <span className="font-medium">+91 8818880540</span>
               </a>
               <a
-                href="mailto:sales@autosyssunergy.com"
+                href="mailto:social@autosyssunergy.com"
                 className="border-2 border-white text-white px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm md:text-base"
               >
                 <Mail className="w-4 h-4 md:w-5 md:h-5 mr-2" />

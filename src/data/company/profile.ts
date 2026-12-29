@@ -1,13 +1,13 @@
 export const companyProfile = {
   name: "Autosys Sunergy",
-  tagline: "Solar Excellence Since 2007",
+  tagline: "Industrial & Commercial Solar EPC",
   founded: "2007",
   location: "Indore, Madhya Pradesh, India",
   address: "A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015",
   
   contact: {
     phone: "+91 8818880540",
-    email: "info@autosysindore.com",
+    email: "social@autosyssunergy.com",
     website: "www.autosyssunergy.com",
     alternateWebsite: "autosyssolar.com"
   },
@@ -20,14 +20,14 @@ export const companyProfile = {
   
   partnerships: [
     "Authorized Distributor of Novasys Greenergy Panels",
-    "Authorized Distributor of Mikrotek Solar Inverters"
+    "Authorized Distributor of Microtek Solar Inverters"
   ],
   
   statistics: {
-    customersServed: "2000+",
-    yearsOfExperience: "18+",
-    totalCapacityInstalled: "20+ MW",
-    awardsReceived: "7+"
+    customersServed: "B2B",
+    yearsOfExperience: "EPC",
+    totalCapacityInstalled: "Industrial",
+    awardsReceived: "MP"
   },
   
   uniqueFeatures: [
@@ -100,44 +100,7 @@ export const companyProfile = {
     }
   ],
   
-  awards: [
-    {
-      year: "2025",
-      title: "Global Solar Expo - Best Industrial Project",
-      description: "Trident Group (5.4 MW installation)",
-      category: "Industrial Excellence"
-    },
-    {
-      year: "2024",
-      title: "SolarQuarter State Leadership Awards",
-      description: "Solar EPC Company of the Year (Residential) - Platinum",
-      category: "Residential Excellence"
-    },
-    {
-      year: "2024",
-      title: "SolarQuarter State Leadership Awards",
-      description: "Solar System Integrator of the Year (Residential) - Platinum",
-      category: "System Integration"
-    },
-    {
-      year: "2023",
-      title: "State-Level Rooftop Solar Capacity Recognition",
-      description: "Maximum rooftop solar capacity (~1,000 kW) achievement",
-      category: "Capacity Achievement"
-    },
-    {
-      year: "2022",
-      title: "SolarQuarter State Leadership Awards",
-      description: "Solar Developer of the Year",
-      category: "Development Excellence"
-    },
-    {
-      year: "2022",
-      title: "SolarQuarter State Leadership Awards",
-      description: "Solar Acumen of the Year - Mr. Ravindra Sharma, Director",
-      category: "Leadership Recognition"
-    }
-  ],
+  awards: [] as Array<{year:string;title:string;description:string;category:string}>,
   
   majorProjects: [
     {
@@ -215,7 +178,7 @@ export const companyProfile = {
     {
       year: "2015",
       title: "Authorized Partnership",
-      description: "Became authorized distributor of Novasys Greenergy Panels and Mikrotek Solar Inverters.",
+      description: "Became authorized distributor of Novasys Greenergy Panels and Microtek Solar Inverters.",
       icon: "🤝"
     },
     {
@@ -250,9 +213,9 @@ export const companyProfile = {
     }
   ],
   
-  vision: "To be India's leading solar energy solutions provider, making clean energy accessible to every home and business while contributing to a sustainable future.",
+  vision: "To be India's leading solar energy solutions provider, making clean energy accessible to businesses and institutions and business while contributing to a sustainable future.",
   
-  mission: "Delivering cutting-edge solar technology solutions with unmatched quality, reliability, and customer service, while pioneering innovative approaches to renewable energy adoption across residential, commercial, and industrial sectors.",
+  mission: "Delivering cutting-edge solar technology solutions with unmatched quality, reliability, and customer service, while pioneering innovative approaches to renewable energy adoption across commercial and industrial sectors.",
   
   coreValues: [
     "Excellence in every installation",
