@@ -58,7 +58,7 @@ interface Service {
 
 export default function ServicesPage() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeUserType, setActiveUserType] = useState('homeowners');
+  const [activeUserType, setActiveUserType] = useState('industrial');
   const [sortBy, setSortBy] = useState('recommended');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
   const [isLoading, setIsLoading] = useState(true);
@@ -71,58 +71,6 @@ export default function ServicesPage() {
 
   // User type specific data with multiple video testimonials
   const userTypeVideos = {
-    homeowners: [
-      {
-        id: 1,
-        url: "https://youtu.be/jyZndDfsgEk?si=p4VPWkOqFpK9fqVx",
-        title: "Family Saves ₹15,000 Monthly",
-        customer: "Rajesh & Priya Sharma",
-        location: "Bhopal",
-        system: "5kW Residential",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["85% Bill Reduction", "2 Year ROI", "Zero Maintenance"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Complete Energy Independence",
-        customer: "Amit Verma",
-        location: "Indore",
-        system: "7kW Grid-Tied",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["100% Self Sufficient", "Net Metering", "Tax Benefits"]
-      },
-      {
-        id: 3,
-        url: "https://youtu.be/zuhMEVA8GWI",
-        title: "Best Investment Decision",
-        customer: "Sunita Agarwal",
-        location: "Jabalpur",
-        system: "3kW Hybrid",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Quick Installation", "24/7 Support", "Government Subsidy"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Smart Home Solar Integration",
-        customer: "Vikash & Neha Gupta",
-        location: "Gwalior",
-        system: "6kW Smart Grid",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Smart Monitoring", "App Control", "Future Ready"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Retirement Savings with Solar",
-        customer: "Dr. R.K. Tiwari",
-        location: "Ujjain",
-        system: "4kW Residential",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Fixed Income", "Long Term Benefits", "Peace of Mind"]
-      }
-    ],
     'small-business': [
       {
         id: 1,
@@ -173,58 +121,6 @@ export default function ServicesPage() {
         system: "10kW Commercial",
         thumbnail: "/api/placeholder/300/200",
         highlights: ["High Power Usage", "Member Benefits", "Green Branding"]
-      }
-    ],
-    society: [
-      {
-        id: 1,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Society Reduces Common Area Bills",
-        customer: "Green Valley Apartments",
-        location: "Bhopal",
-        system: "20kW Community",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Shared Benefits", "Lower Maintenance", "Property Value Boost"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "100 Families Go Solar Together",
-        customer: "Royal Gardens Society",
-        location: "Indore",
-        system: "50kW Large Community",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Bulk Installation", "Group Financing", "Collective Savings"]
-      },
-      {
-        id: 3,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Eco-Friendly Housing Project",
-        customer: "Sunrise Residency",
-        location: "Jabalpur",
-        system: "30kW Integrated",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Sustainable Living", "Modern Infrastructure", "Future Ready"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Gated Community Solar",
-        customer: "Elite Heights Society",
-        location: "Gwalior",
-        system: "35kW Premium",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Premium Housing", "Common Area Power", "Luxury Living"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Senior Citizen Housing",
-        customer: "Golden Years Society",
-        location: "Ujjain",
-        system: "18kW Community",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Senior Friendly", "Fixed Income Benefits", "Community Care"]
       }
     ],
     company: [
@@ -386,32 +282,18 @@ export default function ServicesPage() {
   };
 
   const userTypeStats = {
-    homeowners: { installations: 2000, locations: 15, satisfaction: "98%" },
     'small-business': { installations: 680, locations: 12, satisfaction: "96%" },
-    society: { installations: 420, locations: 12, satisfaction: "99%" },
     company: { installations: 185, locations: 10, satisfaction: "97%" },
     industrial: { installations: 65, locations: 4, satisfaction: "100%" },
     agriculture: { installations: 1250, locations: 10, satisfaction: "95%" }
   };
 
   const userTypeUniquePoints = {
-    homeowners: [
-      { icon: Shield, title: "25-Year Performance Warranty", desc: "Complete peace of mind with industry-leading warranty" },
-      { icon: TrendingUp, title: "90% Bill Reduction", desc: "Dramatic savings on monthly electricity costs" },
-      { icon: Award, title: "Government Subsidies", desc: "Help with subsidy applications and approvals" },
-      { icon: Target, title: "Net Metering Benefits", desc: "Earn money by selling excess power back to grid" }
-    ],
     'small-business': [
       { icon: TrendingUp, title: "Quick ROI (2-3 Years)", desc: "Fast payback period for business investments" },
       { icon: Shield, title: "Tax Benefits & Depreciation", desc: "Accelerated depreciation and tax advantages" },
       { icon: Award, title: "Green Business Certification", desc: "Enhance brand image with sustainability credentials" },
       { icon: Target, title: "Scalable Solutions", desc: "Expand system as your business grows" }
-    ],
-    society: [
-      { icon: Users, title: "Shared Investment Model", desc: "Lower individual costs through community participation" },
-      { icon: Shield, title: "Common Area Coverage", desc: "Power all society amenities with solar energy" },
-      { icon: Award, title: "Property Value Increase", desc: "Enhance society value with green infrastructure" },
-      { icon: Target, title: "Maintenance Coordination", desc: "Professional bulk maintenance services" }
     ],
     company: [
       { icon: Globe, title: "CSR & ESG Goals", desc: "Achieve corporate sustainability objectives" },
@@ -436,7 +318,7 @@ export default function ServicesPage() {
   const generalFAQs = [
     {
       question: "What is the typical payback period for solar installations?",
-      answer: "The payback period varies by user type: Homeowners typically see 4-6 years, small businesses 2-3 years, and industrial installations 3-5 years. Factors include system size, local electricity rates, and available subsidies."
+      answer: "Payback depends on your tariff, daytime consumption, plant size and generation. We calculate it from your actual electricity bill in the proposal, so you see the estimate before deciding."
     },
     {
       question: "What maintenance is required for solar systems?",
@@ -537,30 +419,31 @@ export default function ServicesPage() {
               <h1 className={`text-2xl sm:text-3xl md:text-4xl font-black mb-3 sm:mb-4 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`} data-aos="fade-up" data-aos-delay="200">
-                Solar Solutions for
+                Solar EPC for
                 <span className={`block bg-gradient-to-r ${
                   isDay 
                     ? 'from-blue-600 via-blue-500 to-blue-500' 
                     : 'from-blue-400 to-cyan-400'
                 } bg-clip-text text-transparent`}>
-                  Every Need
+                  Industry & Business
                 </span>
               </h1>
               
               <p className={`text-sm sm:text-base max-w-2xl mx-auto ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`} data-aos="fade-up" data-aos-delay="300">
-                Premium solar solutions with 17+ years expertise and 2000+ installations.
+                Industrial and commercial solar EPC, O&M and distribution from Indore, Madhya Pradesh.
               </p>
+              <p className="text-xs sm:text-sm mt-2 text-slate-500">Looking for home rooftop solar or PM Surya Ghar subsidy? Visit our sister company <a href="https://www.autosyssolar.com" className="underline font-semibold">Autosys Indore</a>.</p>
             </div>
 
             {/* Quick Stats - Compact */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8" data-aos="fade-up" data-aos-delay="400">
               {[
                 { label: 'Services', value: `${stats.totalServices}+`, icon: Grid3X3 },
-                { label: 'Projects', value: `${Math.floor(stats.totalProjects/100)*10}+`, icon: Award },
-                { label: 'Experience', value: '17+', icon: Clock },
-                { label: 'Rating', value: `${stats.averageRating.toFixed(1)}★`, icon: Star }
+                { label: 'Sectors', value: '4', icon: Award },
+                { label: 'Coverage', value: 'MP', icon: Clock },
+                { label: 'Support', value: 'AMC', icon: Star }
               ].map((stat, index) => (
                 <div key={index} className={`text-center p-3 sm:p-4 rounded-xl backdrop-blur-sm border ${
                   isDay 
@@ -608,9 +491,7 @@ export default function ServicesPage() {
                         <span className="text-[10px] sm:text-sm font-semibold">
                           {/* Ultra compact labels for mobile */}
                           <span className="block sm:hidden">
-                            {userType.id === 'homeowners' ? 'Home' :
-                             userType.id === 'small-business' ? 'Business' :
-                             userType.id === 'society' ? 'Society' :
+                            {                             userType.id === 'small-business' ? 'Business' :
                              userType.id === 'company' ? 'Corporate' :
                              userType.id === 'industrial' ? 'Industry' :
                              userType.id === 'agriculture' ? 'Agriculture' :

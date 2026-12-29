@@ -1,8 +1,6 @@
-import { Home, Building2, Factory, Users, Sprout } from 'lucide-react';
+import { Building2, Factory, Sprout } from 'lucide-react';
 import { Service, UserType } from './types';
-import { homeownersServices } from './homeowners';
 import { smallBusinessServices } from './smallBusiness';
-import { societyServices } from './society';
 import { corporateServices } from './corporate';
 import { industrialServices } from './industrial';
 import { agricultureServices } from './agriculture';
@@ -10,28 +8,12 @@ import { agricultureServices } from './agriculture';
 // User Types Configuration
 export const userTypes: UserType[] = [
   { 
-    id: 'homeowners', 
-    label: 'Homeowners', 
-    icon: Home, 
-    description: 'Residential solar solutions for homes and families',
-    features: ['Net Metering', 'Home Backup', 'Energy Savings', 'Property Value Increase'],
-    mainServices: ['home-rooftop-solar', 'home-battery-backup', 'home-hybrid-solar', 'home-off-grid-solar']
-  },
-  { 
     id: 'small-business', 
     label: 'Small Business', 
     icon: Building2, 
     description: 'Cost-effective business solutions for SMEs',
     features: ['Lower Operating Costs', 'Tax Benefits', 'Green Image', 'Quick ROI'],
     mainServices: ['business-rooftop-solar', 'business-hybrid-solar', 'business-energy-audit', 'business-financing-solutions']
-  },
-  { 
-    id: 'society', 
-    label: 'Society/Community', 
-    icon: Users, 
-    description: 'Community solar projects and shared solutions',
-    features: ['Shared Benefits', 'Lower Individual Costs', 'Community Development', 'Sustainability'],
-    mainServices: ['society-common-area-solar', 'society-individual-solar', 'society-group-purchase', 'society-community-battery']
   },
   { 
     id: 'company', 
@@ -61,9 +43,7 @@ export const userTypes: UserType[] = [
 
 // Consolidated Services Data
 export const allServices: Service[] = [
-  ...homeownersServices,
   ...smallBusinessServices,
-  ...societyServices,
   ...corporateServices,
   ...industrialServices,
   ...agricultureServices
