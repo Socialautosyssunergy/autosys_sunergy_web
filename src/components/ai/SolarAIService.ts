@@ -1,111 +1,449 @@
-// FAQ assistant for Autosys Sunergy Pvt. Ltd. (industrial/commercial only).
-// No invented prices, savings, warranties or counts. Home solar -> sister
-// company Autosys Indore (autosyssolar.com). Goal CTA: WhatsApp 8818880540.
-const WA = "WhatsApp us on +91 88188 80540";
+// Autosys Sunergy assistant engine — 100% rule/knowledge based, zero cost.
+// No paid API, no network calls: intent matching runs in the browser.
+// Scope: industrial/commercial solar EPC + trading/dealer supply.
+// Home/residential solar -> sister company Autosys Indore (autosyssolar.com).
+// Honesty rule: no invented prices, savings, warranties or counts.
+// Price is always "on request / after survey".
+import { SITE, whatsappLink } from "@/config/site";
+
+export interface AssistantAction {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface AssistantReply {
+  text: string;
+  quickReplies?: string[];
+  actions?: AssistantAction[];
+}
+
+export interface LeadData {
+  name?: string;
+  facility?: string;
+  bill?: string;
+  roof?: string;
+  city?: string;
+  phone?: string;
+}
+
+type LeadStep = "name" | "facility" | "bill" | "roof" | "city" | "phone";
+
+const LEAD_STEPS: LeadStep[] = ["name", "facility", "bill", "roof", "city", "phone"];
+
+const LEAD_PROMPTS: Record<LeadStep, AssistantReply> = {
+  name: {
+    text: "Bilkul, main aapki enquiry ready kar deta hoon. Pehle aapka naam bataiye.",
+    quickReplies: ["Cancel"],
+  },
+  facility: {
+    text: "Aapki facility kis type ki hai?",
+    quickReplies: ["Factory", "Warehouse", "Hospital", "School / College", "Commercial building", "Dealer / Installer", "Cancel"],
+  },
+  bill: {
+    text: "Monthly electricity bill approx kitna aata hai? (jaise ₹80,000 — exact na ho to andaaz chalega, ya Skip likhiye)",
+    quickReplies: ["Skip", "Cancel"],
+  },
+  roof: {
+    text: "Roof / ground area approx kitna hai solar ke liye? (jaise 10,000 sq ft, ya Skip)",
+    quickReplies: ["Skip", "Cancel"],
+  },
+  city: {
+    text: "Plant kis city mein lagna hai?",
+    quickReplies: ["Indore", "Bhopal", "Cancel"],
+  },
+  phone: {
+    text: "Last step — aapka mobile number (10 digit), taaki team aapko proposal ke liye contact kar sake.",
+    quickReplies: ["Cancel"],
+  },
+};
+
+export const MAIN_QUICK_REPLIES = [
+  "Industrial solar enquiry",
+  "Dealer / bulk supply",
+  "Price kaise decide hota hai?",
+  "Net metering",
+  "AMC / maintenance",
+  "Home solar",
+  "Contact",
+];
+
 const SISTER =
-  "Home rooftop solar and PM Surya Ghar subsidy work is handled by our sister company Autosys Indore — visit autosyssolar.com. Autosys Sunergy focuses on factories, warehouses, hospitals, schools and other businesses.";
+  "Home rooftop solar aur PM Surya Ghar subsidy ka kaam hamari sister company Autosys Indore karti hai. Autosys Sunergy factories, warehouses, hospitals, schools aur businesses ke liye hai.";
+
+const WA_ACTION: AssistantAction = {
+  label: `WhatsApp ${SITE.phoneDisplay}`,
+  href: whatsappLink("Hello Autosys Sunergy, I want an industrial/commercial solar enquiry."),
+  external: true,
+};
+const CONTACT_ACTION: AssistantAction = { label: "Enquiry form", href: "/contact" };
+const SISTER_ACTION: AssistantAction = { label: "Autosys Indore (home solar)", href: SITE.sisterCompany.url, external: true };
+const SERVICES_ACTION: AssistantAction = { label: "Services dekhein", href: "/services" };
+const PRODUCTS_ACTION: AssistantAction = { label: "Products dekhein", href: "/products" };
+
+interface Intent {
+  id: string;
+  keywords: string[];
+  reply: () => AssistantReply;
+}
+
+// Keyword matching covers English, Hinglish (Roman Hindi) and Devanagari.
+const INTENTS: Intent[] = [
+  {
+    id: "lead",
+    keywords: [
+      "enquiry", "inquiry", "quote chahiye", "quotation", "proposal chahiye", "plant lagwana", "solar lagwana",
+      "survey", "site visit", "callback", "call back", "baat karni", "industrial solar enquiry",
+      "पूछताछ", "कोटेशन", "सोलर लगवाना", "सर्वे",
+    ],
+    reply: () => ({ text: "", quickReplies: [] }), // handled by lead flow
+  },
+  {
+    id: "residential",
+    keywords: [
+      "home", "house", "residential", "ghar", "flat", "society", "pm surya", "surya ghar", "subsidy", "3kw", "3 kw",
+      "घर", "सब्सिडी", "आवासीय", "छत पर सोलर",
+    ],
+    reply: () => ({ text: SISTER, actions: [SISTER_ACTION, WA_ACTION], quickReplies: MAIN_QUICK_REPLIES }),
+  },
+  {
+    id: "dealer",
+    keywords: [
+      "dealer", "distributor", "bulk", "wholesale", "trading", "trade", "supply", "vendor", "installer",
+      "rate list", "stock", "moq", "डीलर", "थोक", "सप्लाई",
+    ],
+    reply: () => ({
+      text: "Hum dealers aur installers ko Novasys solar panels, Microtek inverters aur GI mounting structure supply karte hain. Rate aur stock quantity aur city par depend karta hai — price on request hai. Aap product, quantity aur city bataiye, ya seedha WhatsApp par rate/stock poochiye.",
+      actions: [
+        {
+          label: "WhatsApp par rate/stock poochiye",
+          href: whatsappLink("Hello Autosys Sunergy, I want dealer/bulk supply rates.\nProduct: \nQuantity: \nCity: \nI am a dealer/installer/EPC: "),
+          external: true,
+        },
+        PRODUCTS_ACTION,
+      ],
+      quickReplies: ["Industrial solar enquiry", "Products", "Contact"],
+    }),
+  },
+  {
+    id: "products",
+    keywords: [
+      "product", "panel", "novasys", "microtek", "inverter", "gi structure", "mounting structure", "battery",
+      "प्रोडक्ट", "पैनल", "इन्वर्टर",
+    ],
+    reply: () => ({
+      text: "Hamari trading range teen lines mein hai: Novasys solar panels, Microtek solar inverters aur GI mounting structure. Har product ki price on request hai kyunki rate quantity ke hisaab se banta hai. Products page par details dekhein, ya WhatsApp par product + quantity + city bhejein.",
+      actions: [PRODUCTS_ACTION, WA_ACTION],
+      quickReplies: ["Dealer / bulk supply", "Industrial solar enquiry", "Contact"],
+    }),
+  },
+  {
+    id: "price",
+    keywords: [
+      "price", "cost", "rate", "kitna lagega", "kitne ka", "kharcha", "budget", "pricing", "charge",
+      "कीमत", "दाम", "कितना लगेगा", "खर्चा", "रेट",
+    ],
+    reply: () => ({
+      text: "Plant ki price size (kW), structure type, panel/inverter selection aur net-metering scope par depend karti hai — isliye hum bina survey ke koi number nahi dete. Aap monthly bill aur roof area bata dein, team site-specific proposal banayegi. Dealer supply mein bhi price on request hai.",
+      actions: [WA_ACTION, CONTACT_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Dealer / bulk supply", "Plant size kaise decide hota hai?"],
+    }),
+  },
+  {
+    id: "sizing",
+    keywords: [
+      "size", "capacity", "kw", "kilowatt", "kitna bada", "how much", "how many panel", "load",
+      "साइज़", "कैपेसिटी", "कितना बड़ा",
+    ],
+    reply: () => ({
+      text: "Plant size teen cheezon se decide hota hai: monthly electricity bill / sanctioned load, din ke time ka consumption, aur available roof ya ground area. Ye details milte hi team sahi size suggest karke proposal deti hai.",
+      actions: [WA_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Price kaise decide hota hai?", "Net metering"],
+    }),
+  },
+  {
+    id: "process",
+    keywords: [
+      "process", "installation", "install", "setup", "kaise hota", "steps", "timeline", "kitne din", "fitting",
+      "प्रोसेस", "इंस्टॉल", "कैसे होता", "कितने दिन",
+    ],
+    reply: () => ({
+      text: "Process simple hai: 1) Bill aur site study, 2) Design aur proposal, 3) Supply aur installation, 4) DISCOM net-metering liaison, 5) Commissioning, 6) O&M/AMC support. Timeline plant size aur location ke hisaab se proposal mein confirm hoti hai.",
+      actions: [SERVICES_ACTION, WA_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Net metering", "AMC / maintenance"],
+    }),
+  },
+  {
+    id: "netmetering",
+    keywords: [
+      "net metering", "net meter", "grid", "discom", "mppkvvcl", "bijli board", "export", "surplus",
+      "नेट मीटरिंग", "बिजली बोर्ड", "ग्रिड",
+    ],
+    reply: () => ({
+      text: "Grid-connected plant mein extra bijli DISCOM ke net-metering rules ke hisaab se adjust hoti hai — rules aapki consumer category par depend karte hain. Madhya Pradesh mein application aur liaison hum EPC scope ke part ke roop mein handle karte hain.",
+      actions: [WA_ACTION, SERVICES_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Process kya hai?", "AMC / maintenance"],
+    }),
+  },
+  {
+    id: "amc",
+    keywords: [
+      "amc", "maintenance", "service", "cleaning", "repair", "o&m", "safai", "kharab", "support",
+      "मेंटेनेंस", "सफाई", "मरम्मत", "सर्विस",
+    ],
+    reply: () => ({
+      text: "AMC mein aam taur par scheduled module cleaning, generation monitoring, preventive maintenance, inverter/structure checks aur fault response shamil hota hai. Exact scope plant size aur location ke hisaab se agreement mein fix hota hai.",
+      actions: [WA_ACTION, CONTACT_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Contact", "Net metering"],
+    }),
+  },
+  {
+    id: "savings",
+    keywords: [
+      "saving", "bachat", "payback", "roi", "return", "bill kam", "benefit", "fayda",
+      "बचत", "फायदा", "बिल कम",
+    ],
+    reply: () => ({
+      text: "Saving aur payback aapke tariff, din ke consumption, plant size aur actual generation par depend karta hai. Hum aapke electricity bill se generation, saving aur payback calculate karke proposal mein dikhate hain — koi generic promise nahi karte.",
+      actions: [WA_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Price kaise decide hota hai?", "Plant size kaise decide hota hai?"],
+    }),
+  },
+  {
+    id: "hybrid",
+    keywords: [
+      "battery backup", "backup", "off grid", "off-grid", "hybrid", "power cut", "bijli jati", "storage",
+      "बैकअप", "बिजली जाती",
+    ],
+    reply: () => ({
+      text: "Standard grid-tied plant safety ke liye grid outage mein band ho jata hai. Agar backup chahiye to hybrid design battery ke saath alag se size hota hai — critical load aur backup hours ke hisaab se.",
+      actions: [WA_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Net metering", "Contact"],
+    }),
+  },
+  {
+    id: "warranty",
+    keywords: ["warranty", "guarantee", "lifespan", "life", "वारंटी", "गारंटी"],
+    reply: () => ({
+      text: "Panel/inverter par manufacturer warranty datasheet aur warranty card ke hisaab se milti hai, jo order ke saath diya jata hai. Workmanship aur AMC terms aapke signed proposal/agreement mein clearly likhe hote hain.",
+      actions: [WA_ACTION],
+      quickReplies: ["Industrial solar enquiry", "AMC / maintenance", "Contact"],
+    }),
+  },
+  {
+    id: "services",
+    keywords: [
+      "service", "services", "kya karte", "what do you do", "epc", "factory", "warehouse", "hospital", "school",
+      "सर्विस", "फैक्ट्री", "गोदाम",
+    ],
+    reply: () => ({
+      text: "Autosys Sunergy factories, warehouses, hospitals, schools aur commercial buildings ke liye industrial/commercial solar EPC karta hai — survey se commissioning aur AMC tak. Saath mein dealers ko panels, inverters aur structure ki supply bhi hai.",
+      actions: [SERVICES_ACTION, PRODUCTS_ACTION, WA_ACTION],
+      quickReplies: MAIN_QUICK_REPLIES,
+    }),
+  },
+  {
+    id: "about",
+    keywords: ["company", "about", "autosys", "kaun ho", "who are you", "कंपनी", "कौन हो"],
+    reply: () => ({
+      text: `${SITE.legalName}, ${SITE.address}. Hum Madhya Pradesh mein industrial/commercial solar plants banate hain aur solar panels/inverters distribute karte hain. ${SISTER}`,
+      actions: [SISTER_ACTION, WA_ACTION],
+      quickReplies: MAIN_QUICK_REPLIES,
+    }),
+  },
+  {
+    id: "contact",
+    keywords: [
+      "contact", "number", "phone", "call", "whatsapp", "email", "address", "location", "kahan",
+      "संपर्क", "नंबर", "पता", "कहाँ",
+    ],
+    reply: () => ({
+      text: `Call/WhatsApp: ${SITE.phoneDisplay}\nEmail: social@autosyssunergy.com\nAddress: ${SITE.address}`,
+      actions: [WA_ACTION, CONTACT_ACTION],
+      quickReplies: ["Industrial solar enquiry", "Dealer / bulk supply"],
+    }),
+  },
+  {
+    id: "career",
+    keywords: ["career", "job", "hiring", "vacancy", "resume", "naukri", "नौकरी"],
+    reply: () => ({
+      text: "Careers page par Indore ke roles dekhein aur resume social@autosyssunergy.com par bhejein, subject mein role likh kar.",
+      actions: [{ label: "Careers page", href: "/careers" }],
+      quickReplies: MAIN_QUICK_REPLIES,
+    }),
+  },
+  {
+    id: "greeting",
+    keywords: ["hello", "hi", "hey", "namaste", "namaskar", "good morning", "good evening", "नमस्ते", "हेलो"],
+    reply: () => ({
+      text: "Namaste! Main Autosys Assistant hoon. Industrial/commercial solar, dealer supply, net metering ya AMC — kis baare mein help karoon?",
+      quickReplies: MAIN_QUICK_REPLIES,
+    }),
+  },
+  {
+    id: "thanks",
+    keywords: ["thank", "thanks", "dhanyavaad", "shukriya", "धन्यवाद", "शुक्रिया"],
+    reply: () => ({
+      text: "Dhanyavaad! Aur kuch jaanna ho to poochiye, ya enquiry ke liye WhatsApp par details bhej dijiye.",
+      actions: [WA_ACTION],
+      quickReplies: MAIN_QUICK_REPLIES,
+    }),
+  },
+  {
+    id: "human",
+    keywords: ["human", "person", "aadmi", "insaan", "agent", "talk to", "इंसान"],
+    reply: () => ({
+      text: `Bilkul — team se seedha baat karne ke liye call/WhatsApp karein: ${SITE.phoneDisplay}, ya enquiry form bhar dein, team contact karegi.`,
+      actions: [WA_ACTION, CONTACT_ACTION],
+      quickReplies: ["Industrial solar enquiry"],
+    }),
+  },
+];
+
+function normalize(input: string): string {
+  return input.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function isCancel(input: string): boolean {
+  return ["cancel", "band karo", "ruk jao", "stop", "रद्द", "बंद"].some((k) => input === k || input.startsWith(k + " "));
+}
+
+function isSkip(input: string): boolean {
+  return ["skip", "chhodo", "nahi pata", "pata nahi", "baad mein"].some((k) => input.includes(k));
+}
 
 export class SolarAIService {
-  private knowledgeBase = {
-    greetings: [
-      "Hello! I can help with industrial and commercial solar questions. For a proposal, share your monthly electricity bill and roof area.",
-      "Welcome to Autosys Sunergy. Ask me about factory solar, net metering, AMC or dealer supply.",
-    ],
-    responses: {
-      "home|house|residential|ghar|subsidy|pm surya": { priority: 1, answers: [SISTER] },
-      "dealer|vendor|bulk|supply|distribut|wholesale|trade": {
-        priority: 1,
-        answers: [`We supply solar panels, inverters and mounting structures to dealer partners across Madhya Pradesh. Share your city and requirement — ${WA}.`],
-      },
-      "price|cost|rates|money|pricing|expensive|cheap|quote": {
-        priority: 1,
-        answers: [`Plant cost depends on size, structure, panel/inverter selection and net-metering scope. Share your latest electricity bill and roof area and we will prepare a site-specific proposal — ${WA}.`],
-      },
-      "installation|install|setup|fitting|mounting|process": {
-        priority: 1,
-        answers: ["Process: bill and site study, design and proposal, supply and installation, DISCOM net-metering liaison, commissioning, then O&M/AMC support. Timeline is confirmed in the proposal for your plant size and location."],
-      },
-      "maintenance|service|cleaning|repair|amc|o&m": {
-        priority: 1,
-        answers: [`AMC typically covers scheduled module cleaning, generation monitoring, preventive maintenance, inverter and structure checks, and fault response. Scope is fixed in the agreement by plant size and location — ${WA} for a quote.`],
-      },
-      "savings|benefit|electricity bill|reduction|payback|roi": {
-        priority: 1,
-        answers: ["Savings and payback depend on your tariff, daytime consumption, plant size and actual generation. We calculate generation, savings and payback from your electricity bill in the proposal — no generic promise."],
-      },
-      "warranty|guarantee|lifespan|durability": {
-        priority: 1,
-        answers: ["Manufacturer warranties apply as per the panel/inverter datasheet and warranty card supplied with your order. Workmanship and AMC terms are specified in your signed proposal/agreement."],
-      },
-      "capacity|size|kw|kilowatt|how much|how many": {
-        priority: 1,
-        answers: [`Plant size comes from your monthly bill, sanctioned load and available roof or ground area. Share those three and we will size it — ${WA}.`],
-      },
-      "company|autosys|novasys|mikrotek|microtek|about us": {
-        priority: 1,
-        answers: ["Autosys Sunergy Pvt. Ltd., Pologround Industrial Area, Indore, builds industrial and commercial solar plants in Madhya Pradesh and distributes solar panels and inverters. " + SISTER],
-      },
-      "contact|number|call|phone|reach|whatsapp|email": {
-        priority: 1,
-        answers: ["Call or WhatsApp +91 88188 80540, email social@autosyssunergy.com, or use the contact page for an industrial / dealer enquiry."],
-      },
-      "grid tie|net metering|grid connected|discom|mppkvvcl": {
-        priority: 2,
-        answers: ["For grid-connected plants, surplus power is adjusted as per DISCOM net-metering rules for your consumer category. We handle the application and liaison as part of the EPC scope in Madhya Pradesh."],
-      },
-      "battery|backup|off grid|storage|power cut": {
-        priority: 2,
-        answers: ["A standard grid-tied plant shuts down during a grid outage for safety. If backup is required, a hybrid design with battery storage is sized separately from your critical load and backup hours."],
-      },
-      "career|job|hiring|vacancy|resume": {
-        priority: 2,
-        answers: ["See the Careers page for roles we hire for in Indore, and email your resume to social@autosyssunergy.com with the role in the subject."],
-      },
-    },
-    fallbacks: [
-      `For a specific answer, ${WA} with your facility type, monthly bill and roof area — or use the contact page.`,
-      "I can help with industrial solar cost factors, sizing, net metering, AMC and dealer supply. " + SISTER,
-    ],
-    contextualResponses: {
-      "how|what|why|when|where": [
-        `Share your facility type, monthly electricity bill and roof area and we will size the plant and prepare a proposal — ${WA}.`,
-      ],
-    },
-  };
+  private leadStep: LeadStep | null = null;
+  private lead: LeadData = {};
 
-  generateResponse(userInput: string): string {
-    const input = userInput.toLowerCase().trim();
-    const priorityKeywords = Object.entries(this.knowledgeBase.responses).sort(
-      ([, a], [, b]) => (a.priority || 0) - (b.priority || 0)
-    );
-    for (const [pattern, responseData] of priorityKeywords) {
-      const keywords = pattern.split("|");
-      if (keywords.some((keyword) => input.includes(keyword))) {
-        const answers = responseData.answers;
-        return answers[Math.floor(Math.random() * answers.length)];
+  getWelcome(): AssistantReply {
+    return {
+      text: "Namaste! Main Autosys Assistant hoon — industrial/commercial solar aur dealer supply mein help karta hoon. Neeche se choose karein ya apna sawaal likhein (Hindi, Hinglish ya English).",
+      quickReplies: MAIN_QUICK_REPLIES,
+    };
+  }
+
+  get inLeadFlow(): boolean {
+    return this.leadStep !== null;
+  }
+
+  respond(rawInput: string): AssistantReply {
+    const input = normalize(rawInput);
+    if (!input) return this.getWelcome();
+
+    if (this.leadStep) return this.handleLeadInput(rawInput.trim(), input);
+
+    // Exact quick-reply labels that map to topics
+    if (input.includes("price kaise")) return this.intentReply("price");
+    if (input.includes("plant size kaise")) return this.intentReply("sizing");
+    if (input.includes("process kya")) return this.intentReply("process");
+
+    const intent = this.matchIntent(input);
+    if (intent?.id === "lead") return this.startLead();
+    if (intent) return intent.reply();
+
+    return {
+      text: "Ye sawaal main pakka jawab ke saath nahi de pa raha — galat jaankari dene se achha hai team se confirm kar lein. Aap industrial solar, dealer supply, net metering ya AMC ke baare mein pooch sakte hain, ya WhatsApp par details bhej dein.",
+      actions: [WA_ACTION, CONTACT_ACTION],
+      quickReplies: MAIN_QUICK_REPLIES,
+    };
+  }
+
+  private intentReply(id: string): AssistantReply {
+    const intent = INTENTS.find((i) => i.id === id);
+    return intent ? intent.reply() : this.getWelcome();
+  }
+
+  private matchIntent(input: string): Intent | null {
+    let best: Intent | null = null;
+    let bestScore = 0;
+    for (const intent of INTENTS) {
+      let score = 0;
+      for (const keyword of intent.keywords) {
+        if (input.includes(keyword)) score += keyword.length > 4 ? 2 : 1;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = intent;
       }
     }
-    if (/^(how|what|why|when|where)/.test(input)) {
-      const contextResponses = this.knowledgeBase.contextualResponses["how|what|why|when|where"];
-      return contextResponses[Math.floor(Math.random() * contextResponses.length)];
+    return bestScore > 0 ? best : null;
+  }
+
+  private startLead(): AssistantReply {
+    this.lead = {};
+    this.leadStep = "name";
+    return {
+      text: "Bahut badhiya. Kuch quick details le leta hoon taaki team sahi proposal bana sake.\n\n" + LEAD_PROMPTS.name.text,
+      quickReplies: LEAD_PROMPTS.name.quickReplies,
+    };
+  }
+
+  private handleLeadInput(raw: string, input: string): AssistantReply {
+    const step = this.leadStep as LeadStep;
+
+    if (isCancel(input)) {
+      this.leadStep = null;
+      this.lead = {};
+      return { text: "Koi baat nahi, enquiry cancel kar di. Kuch aur help chahiye to bataiye.", quickReplies: MAIN_QUICK_REPLIES };
     }
-    return this.knowledgeBase.fallbacks[Math.floor(Math.random() * this.knowledgeBase.fallbacks.length)];
+
+    if (step === "phone") {
+      const digits = raw.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+      if (!/^[6-9]\d{9}$/.test(digits)) {
+        return {
+          text: "Ye number sahi nahi lag raha. Kripya 10-digit mobile number likhein (jaise 98XXXXXXXX), ya Cancel likhein.",
+          quickReplies: ["Cancel"],
+        };
+      }
+      this.lead.phone = digits;
+      return this.finishLead();
+    }
+
+    if ((step === "bill" || step === "roof") && isSkip(input)) {
+      // leave blank, move on
+    } else {
+      this.lead[step] = raw;
+    }
+
+    const next = LEAD_STEPS[LEAD_STEPS.indexOf(step) + 1];
+    this.leadStep = next;
+    return LEAD_PROMPTS[next];
+  }
+
+  private finishLead(): AssistantReply {
+    const lead = this.lead;
+    this.leadStep = null;
+    this.lead = {};
+
+    const lines = [
+      "Hello Autosys Sunergy, I want an industrial/commercial solar enquiry.",
+      `Name: ${lead.name ?? ""}`,
+      `Facility type: ${lead.facility ?? ""}`,
+      `Monthly electricity bill: ${lead.bill ?? "Not shared yet"}`,
+      `Roof/ground area: ${lead.roof ?? "Not shared yet"}`,
+      `City: ${lead.city ?? ""}`,
+      `My mobile: ${lead.phone ?? ""}`,
+    ];
+    const summary = lines.slice(1).join("\n");
+
+    return {
+      text: `Dhanyavaad ${lead.name ?? ""}! Aapki enquiry ready hai:\n${summary}\n\nEk tap mein ye details WhatsApp par team ko bhej dijiye — wahi se proposal process start hoga. Ya enquiry form bhi bhar sakte hain.`,
+      actions: [
+        { label: "WhatsApp par enquiry bhejein", href: whatsappLink(lines.join("\n")), external: true },
+        CONTACT_ACTION,
+      ],
+      quickReplies: MAIN_QUICK_REPLIES,
+    };
+  }
+
+  // Back-compat for any older callers.
+  generateResponse(userInput: string): string {
+    return this.respond(userInput).text;
   }
 
   getGreeting(): string {
-    return this.knowledgeBase.greetings[Math.floor(Math.random() * this.knowledgeBase.greetings.length)];
-  }
-
-  getContextualHelp(): string[] {
-    return [
-      "You can ask me about:",
-      "• Factory solar plant cost factors",
-      "• How plant size is decided",
-      "• Net metering in Madhya Pradesh",
-      "• AMC / maintenance scope",
-      "• Dealer / bulk supply",
-      "• Home solar (sister company)",
-    ];
+    return this.getWelcome().text;
   }
 }
 
