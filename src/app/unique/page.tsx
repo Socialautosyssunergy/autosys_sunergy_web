@@ -17,7 +17,8 @@ export default function Page() {
             <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">O&M and AMC support after commissioning</li>
       </ul>
       <div className="mt-10 flex flex-wrap gap-4">
-        <Link href="/contact" className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white">Talk to our team</Link>
+        <Link href="/contact" className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white">Industrial Enquiry</Link>
+        <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20am%20a%20solar%20dealer%2Fvendor%20and%20want%20panel%2Finverter%20supply%20details." target="_blank" rel="noopener noreferrer" className="rounded-lg border border-blue-700 px-6 py-3 font-semibold text-blue-700">Dealer Enquiry</a>
         <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20details%20for%20a%20commercial%2Findustrial%20solar%20project." target="_blank" rel="noopener noreferrer" className="rounded-lg bg-green-600 px-6 py-3 font-semibold text-white">WhatsApp +91 88188 80540</a>
       </div>
       <p className="mt-8 text-sm text-slate-600">For home rooftop solar and PM Surya Ghar subsidy, visit our sister company <a className="font-semibold text-blue-700 underline" href="https://www.autosyssolar.com" target="_blank" rel="noopener noreferrer">Autosys Indore</a>.</p>

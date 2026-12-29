@@ -23,63 +23,57 @@ export default function SitemapPage() {
       category: 'Main Pages',
       icon: Home,
       links: [
-        { name: 'Home', href: '/', description: 'Welcome to Autosys Sunergy' },
-        { name: 'About Us', href: '/about', description: 'Learn about our company and mission' },
-        { name: 'Contact', href: '/contact', description: 'Get in touch with our team' },
+        { name: 'Home', href: '/', description: 'Industrial & commercial solar EPC in Madhya Pradesh' },
+        { name: 'About Us', href: '/about', description: 'Who we are and how we work' },
+        { name: 'Why Us', href: '/unique', description: 'Why businesses choose Autosys Sunergy' },
+        { name: 'Contact', href: '/contact', description: 'Industrial / dealer enquiry' },
       ]
     },
     {
       category: 'Services',
       icon: Briefcase,
       links: [
-        { name: 'All Services', href: '/services', description: 'Comprehensive solar solutions' },
-        { name: 'Residential Solar', href: '/services', description: 'Home solar installations' },
-        { name: 'Commercial Solar', href: '/services', description: 'Business solar solutions' },
-        { name: 'Industrial Solar', href: '/services', description: 'Large-scale installations' },
-        { name: 'Maintenance', href: '/services', description: 'System maintenance and support' },
+        { name: 'All Services', href: '/services', description: 'Industrial & commercial solar services' },
+        { name: 'Projects', href: '/projects', description: 'Project references on request' },
+        { name: 'Gallery', href: '/gallery', description: 'Project gallery (demo media labelled)' },
       ]
     },
     {
-      category: 'Products',
+      category: 'Products & Supply',
       icon: FileText,
       links: [
-        { name: 'All Products', href: '/products', description: 'Solar equipment and components' },
-        { name: 'Solar Panels', href: '/products', description: 'High-efficiency solar panels' },
-        { name: 'Inverters', href: '/products', description: 'Power conversion systems' },
-        { name: 'Batteries', href: '/products', description: 'Energy storage solutions' },
-        { name: 'Accessories', href: '/products', description: 'Mounting and accessories' },
-      ]
-    },
-    {
-      category: 'Projects & Gallery',
-      icon: Map,
-      links: [
-        { name: 'Projects', href: '/projects', description: 'Our completed installations' },
-        { name: 'Gallery', href: '/gallery', description: 'Photo gallery of our work' },
-        { name: 'Case Studies', href: '/projects', description: 'Detailed project analysis' },
+        { name: 'All Products', href: '/products', description: 'Panels, inverters, structures & accessories' },
+        { name: 'Dealer Enquiry', href: '/contact', description: 'Bulk supply for dealers and vendors' },
       ]
     },
     {
       category: 'Company',
       icon: Users,
       links: [
-        { name: 'Careers', href: '/careers', description: 'Join our team' },
-        { name: 'CSR', href: '/csr', description: 'Corporate social responsibility' },
-        { name: 'Certifications', href: '/certifications', description: 'Our certifications and awards' },
-        { name: 'Unique Features', href: '/unique', description: 'What makes us different' },
+        { name: 'Careers', href: '/careers', description: 'Roles we hire for in Indore' },
+        { name: 'CSR', href: '/csr', description: 'Responsibility & community' },
+        { name: 'Certifications', href: '/certifications', description: 'Documents shared on request' },
       ]
     },
     {
       category: 'Resources',
       icon: Calendar,
       links: [
-        { name: 'Blog', href: '/blog', description: 'Solar industry insights and tips' },
+        { name: 'Blog', href: '/blog', description: 'Industrial solar guides and updates' },
         { name: 'Privacy Policy', href: '/privacy', description: 'How we protect your data' },
         { name: 'Terms of Service', href: '/terms', description: 'Terms and conditions' },
         { name: 'Sitemap', href: '/sitemap', description: 'Site navigation overview' },
       ]
+    },
+    {
+      category: 'Sister Company',
+      icon: Map,
+      links: [
+        { name: 'Autosys Indore (Home Solar)', href: 'https://www.autosyssolar.com', description: 'Home rooftop solar & PM Surya Ghar subsidy' },
+      ]
     }
   ];
+
 
   return (
     <div className={`min-h-screen transition-all duration-500 ${themeClasses.background}`}>
@@ -172,47 +166,47 @@ export default function SitemapPage() {
             isDay ? 'bg-white border border-gray-200' : 'bg-slate-800 border border-slate-700'
           }`}>
             <h2 className={`text-2xl font-bold text-center mb-8 ${themeClasses.textPrimary}`}>
-              Website Overview
+              Quick Enquiry
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
                 <div className={`text-3xl font-bold mb-2 ${
                   isDay ? 'text-blue-600' : 'text-blue-400'
                 }`}>
-                  25+
+                  EPC
                 </div>
                 <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Total Pages
+                  Industrial Enquiry
                 </div>
               </div>
               <div className="text-center">
                 <div className={`text-3xl font-bold mb-2 ${
                   isDay ? 'text-green-600' : 'text-green-400'
                 }`}>
-                  6
+                  B2B
                 </div>
                 <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Main Categories
+                  Dealer Supply
                 </div>
               </div>
               <div className="text-center">
                 <div className={`text-3xl font-bold mb-2 ${
                   isDay ? 'text-purple-600' : 'text-purple-400'
                 }`}>
-                  15+
+                  O&M
                 </div>
                 <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Services
+                  AMC Support
                 </div>
               </div>
               <div className="text-center">
                 <div className={`text-3xl font-bold mb-2 ${
                   isDay ? 'text-amber-600' : 'text-amber-400'
                 }`}>
-                  50+
+                  MP
                 </div>
                 <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Products
+                  Madhya Pradesh
                 </div>
               </div>
             </div>
@@ -228,7 +222,7 @@ export default function SitemapPage() {
               Can&apos;t Find What You&apos;re Looking For?
             </h2>
             <p className="text-white/90 mb-6">
-              Our team is here to help you navigate our services and find the perfect solar solution.
+              WhatsApp your electricity bill and roof area, or send an industrial / dealer enquiry.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 

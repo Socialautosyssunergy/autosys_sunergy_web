@@ -458,7 +458,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
         </section>
       )}
 
-      {/* Newsletter & CTA */}
+      {/* Enquiry CTA */}
       <section className={`py-16 ${
         isDay ? 'bg-white' : 'bg-slate-900'
       }`}>
@@ -471,22 +471,22 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
             <h3 className={`text-3xl font-black mb-4 ${
               isDay ? 'text-slate-800' : 'text-white'
             }`}>
-              Ready to Go Solar?
+              Planning a Plant for Your Facility?
             </h3>
             <p className={`text-lg mb-8 ${
               isDay ? 'text-slate-600' : 'text-slate-300'
             }`}>
-              Get a free consultation and personalized solar solution for your property
+              Share your monthly electricity bill and roof area for a site-specific proposal. Dealer supply enquiries welcome.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className={`px-8 py-4 rounded-xl font-bold transition-all duration-300 ${
+              <Link href="/contact" className={`px-8 py-4 rounded-xl font-bold transition-all duration-300 ${
                 isDay 
                   ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:from-blue-600 hover:to-purple-600' 
                   : 'bg-gradient-to-r from-blue-400 to-purple-400 text-slate-900 hover:from-blue-300 hover:to-purple-300'
               } transform hover:scale-105 shadow-lg hover:shadow-xl`}>
-                Get Free Quote
-              </button>
+                Industrial Enquiry
+              </Link>
               
               <Link 
                 href="/blog"

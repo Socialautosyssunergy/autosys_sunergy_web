@@ -1,12 +1,13 @@
 /**
- * Sanity CMS Integration - Blog + Site Media
- * 
- * This module provides access to Sanity CMS for blog content management.
- * 
- * ⚠️ IMPORTANT:
- * - Sanity: blog posts, categories, authors, siteMedia photos/videos
- * - Products/services/projects data is static in code; demo media fallback in src/config/demoMedia.ts
- * - Do NOT add product/service schemas to Sanity
+ * Sanity CMS Integration — Services, Products, Blog, Projects, Site Media
+ *
+ * Sanity project qepvii24, dataset production.
+ * - Services/Products: published Sanity documents win; until any are
+ *   published (or if the fetch fails) pages fall back to the static
+ *   catalogue in src/data. See src/lib/sanityCatalog.ts.
+ * - Blog: posts, categories, authors. Site media: siteMedia photos/videos,
+ *   with demo media fallback in src/config/demoMedia.ts.
+ * Client guide: SANITY-GUIDE.md
  */
 
 // Re-export from the organized Sanity directory
@@ -14,3 +15,4 @@ export { client, urlFor, previewClient, getPreviewPostBySlug } from '../../sanit
 export * from '../../sanity/lib/queries';
 export * from '../../sanity/lib/utils';
 export type * from '../../sanity/lib/types';
+export * from './sanityCatalog';

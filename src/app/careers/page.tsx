@@ -198,28 +198,27 @@ export default function CareersPage() {
           <p className={`text-xl max-w-3xl mx-auto leading-relaxed mb-8 ${
             theme === 'day' ? 'text-slate-600' : 'text-slate-300'
           }`}>
-            Join an Indore-based solar EPC and distribution company and be part of the renewable energy revolution. 
-            Build your career while building a sustainable future.
+            Join an Indore-based industrial solar EPC and distribution company — engineering, sales, project and service roles.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <button className={`px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
+            <a href="#openings" className={`px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
               theme === 'day' 
                 ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
                 : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
             }`}>
               <Briefcase className="w-5 h-5" />
-              View Open Positions
-            </button>
+              Roles We Hire For
+            </a>
             
-            <button className={`px-8 py-4 rounded-xl font-semibold border-2 transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
+            <a href="#culture" className={`px-8 py-4 rounded-xl font-semibold border-2 transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
               theme === 'day' 
                 ? 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white' 
                 : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900'
             }`}>
               <Users className="w-5 h-5" />
-              Our Culture
-            </button>
+              Working With Us
+            </a>
           </div>
 
           {/* Quick Stats */}
@@ -305,7 +304,7 @@ export default function CareersPage() {
       </section>
 
       {/* Compact Life at Autosys Sunergy Section */}
-      <section className={`py-20 relative overflow-hidden transition-all duration-500 ${
+      <section id="culture" className={`py-20 relative overflow-hidden transition-all duration-500 ${
         theme === 'day' ? 'bg-gradient-to-br from-blue-50 via-white to-blue-50' : 'bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900'
       }`}>
         {/* Background Pattern */}
@@ -348,9 +347,9 @@ export default function CareersPage() {
             }`}>
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
               <Rocket className="w-10 h-10 mb-4 text-white/90" />
-              <h3 className="text-xl font-bold mb-3">Innovation Hub</h3>
+              <h3 className="text-xl font-bold mb-3">Field & Site Work</h3>
               <p className="text-white/90 leading-relaxed text-sm">
-                State-of-the-art R&D facilities where breakthrough solar technologies are born. Access to cutting-edge equipment and collaborative spaces.
+                Field-first work: site surveys, installation supervision, structure and inverter work at industrial sites across Madhya Pradesh.
               </p>
             </div>
 
@@ -372,9 +371,9 @@ export default function CareersPage() {
             }`}>
               <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
               <Coffee className="w-10 h-10 mb-4 text-white/90" />
-              <h3 className="text-xl font-bold mb-3">Perfect Balance</h3>
+              <h3 className="text-xl font-bold mb-3">Clear Terms</h3>
               <p className="text-white/90 leading-relaxed text-sm">
-                Flexible working hours, remote work options, and unlimited vacation policy. Your well-being is our priority.
+                Work pattern, travel and leave as per role and company policy — confirmed at offer stage.
               </p>
             </div>
           </div>
@@ -395,7 +394,7 @@ export default function CareersPage() {
                   }`}>Diverse Team</h3>
                   <p className={`${
                     theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                  }`}>50+ talented individuals from 15+ states across India</p>
+                  }`}>Engineering, sales, service and operations roles based in Indore</p>
                 </div>
               </div>
               <div className="flex -space-x-2 mb-4">
@@ -409,13 +408,13 @@ export default function CareersPage() {
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border-2 ${
                   theme === 'day' ? 'bg-blue-200 text-blue-700 border-white' : 'bg-blue-800 text-blue-200 border-slate-800'
                 }`}>
-                  +42
+                  MP
                 </div>
               </div>
               <p className={`text-sm ${
                 theme === 'day' ? 'text-slate-600' : 'text-slate-300'
               }`}>
-                Our team represents the diversity of India, bringing unique perspectives and innovative solutions to every project we undertake.
+                Most roles involve site visits to factories, warehouses and institutions in and around Indore and across Madhya Pradesh.
               </p>
             </div>
 
@@ -450,21 +449,21 @@ export default function CareersPage() {
           </div>
           {/* CTA Section */}
           <div className="text-center">
-            <button className={`inline-flex items-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform ${hoverEffects.scale} ${
+            <a href="#openings" className={`inline-flex items-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform ${hoverEffects.scale} ${
               theme === 'day' 
                 ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
                 : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
             }`}>
               <Sparkles className="w-5 h-5 mr-2" />
-              Join Our Amazing Team
+              See Roles & Apply
               <ArrowRight className="w-5 h-5 ml-2" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
 
       {/* Compact Job Openings Section */}
-      <section className={`py-16 transition-all duration-500 ${
+      <section id="openings" className={`py-16 transition-all duration-500 ${
         theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-800'
       }`}>
         <div className="container mx-auto px-6">
@@ -480,13 +479,13 @@ export default function CareersPage() {
               <span className={`${
                 theme === 'day' ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600'
               }`}>
-                Current Openings
+                Roles We Hire For
               </span>
             </h2>
             <p className={`text-lg max-w-3xl mx-auto leading-relaxed ${
               theme === 'day' ? 'text-slate-600' : 'text-slate-300'
             }`}>
-              Discover exciting opportunities to grow your career in the renewable energy sector. Join us in building a sustainable tomorrow.
+              These are the roles we hire for in Indore. Openings change with project load — apply by email and we will confirm if the role is currently open.
             </p>
           </div>
 
@@ -572,13 +571,13 @@ export default function CareersPage() {
                   >
                     {selectedJob === job.id ? 'Show Less' : 'View Details'}
                   </button>
-                  <button className={`px-6 py-2 font-semibold rounded-lg text-sm transition-all duration-300 ${hoverEffects.scale} ${
+                  <a href={`mailto:social@autosyssunergy.com?subject=${encodeURIComponent('Application: ' + job.title)}&body=${encodeURIComponent('Hello Autosys Sunergy, I want to apply for ' + job.title + '. My name, city, experience and resume are attached / shared below.')}`} className={`px-6 py-2 font-semibold rounded-lg text-sm transition-all duration-300 text-center ${hoverEffects.scale} ${
                     theme === 'day' 
                       ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white' 
                       : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white'
                   }`}>
-                    Apply Now
-                  </button>
+                    Apply by Email
+                  </a>
                 </div>
 
                 {/* Expanded Details */}
@@ -644,8 +643,8 @@ export default function CareersPage() {
 
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: '1', title: 'Apply Online', description: 'Submit your application through our career portal', icon: <Send className="w-5 h-5" /> },
-              { step: '2', title: 'Initial Screening', description: 'HR team reviews your profile and experience', icon: <Users className="w-5 h-5" /> },
+              { step: '1', title: 'Apply by Email', description: 'Email your resume to social@autosyssunergy.com with the role in the subject', icon: <Send className="w-5 h-5" /> },
+              { step: '2', title: 'Initial Screening', description: 'Our team reviews your profile and confirms if the role is open', icon: <Users className="w-5 h-5" /> },
               { step: '3', title: 'Technical Interview', description: 'Technical assessment with our engineering team', icon: <CheckCircle className="w-5 h-5" /> },
               { step: '4', title: 'Final Interview', description: 'Meet with leadership team and get your offer', icon: <Award className="w-5 h-5" /> }
             ].map((process, index) => (
@@ -690,22 +689,22 @@ export default function CareersPage() {
             Your career in solar energy starts here.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className={`px-8 py-4 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
+            <a href="mailto:social@autosyssunergy.com?subject=Resume%20-%20Autosys%20Sunergy&body=Hello%20Autosys%20Sunergy%2C%20my%20resume%20is%20attached.%20Role%20I%20am%20interested%20in%3A%20" className={`px-8 py-4 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
               theme === 'day' 
                 ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
                 : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
             }`}>
               <Upload className="w-5 h-5" />
-              <span>Upload Resume</span>
-            </button>
-            <button className={`px-8 py-4 border-2 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
+              <span>Email Your Resume</span>
+            </a>
+            <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20to%20ask%20about%20a%20job%20role." target="_blank" rel="noopener noreferrer" className={`px-8 py-4 border-2 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
               theme === 'day' 
                 ? 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white' 
                 : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900'
             }`}>
               <Send className="w-5 h-5" />
-              <span>Contact HR</span>
-            </button>
+              <span>WhatsApp 8818880540</span>
+            </a>
           </div>
         </div>
       </section>

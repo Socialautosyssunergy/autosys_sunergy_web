@@ -11,7 +11,7 @@ export default function Page() {
   return (<div className="min-h-screen bg-blue-50"><Header isScrolled={isScrolled} />
     <main className="mx-auto max-w-5xl px-6 pb-20 pt-28">
       <h1 className="text-4xl font-bold text-slate-900">Industrial Project Gallery</h1>
-      <p className="mt-5 text-lg leading-relaxed text-slate-700">Verified project photographs and case studies are being updated here. We publish only real Autosys Sunergy installations with client permission — no stock or sample projects.</p>
+      <p className="mt-5 text-lg leading-relaxed text-slate-700">Images below are clearly labelled DEMO placeholders. Verified project photographs are published here only with client permission — ask us for real references on WhatsApp.</p>
       <div className="mt-10 grid gap-4 md:grid-cols-3">{demoMedia.map(m=>(<figure key={m.id} className="relative overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm"><Image src={m.src} alt={m.alt} width={640} height={420} className="h-52 w-full object-cover"/><span className="absolute left-3 top-3 rounded bg-amber-500 px-2 py-1 text-xs font-bold text-white">DEMO</span><figcaption className="p-3 text-sm text-slate-600">{m.alt}</figcaption></figure>))}</div>
       <ul className="mt-10 grid gap-4 md:grid-cols-2">
             <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">Factory and warehouse rooftop installations</li>

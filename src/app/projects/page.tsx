@@ -15,5 +15,6 @@ export default function Page() {
             <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">O&M, AMC and plant-health support</li>
 </ul>
  <div className="mt-10 flex flex-wrap gap-4"><Link href="/contact" className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white">Request project references</Link>
+ <Link href="/gallery" className="rounded-lg border border-blue-700 px-6 py-3 font-semibold text-blue-700">Gallery (demo media)</Link>
  <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20please%20share%20industrial%20project%20references." target="_blank" rel="noopener noreferrer" className="rounded-lg bg-green-600 px-6 py-3 font-semibold text-white">WhatsApp +91 88188 80540</a></div>
  </main><Footer/></div>);}

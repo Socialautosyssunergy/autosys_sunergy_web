@@ -5,82 +5,55 @@
  * Supabase is used ONLY for form submissions (contact, inquiries)
  */
 
-import { Zap, Cpu, Battery, Wrench, Cable, Monitor, Package } from 'lucide-react';
+import { Zap, Cpu, Wrench } from 'lucide-react';
 import { Product, ProductCategory, ProductFilter } from './types';
 
 // Import static product data
 import { solarPanelsProducts } from './solarPanels';
 import { invertersProducts } from './inverters';
-import { batteriesProducts } from './batteries';
-import { mountingProducts } from './accessories'; // Accessories file exports mounting products
+import { giStructureProducts } from './giStructure';
 
 // ============================================================================
 // STATIC PRODUCT DATA (No Supabase)
 // ============================================================================
 
-// All products combined
+// Trading catalogue only: Novasys panels, Microtek inverters and GI
+// structure for dealer / installer / EPC bulk enquiries. Residential
+// installation is handled separately (see /services) and is not sold here.
 export const allProducts: Product[] = [
   ...solarPanelsProducts,
   ...invertersProducts,
-  ...batteriesProducts,
-  ...mountingProducts
+  ...giStructureProducts
 ];
 
 // Product Categories with icons
 export const productCategories: ProductCategory[] = [
   {
     id: 'solar-panels',
-    label: 'Solar Panels',
+    label: 'Novasys Panels',
     icon: Zap,
-    description: 'High-efficiency solar panels for all applications',
-    features: ['High Efficiency', 'Long Warranty', 'Weather Resistant', 'Various Technologies'],
+    description: 'Novasys solar panels for bulk dealer and installer supply — price on request',
+    features: ['Bulk Supply', 'Price on Request', 'Rate & Stock on Enquiry'],
     mainProducts: solarPanelsProducts.slice(0, 3),
     totalProducts: solarPanelsProducts.length
   },
   {
     id: 'inverters',
-    label: 'Inverters',
+    label: 'Microtek Inverters',
     icon: Cpu,
-    description: 'Advanced inverters for optimal power conversion',
-    features: ['High Efficiency', 'MPPT Technology', 'Grid Integration', 'Remote Monitoring'],
+    description: 'Microtek inverters for bulk dealer and installer supply — price on request',
+    features: ['Bulk Supply', 'Price on Request', 'Rate & Stock on Enquiry'],
     mainProducts: invertersProducts.slice(0, 3),
     totalProducts: invertersProducts.length
   },
   {
-    id: 'batteries',
-    label: 'Batteries',
-    icon: Battery,
-    description: 'Reliable energy storage solutions',
-    features: ['Long Life', 'Fast Charging', 'Safety Features', 'High Capacity'],
-    mainProducts: batteriesProducts.slice(0, 3),
-    totalProducts: batteriesProducts.length
-  },
-  {
     id: 'mounting',
-    label: 'Mounting Systems',
+    label: 'GI Structure',
     icon: Wrench,
-    description: 'Robust mounting and tracking systems',
-    features: ['Easy Installation', 'Weather Resistant', 'Adjustable', 'Durable'],
-    mainProducts: [],
-    totalProducts: 0
-  },
-  {
-    id: 'accessories',
-    label: 'Accessories',
-    icon: Cable,
-    description: 'Essential solar accessories and components',
-    features: ['Quality Components', 'Easy Installation', 'Weather Proof', 'Certified'],
-    mainProducts: mountingProducts.slice(0, 3),
-    totalProducts: mountingProducts.length
-  },
-  {
-    id: 'monitoring',
-    label: 'Monitoring Systems',
-    icon: Monitor,
-    description: 'Smart monitoring and control systems',
-    features: ['Real-time Data', 'Remote Access', 'Analytics', 'Alerts'],
-    mainProducts: [],
-    totalProducts: 0
+    description: 'GI mounting structure for dealers, installers and EPC companies — price on request',
+    features: ['Bulk Supply', 'Price on Request', 'Rate & Stock on Enquiry'],
+    mainProducts: giStructureProducts.slice(0, 3),
+    totalProducts: giStructureProducts.length
   }
 ];
 
@@ -107,13 +80,6 @@ export const getFeaturedProducts = (): Product[] => {
  */
 export const getPopularProducts = (): Product[] => {
   return allProducts.filter(product => product.isPopular);
-};
-
-/**
- * Get in-stock products
- */
-export const getInStockProducts = (): Product[] => {
-  return allProducts.filter(product => product.inStock);
 };
 
 /**
@@ -144,14 +110,6 @@ export const filterProducts = (products: Product[], filters: ProductFilter): Pro
     filtered = filtered.filter(p => p.brand === filters.brand);
   }
 
-  if (filters.inStock !== undefined) {
-    filtered = filtered.filter(p => p.inStock === filters.inStock);
-  }
-
-  if (filters.rating !== undefined) {
-    filtered = filtered.filter(p => (p.rating ?? 0) >= filters.rating!);
-  }
-
   return filtered;
 };
 
@@ -166,16 +124,10 @@ export const sortProducts = (products: Product[], sortBy: string): Product[] => 
       return sorted.sort((a, b) => a.title.localeCompare(b.title));
     case 'name-desc':
       return sorted.sort((a, b) => b.title.localeCompare(a.title));
-    case 'rating-desc':
-      return sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-    case 'rating-asc':
-      return sorted.sort((a, b) => (a.rating ?? 0) - (b.rating ?? 0));
     case 'popular':
       return sorted.sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
     case 'featured':
       return sorted.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
-    case 'reviews-desc':
-      return sorted.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0));
     default:
       return sorted;
   }
@@ -205,7 +157,6 @@ export const getRelatedProducts = (product: Product, limit: number = 4): Product
       p.id !== product.id &&
       (p.category === product.category || p.brand === product.brand)
     )
-    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     .slice(0, limit);
 };
 
@@ -215,21 +166,13 @@ export const getRelatedProducts = (product: Product, limit: number = 4): Product
 export const getProductStats = () => {
   const categories = productCategories.filter(c => c.totalProducts > 0).length;
   const brands = getBrands().length;
-  const rated = allProducts.filter(p => p.rating);
-  const avgRating = rated.length ? rated.reduce((sum, p) => sum + (p.rating ?? 0), 0) / rated.length : 0;
-
   return {
     totalProducts: allProducts.length,
     categories,
     brands,
-    avgRating: Number(avgRating.toFixed(1))
+    avgRating: 0
   };
 };
-
-/**
- * Get product testimonials/reviews
- */
-export const getProductTestimonials = () => [];
 
 // ============================================================================
 // ASYNC WRAPPERS (For Compatibility with Existing Code)
@@ -253,10 +196,8 @@ export const getAllProducts = async () => {
 };
 
 // Export static products for direct import
-export { solarPanelsProducts, invertersProducts, batteriesProducts, mountingProducts };
+export { solarPanelsProducts, invertersProducts, giStructureProducts };
 
-// Legacy compatibility
-export const productTestimonials = getProductTestimonials();
 export { productCategories as default };
 export const clearCache = () => {
   // No-op since we're using static data

@@ -99,7 +99,7 @@ export class SEOOptimizer {
         title: fullTitle,
         description,
         images: [imageUrl],
-        creator: '@autosyssunergy',
+        creator: '@autosys_indore',
       },
 
       // Robots
@@ -143,9 +143,9 @@ export class SEOOptimizer {
       url: this.baseUrl,
       logo: `${this.baseUrl}/Autosys_sunergy_logo_v2.jpg`,
       sameAs: [
-        'https://www.facebook.com/autosyssunergy',
-        'https://www.linkedin.com/company/autosyssunergy',
-        'https://www.instagram.com/autosyssunergy',
+        'https://www.facebook.com/autosysindore',
+        'https://www.linkedin.com/company/autosysindore/',
+        'https://www.instagram.com/autosys_indore',
       ],
       contactPoint: {
         '@type': 'ContactPoint',
@@ -347,8 +347,8 @@ export class SEOOptimizer {
   getPageSEOConfig(pageType: string, data?: Record<string, unknown>): SEOConfig {
     const configs: Record<string, SEOConfig> = {
       home: {
-        title: 'Best Solar Panel Installation Company in Indore, Madhya Pradesh',
-        description: 'Leading solar energy solutions provider in MP. Get premium solar panels, inverters & installation services. 18+ years experience, 2000+ happy customers. Call +91-8818880540',
+        title: 'Industrial & Commercial Solar EPC Company in Madhya Pradesh',
+        description: 'Autosys Sunergy Pvt. Ltd. builds industrial and commercial solar plants in Indore and Madhya Pradesh — EPC, O&M and dealer supply. Call +91 88188 80540.',
         keywords: [
           'solar panel installation Indore',
           'best solar company Madhya Pradesh',
@@ -356,22 +356,22 @@ export class SEOOptimizer {
           'solar panels Indore',
           'solar inverter Indore',
           'rooftop solar installation',
-          'solar subsidy Indore',
           'commercial solar systems',
-          'residential solar panels',
+          'industrial solar EPC',
+          'solar dealer supply MP',
           'solar power plant installation'
         ],
         schemaType: 'LocalBusiness',
       },
       about: {
-        title: 'About Autosys Sunergy - Leading Solar Company in Madhya Pradesh',
-        description: 'Learn about Autosys Sunergy\'s 18+ years journey in solar energy. MNRE approved company with 2000+ successful installations across Madhya Pradesh.',
+        title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore',
+        description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.',
         keywords: [
           'Autosys Sunergy about',
           'solar company history',
-          'MNRE approved solar installer',
+          'industrial solar EPC Indore',
           'solar energy experience',
-          'Madhya Pradesh solar leader'
+          'commercial solar Madhya Pradesh'
         ],
         schemaType: 'Organization',
       },
@@ -388,20 +388,20 @@ export class SEOOptimizer {
         schemaType: 'Product',
       },
       services: {
-        title: 'Solar Installation Services - Residential, Commercial, Industrial',
-        description: 'Complete solar installation services in MP. Residential, commercial & industrial solar solutions. Free site survey, subsidy assistance, EMI options.',
+        title: 'Industrial & Commercial Solar Services | Autosys Sunergy',
+        description: 'Industrial and commercial solar EPC, net-metering liaison, O&M/AMC and dealer supply in Madhya Pradesh. Call +91 88188 80540.',
         keywords: [
           'solar installation services',
-          'residential solar Indore',
+          'industrial solar EPC MP',
           'commercial solar MP',
           'industrial solar systems',
-          'solar subsidy assistance'
+          'solar AMC Madhya Pradesh'
         ],
         schemaType: 'Service',
       },
       contact: {
-        title: 'Contact Autosys Sunergy - Get Free Solar Quote in Indore',
-        description: 'Contact leading solar company in Indore for free consultation. Call +91-8818880540 or visit our office at Pologround Road. Get instant solar quote.',
+        title: 'Contact Autosys Sunergy — Industrial Solar Enquiry',
+        description: 'Industrial / dealer enquiry: share facility type, monthly bill and roof area. Call/WhatsApp +91 88188 80540, Pologround Industrial Area, Indore.',
         keywords: [
           'contact solar company Indore',
           'solar quote Indore',

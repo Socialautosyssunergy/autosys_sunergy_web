@@ -1,52 +1,45 @@
-import { Building2, Factory, Sprout } from 'lucide-react';
+import { Building2, Factory } from 'lucide-react';
 import { Service, UserType } from './types';
 import { smallBusinessServices } from './smallBusiness';
 import { corporateServices } from './corporate';
 import { industrialServices } from './industrial';
-import { agricultureServices } from './agriculture';
 
 // User Types Configuration
+// Autosys Sunergy serves industrial & commercial facilities only.
+// Home rooftop solar / PM Surya Ghar subsidy enquiries belong to the
+// sister company, Autosys Indore (autosyssolar.com).
 export const userTypes: UserType[] = [
-  { 
-    id: 'small-business', 
-    label: 'Small Business', 
-    icon: Building2, 
-    description: 'Cost-effective business solutions for SMEs',
-    features: ['Lower Operating Costs', 'Tax Benefits', 'Green Image', 'Quick ROI'],
-    mainServices: ['business-rooftop-solar', 'business-hybrid-solar', 'business-energy-audit', 'business-financing-solutions']
+  {
+    id: 'industrial',
+    label: 'Industrial',
+    icon: Factory,
+    description: 'Solar EPC for factories, manufacturing plants and warehouses',
+    features: ['Bill-based sizing', 'Net-metering support', 'Hybrid backup options', 'AMC / O&M'],
+    mainServices: ['industrial-ongrid-rooftop', 'industrial-hybrid-installation', 'industrial-solar-maintenance']
   },
-  { 
-    id: 'company', 
-    label: 'Corporate', 
-    icon: Building2, 
-    description: 'Enterprise solar solutions for large organizations',
-    features: ['CSR Goals', 'Significant Cost Reduction', 'Energy Security', 'Carbon Neutrality'],
-    mainServices: ['corporate-rooftop-solar', 'corporate-open-access', 'corporate-captive-solar', 'corporate-carbon-neutral']
+  {
+    id: 'small-business',
+    label: 'Commercial',
+    icon: Building2,
+    description: 'Solar EPC for warehouses, hospitals, schools and commercial buildings',
+    features: ['Bill-based sizing', 'Net-metering support', 'Critical-load backup', 'AMC / O&M'],
+    mainServices: ['business-ongrid-rooftop', 'business-hybrid-installation', 'business-solar-maintenance']
   },
-  { 
-    id: 'industrial', 
-    label: 'Industrial', 
-    icon: Factory, 
-    description: 'Large-scale industrial and utility projects',
-    features: ['Megawatt Scale', 'Grid Integration', 'Process Integration', 'Heavy Industry Solutions'],
-    mainServices: ['industrial-megawatt-solar', 'industrial-captive-power', 'industrial-floating-solar', 'industrial-process-heat']
-  },
-  { 
-    id: 'agriculture', 
-    label: 'Agriculture', 
-    icon: Sprout, 
-    description: 'Farming and rural solar solutions',
-    features: ['Water Pumping', 'Rural Solutions', 'Government Subsidies', 'Sustainable Farming'],
-    mainServices: ['agri-solar-pumping', 'agri-solar-fencing', 'agri-solar-greenhouse', 'agri-solar-cold-storage']
+  {
+    id: 'company',
+    label: 'Corporate & Institutions',
+    icon: Building2,
+    description: 'Solar EPC for corporate campuses, hospitals, schools and institutions',
+    features: ['Bill-based sizing', 'Net-metering support', 'Critical-load backup', 'AMC / O&M'],
+    mainServices: ['corporate-ongrid-rooftop', 'corporate-hybrid-installation', 'corporate-solar-maintenance']
   }
 ];
 
 // Consolidated Services Data
 export const allServices: Service[] = [
-  ...smallBusinessServices,
-  ...corporateServices,
   ...industrialServices,
-  ...agricultureServices
+  ...smallBusinessServices,
+  ...corporateServices
 ];
 
 // Helper Functions
@@ -91,34 +84,12 @@ export const searchServices = (searchTerm: string, userType?: string): Service[]
 
 export const sortServices = (services: Service[], sortBy: string): Service[] => {
   const sortedServices = [...services];
-  
-  switch (sortBy) {
-    case 'rating':
-      return sortedServices.sort((a, b) => b.rating - a.rating);
-    case 'projects':
-      return sortedServices.sort((a, b) => b.projects - a.projects);
-    case 'popular':
-      return sortedServices.sort((a, b) => {
-        if (a.isPopular && !b.isPopular) return -1;
-        if (!a.isPopular && b.isPopular) return 1;
-        return b.projects - a.projects;
-      });
-    case 'featured':
-      return sortedServices.sort((a, b) => {
-        if (a.isFeatured && !b.isFeatured) return -1;
-        if (!a.isFeatured && b.isFeatured) return 1;
-        return b.rating - a.rating;
-      });
-    case 'alphabetical':
-      return sortedServices.sort((a, b) => a.title.localeCompare(b.title));
-    case 'recommended':
-    case 'default':
-      // Maintain original file order: on-grid, off-grid, hybrid, upgrade, maintenance, cleaning
-      return sortedServices; // Return services in their original order
-    default:
-      // Default to recommended order (original file order)
-      return sortedServices;
+  if (sortBy === 'alphabetical') {
+    return sortedServices.sort((a, b) => a.title.localeCompare(b.title));
   }
+  // Recommended: original catalogue order (on-grid, off-grid, hybrid,
+  // upgrade, AMC/O&M, cleaning).
+  return sortedServices;
 };
 
 // Service Categories for filtering
@@ -135,12 +106,10 @@ export const getServicesByCategory = (category: string, userType?: string): Serv
   return services.filter(service => service.category === category);
 };
 
-// Statistics
+// Statistics — only counts derived from the published catalogue itself.
 export const getServiceStats = () => {
   return {
     totalServices: allServices.length,
-    totalProjects: allServices.reduce((sum, service) => sum + service.projects, 0),
-    averageRating: allServices.reduce((sum, service) => sum + service.rating, 0) / allServices.length,
     userTypes: userTypes.length,
     servicesByUserType: userTypes.map(userType => ({
       userType: userType.label,

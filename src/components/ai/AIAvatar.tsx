@@ -63,7 +63,7 @@ export default function AIAvatar({ className = '' }: AIAvatarProps) {
         response = aiService.current.generateResponse(inputMessage);
       } else {
         // Future: Real API integration would go here
-        response = "API integration coming soon. Using demo responses for now.";
+        response = aiService.current.generateResponse(inputMessage);
       }
       
       const aiMessage: ChatMessage = {
@@ -113,7 +113,7 @@ export default function AIAvatar({ className = '' }: AIAvatarProps) {
     if (isOpen && messages.length === 0) {
       const welcomeMessage: ChatMessage = {
         id: 'welcome',
-        text: "Hello! I'm Autosys Assistant. I can help you with frequently asked questions about solar energy, pricing, installation, and subsidies. How can I assist you today?",
+        text: "Hello! I can help with industrial/commercial solar, net metering, AMC and dealer supply. For home solar, visit our sister company Autosys Indore (autosyssolar.com).",
         isUser: false,
         timestamp: new Date()
       };

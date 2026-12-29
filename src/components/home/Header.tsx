@@ -70,6 +70,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
     { name: 'Contact', href: '/contact' },
     { name: 'CSR', href: '/csr' },
     { name: 'Certifications', href: '/certifications' },
+    { name: 'Why Us', href: '/unique' },
   ];
 
   return (

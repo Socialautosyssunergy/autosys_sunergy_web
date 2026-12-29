@@ -39,7 +39,7 @@ const VideoReviewSection = dynamic(() => import('@/components/home/VideoReviewSe
   ssr: false,
   loading: () => (
     <div className="animate-pulse bg-gray-200 h-64 rounded-lg flex items-center justify-center">
-      <span className="text-gray-500">Loading video reviews...</span>
+      <span className="text-gray-500">Loading project videos...</span>
     </div>
   )
 });
@@ -149,7 +149,7 @@ export default function HomePageClient() {
                   } opacity-10`} />
                   <OptimizedImage 
                     src="about_hero_section_images/About_herosection_image1.png" 
-                    alt="Solar installation on a modern Indian rooftop with a clear blue sky"
+                    alt="DEMO image — industrial rooftop solar (placeholder)"
                     fill={true}
                     className="object-cover"
                     priority={true}
@@ -168,7 +168,7 @@ export default function HomePageClient() {
                     isDay ? 'bg-blue-600 text-white' : 'bg-blue-600 text-white'
                   } shadow-lg`}>
                     <span className="text-xs font-bold text-center leading-tight">
-                      25+<br />Years
+                      EPC<br />MP
                     </span>
                   </div>
                 </div>
@@ -179,13 +179,13 @@ export default function HomePageClient() {
             <div className="space-y-3 sm:space-y-4 lg:space-y-6 order-2" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
               <div className="space-y-1 sm:space-y-2 lg:space-y-3">
                 <h2 id="products-heading" className={`text-xl sm:text-2xl lg:text-4xl font-bold leading-tight ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
-                  Trusted Solar Products for{' '}
+                  Solar EPC & Supply for{' '}
                   <span className={`${isDay ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600'}`}>
-                    Every Home & Industry
+                    Factories & Businesses
                   </span>
                 </h2>
                 <p className={`text-sm sm:text-base lg:text-lg ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} max-w-xl`}>
-                  Explore Autosys Sunergy&apos;s certified range of high-performance solar components, engineered for reliability and maximum energy output.
+                  Industrial and commercial solar plants, plus panel and inverter supply for projects and dealer partners in Madhya Pradesh.
                 </p>
               </div>
 
@@ -194,7 +194,7 @@ export default function HomePageClient() {
                 {[
                   {
                     name: "Solar Panels",
-                    description: "540W+ Monocrystalline",
+                    description: "Project & trade supply",
                     icon: (
                       <svg className="w-4 h-4 sm:w-5 lg:w-6 sm:h-5 lg:h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M2 3h8v8H2V3zm0 10h8v8H2v-8zm10-10h8v8h-8V3zm0 10h8v8h-8v-8z"/>
@@ -270,22 +270,22 @@ export default function HomePageClient() {
                   <p className={`text-xs sm:text-sm lg:text-base font-semibold ${
                     isDay ? 'text-blue-600' : 'text-blue-400'
                   } mb-1`}>
-                    1st Choice of Progressive India
+                    Indore-based, serving Madhya Pradesh
                   </p>
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1 sm:gap-2 text-xs">
                     <div className="flex items-center space-x-1">
                       <CheckCircle className={`w-3 h-3 ${isDay ? 'text-blue-600' : 'text-blue-400'}`} />
-                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>MNRE Approved</span>
+                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>Industrial EPC</span>
                     </div>
                     <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} hidden sm:inline`}>•</span>
                     <div className="flex items-center space-x-1">
                       <Award className={`w-3 h-3 ${isDay ? 'text-blue-600' : 'text-blue-400'}`} />
-                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>ISO Certified</span>
+                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>O&M / AMC</span>
                     </div>
                     <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} hidden sm:inline`}>•</span>
                     <div className="flex items-center space-x-1">
                       <Shield className={`w-3 h-3 ${isDay ? 'text-blue-600' : 'text-blue-400'}`} />
-                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>30+ Years Warranty</span>
+                      <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>Dealer Supply</span>
                     </div>
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export default function HomePageClient() {
                       ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg sm:shadow-xl hover:shadow-xl sm:hover:shadow-2xl' 
                       : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg sm:shadow-xl hover:shadow-xl sm:hover:shadow-2xl'
                   }`}>
-                    <span>Explore Our Products</span>
+                    <span>Products & Dealer Supply</span>
                     <ArrowRight className="w-3 h-3 sm:w-4 lg:w-5 sm:h-4 lg:h-5 group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
                   
@@ -325,26 +325,26 @@ export default function HomePageClient() {
             <div className="flex items-center justify-center space-x-6 sm:space-x-8 lg:space-x-12">
               <div className="text-center">
                 <div className={`text-lg sm:text-xl lg:text-2xl font-bold ${isDay ? 'text-blue-600' : 'text-blue-400'}`}>
-                  2000+
+                  EPC
                 </div>
                 <div className={`text-xs sm:text-sm ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} leading-tight`}>
-                  Happy Customers
+                  Industrial & Commercial
                 </div>
               </div>
               <div className="text-center">
                 <div className={`text-lg sm:text-xl lg:text-2xl font-bold ${isDay ? 'text-blue-600' : 'text-blue-400'}`}>
-                  20+
+                  O&M
                 </div>
                 <div className={`text-xs sm:text-sm ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} leading-tight`}>
-                  MW Installed
+                  AMC Support
                 </div>
               </div>
               <div className="text-center">
                 <div className={`text-lg sm:text-xl lg:text-2xl font-bold ${isDay ? 'text-blue-600' : 'text-blue-400'}`}>
-                  4.9★
+                  Trade
                 </div>
                 <div className={`text-xs sm:text-sm ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} leading-tight`}>
-                  Customer Rating
+                  Dealer Supply
                 </div>
               </div>
             </div>
@@ -471,6 +471,7 @@ export default function HomePageClient() {
                         </div>
                         <span className="hidden sm:inline">{service.tag}</span>
                       </div>
+                      <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">DEMO</span>
                     </div>
 
                     {/* Bottom section with service type */}
@@ -508,6 +509,7 @@ export default function HomePageClient() {
 
       {/* Cinematic Solar Technology Showcase */}
       <section className="relative overflow-hidden w-full" aria-label="Solar Technology Showcase">
+        <span className="absolute left-3 top-3 z-20 rounded bg-amber-500 px-2 py-1 text-xs font-bold text-white">DEMO MEDIA</span>
         <div className="relative w-full">
           
           <div 
@@ -542,15 +544,15 @@ export default function HomePageClient() {
             <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 lg:p-6">
               <div className="max-w-xl lg:max-w-2xl">
                 <h3 className="text-sm sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
-                  Novasys 540Wp <span className="font-light text-blue-300">Bi-Facial</span>
+                  Solar Panels <span className="font-light text-blue-300">for Projects</span>
                 </h3>
                 
                 <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-white/80 text-xs sm:text-sm mb-1 sm:mb-2">
-                  <span>25-Year Warranty</span>
+                  <span>Datasheet on request</span>
                   <div className="w-1 h-1 bg-white/60 rounded-full hidden sm:block" />
-                  <span>Mono PERC</span>
+                  <span>Project supply</span>
                   <div className="w-1 h-1 bg-white/60 rounded-full hidden sm:block" />
-                  <span>540Wp</span>
+                  <span>Dealer supply</span>
                 </div>
 
                 <div className="flex items-center space-x-1">
@@ -635,7 +637,7 @@ export default function HomePageClient() {
                   <div className="w-1 h-1 bg-white/60 rounded-full hidden sm:block" />
                   <span>Grid-Tie Ready</span>
                   <div className="w-1 h-1 bg-white/60 rounded-full hidden sm:block" />
-                  <span>Wi-Fi Monitoring</span>
+                  <span>Monitoring by model</span>
                 </div>
 
                 <div className="flex items-center justify-end space-x-1">
@@ -703,7 +705,7 @@ export default function HomePageClient() {
             <div className="absolute bottom-0 right-0 p-2 sm:p-3 lg:p-6 text-right">
               <div className="max-w-xl lg:max-w-2xl">
                 <h3 className="text-sm sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
-                  Premium <span className="font-light text-blue-300">Accessories</span>
+                  Mounting & <span className="font-light text-blue-300">Accessories</span>
                 </h3>
                 
                 <div className="flex items-center justify-end space-x-1 sm:space-x-2 text-white/80 text-xs sm:text-sm mb-1 sm:mb-2">
@@ -721,11 +723,11 @@ export default function HomePageClient() {
                   <div className="w-2 sm:w-3 lg:w-6 h-0.5 bg-white rounded-full" />
                 </div>
 
-                <button className="group px-2 sm:px-3 lg:px-6 py-1 sm:py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-medium text-xs sm:text-sm hover:bg-white/20 transition-all duration-500 flex items-center space-x-1 sm:space-x-2">
-                  <span className="hidden sm:inline">Explore Our Solar Technology</span>
+                <Link href="/products" className="group px-2 sm:px-3 lg:px-6 py-1 sm:py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white font-medium text-xs sm:text-sm hover:bg-white/20 transition-all duration-500 flex items-center space-x-1 sm:space-x-2">
+                  <span className="hidden sm:inline">Explore Products & Dealer Supply</span>
                   <span className="sm:hidden">Explore</span>
                   <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </button>
+                </Link>
               </div>
             </div>
 
@@ -752,9 +754,9 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* Video Customer Reviews */}
+      {/* Project Videos */}
       <section 
-        aria-labelledby="testimonials-heading"
+        aria-labelledby="project-videos-heading"
         className={`py-8 sm:py-16 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
         }`}
@@ -766,13 +768,13 @@ export default function HomePageClient() {
             <div className={`inline-block px-3 sm:px-4 lg:px-6 py-1.5 sm:py-2 rounded-full mb-3 sm:mb-4 ${
               isDay ? 'bg-blue-100 text-blue-800' : 'bg-blue-900/50 text-blue-300'
             }`}>
-              <span className="text-xs sm:text-sm font-semibold tracking-wide">VIDEO TESTIMONIALS</span>
+              <span className="text-xs sm:text-sm font-semibold tracking-wide">PROJECT VIDEOS</span>
             </div>
-            <h2 id="testimonials-heading" className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
-              Real Stories from Our Customers
+            <h2 id="project-videos-heading" className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
+              Verified Project Videos
             </h2>
             <p className={`text-sm sm:text-base lg:text-lg max-w-3xl mx-auto ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-              Watch authentic video reviews from satisfied customers across Madhya Pradesh who have embraced solar energy with us.
+              Real installation videos are published here with client permission. Until then, ask us for relevant project references on WhatsApp.
             </p>
           </div>
           <Suspense fallback={<div className="text-center">Loading reviews...</div>}>
@@ -798,12 +800,12 @@ export default function HomePageClient() {
             <h2 id="projects-heading" className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 transition-colors duration-500 ${
               isDay ? 'text-slate-800' : 'text-slate-100'
             }`}>
-              Featured Projects & Success Stories
+              Industrial & Commercial Projects
             </h2>
             <p className={`max-w-3xl mx-auto text-sm sm:text-base lg:text-lg transition-colors duration-500 ${
               isDay ? 'text-slate-600' : 'text-slate-300'
             }`}>
-              Delivering excellence across India with enterprise-grade solar installations and measurable results.
+              Verified case studies are shared with client permission during proposal discussions. These are the facility types we build for.
             </p>
           </div>
 
@@ -812,40 +814,40 @@ export default function HomePageClient() {
             <div className="flex gap-4 overflow-x-auto pb-4 px-2">
               {[
                 {
-                  title: 'Trident Group Industrial Complex',
-                  capacity: '5.4 MW',
-                  location: 'Budhni, MP',
+                  title: 'Factory & Warehouse Rooftops',
+                  capacity: 'EPC',
+                  location: 'Madhya Pradesh',
                   type: 'Industrial',
-                  savings: '₹4.2Cr annually',
-                  carbonReduction: '5,400 tons CO₂/year',
-                  paybackPeriod: '4.2 years',
+                  savings: 'Sized from your bill',
+                  carbonReduction: 'Net-metering support',
+                  paybackPeriod: 'in proposal',
                   image: 'sample_solar_image.jpg',
-                  status: 'Operational',
-                  description: 'Large-scale rooftop installation with advanced monitoring systems'
+                  status: 'DEMO IMAGE',
+                  description: 'Rooftop and ground-mounted plants sized from your electricity bill and available area.'
                 },
                 {
-                  title: 'Medicap University Campus',
-                  capacity: '240 kW',
-                  location: 'Indore, MP',
-                  type: 'Educational',
-                  savings: '₹28L annually',
-                  carbonReduction: '240 tons CO₂/year',
-                  paybackPeriod: '5.1 years',
+                  title: 'Hospitals & Schools',
+                  capacity: 'EPC',
+                  location: 'Madhya Pradesh',
+                  type: 'Institutional',
+                  savings: 'Sized from your bill',
+                  carbonReduction: 'Net-metering support',
+                  paybackPeriod: 'in proposal',
                   image: 'sample_solar_image.jpg',
-                  status: 'Operational',
-                  description: 'Grid-tied system powering academic facilities and hostels'
+                  status: 'DEMO IMAGE',
+                  description: 'Grid-tied plants for institutions, with net-metering liaison and AMC support.'
                 },
                 {
-                  title: 'Pushp Masale Manufacturing',
-                  capacity: '225 kW',
-                  location: 'Indore, MP',
-                  type: 'Manufacturing',
-                  savings: '₹26L annually',
-                  carbonReduction: '225 tons CO₂/year',
-                  paybackPeriod: '4.8 years',
+                  title: 'Commercial Buildings',
+                  capacity: 'EPC',
+                  location: 'Madhya Pradesh',
+                  type: 'Commercial',
+                  savings: 'Sized from your bill',
+                  carbonReduction: 'Net-metering support',
+                  paybackPeriod: 'in proposal',
                   image: 'sample_solar_image.jpg',
-                  status: 'Operational',
-                  description: 'Hybrid system with battery backup for continuous operations'
+                  status: 'DEMO IMAGE',
+                  description: 'Commercial rooftop systems with structure, installation and maintenance support.'
                 }
               ].map((project, index) => (
                 <Link 
@@ -858,7 +860,7 @@ export default function HomePageClient() {
                   <div className="relative h-24 overflow-hidden">
                     <OptimizedImage 
                       src={project.image} 
-                      alt={`Solar installation for ${project.title}`}
+                      alt={`DEMO image — ${project.title} (placeholder)`}
                       fill={true}
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
                       sizes="256px"
@@ -898,7 +900,7 @@ export default function HomePageClient() {
                           ? 'text-amber-700 bg-amber-100' 
                           : 'text-blue-300 bg-blue-900/50'
                       }`}>
-                        ROI: {project.paybackPeriod}
+                        Payback: {project.paybackPeriod}
                       </div>
                     </div>
                     
@@ -914,7 +916,7 @@ export default function HomePageClient() {
                     <div className={`space-y-1 border-t pt-2 ${isDay ? 'border-gray-200' : 'border-slate-600'} ${TRANSITION_CLASSES.normal}`}>
                       <div className="flex justify-between text-xs">
                         <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-                          Savings
+                          Sizing
                         </span>
                         <span className={`font-semibold ${TRANSITION_CLASSES.colors} ${
                           isDay ? 'text-blue-600' : 'text-blue-400'
@@ -924,12 +926,12 @@ export default function HomePageClient() {
                       </div>
                       <div className="flex justify-between text-xs">
                         <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-                          CO₂ Saved
+                          Grid
                         </span>
                         <span className={`font-semibold ${TRANSITION_CLASSES.colors} ${
                           isDay ? 'text-blue-600' : 'text-blue-400'
                         }`}>
-                          {project.carbonReduction.split(' ')[0]} tons/yr
+                          {project.carbonReduction}
                         </span>
                       </div>
                     </div>
@@ -943,40 +945,40 @@ export default function HomePageClient() {
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto mb-8 sm:mb-12" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
             {[
               {
-                title: 'Trident Group Industrial Complex',
-                capacity: '5.4 MW',
-                location: 'Budhni, MP',
+                title: 'Factory & Warehouse Rooftops',
+                capacity: 'EPC',
+                location: 'Madhya Pradesh',
                 type: 'Industrial',
-                savings: '₹4.2Cr annually',
-                carbonReduction: '5,400 tons CO₂/year',
-                paybackPeriod: '4.2 years',
+                savings: 'Sized from your bill',
+                carbonReduction: 'Net-metering support',
+                paybackPeriod: 'in proposal',
                 image: 'sample_solar_image.jpg',
-                status: 'Operational',
-                description: 'Large-scale rooftop installation with advanced monitoring systems'
+                status: 'DEMO IMAGE',
+                description: 'Rooftop and ground-mounted plants sized from your electricity bill and available area.'
               },
               {
-                title: 'Medicap University Campus',
-                capacity: '240 kW',
-                location: 'Indore, MP',
-                type: 'Educational',
-                savings: '₹28L annually',
-                carbonReduction: '240 tons CO₂/year',
-                paybackPeriod: '5.1 years',
+                title: 'Hospitals & Schools',
+                capacity: 'EPC',
+                location: 'Madhya Pradesh',
+                type: 'Institutional',
+                savings: 'Sized from your bill',
+                carbonReduction: 'Net-metering support',
+                paybackPeriod: 'in proposal',
                 image: 'sample_solar_image.jpg',
-                status: 'Operational',
-                description: 'Grid-tied system powering academic facilities and hostels'
+                status: 'DEMO IMAGE',
+                description: 'Grid-tied plants for institutions, with net-metering liaison and AMC support.'
               },
               {
-                title: 'Pushp Masale Manufacturing',
-                capacity: '225 kW',
-                location: 'Indore, MP',
-                type: 'Manufacturing',
-                savings: '₹26L annually',
-                carbonReduction: '225 tons CO₂/year',
-                paybackPeriod: '4.8 years',
+                title: 'Commercial Buildings',
+                capacity: 'EPC',
+                location: 'Madhya Pradesh',
+                type: 'Commercial',
+                savings: 'Sized from your bill',
+                carbonReduction: 'Net-metering support',
+                paybackPeriod: 'in proposal',
                 image: 'sample_solar_image.jpg',
-                status: 'Operational',
-                description: 'Hybrid system with battery backup for continuous operations'
+                status: 'DEMO IMAGE',
+                description: 'Commercial rooftop systems with structure, installation and maintenance support.'
               }
             ].map((project, index) => (
               <Link 
@@ -989,7 +991,7 @@ export default function HomePageClient() {
                 <div className="relative h-40 sm:h-48 overflow-hidden">
                   <OptimizedImage 
                     src={project.image} 
-                    alt={`Solar installation for ${project.title}`}
+                    alt={`DEMO image — ${project.title} (placeholder)`}
                     fill={true}
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -1029,7 +1031,7 @@ export default function HomePageClient() {
                         ? 'text-amber-700 bg-amber-100' 
                         : 'text-blue-300 bg-blue-900/50'
                     }`}>
-                      ROI: {project.paybackPeriod}
+                      Payback: {project.paybackPeriod}
                     </div>
                   </div>
                   
@@ -1048,7 +1050,7 @@ export default function HomePageClient() {
                   <div className={`space-y-2 sm:space-y-3 border-t pt-3 sm:pt-4 ${isDay ? 'border-gray-200' : 'border-slate-600'} ${TRANSITION_CLASSES.normal}`}>
                     <div className="flex justify-between text-xs sm:text-sm">
                       <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-                        Annual Savings
+                        Sizing
                       </span>
                       <span className={`font-semibold ${TRANSITION_CLASSES.colors} ${
                         isDay ? 'text-blue-600' : 'text-blue-400'
@@ -1058,7 +1060,7 @@ export default function HomePageClient() {
                     </div>
                     <div className="flex justify-between text-xs sm:text-sm">
                       <span className={`${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-                        CO₂ Reduction
+                        Grid
                       </span>
                       <span className={`font-semibold ${TRANSITION_CLASSES.colors} ${
                         isDay ? 'text-blue-600' : 'text-blue-400'
@@ -1078,7 +1080,7 @@ export default function HomePageClient() {
                 ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl' 
                 : 'bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 shadow-lg hover:shadow-xl'
             }`}>
-              <span className="text-sm sm:text-base">View All Projects</span>
+              <span className="text-sm sm:text-base">Project References</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300" />
             </Link>
           </div>
@@ -1114,7 +1116,7 @@ export default function HomePageClient() {
             <p className={`text-sm sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed ${
               isDay ? 'text-slate-700' : 'text-slate-300'
             }`}>
-              Transform your energy costs with professional solar solutions. Get expert consultation and guaranteed performance.
+              Share your facility type, monthly electricity bill and roof area — we will size the plant and prepare a site-specific proposal.
             </p>
           </div>
 
@@ -1169,8 +1171,8 @@ export default function HomePageClient() {
                       icon: <MapPin className="w-5 h-5" />, 
                       title: 'Visit Our Office', 
                       value: 'A-1/C, Pologround Road, Indore', 
-                      desc: 'Experience center & showroom',
-                      action: '#',
+                      desc: 'Pologround Industrial Area, Indore 452015',
+                      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Road+Indore+452015',
                       color: 'text-purple-600'
                     }
                   ].map((contact, index) => (
@@ -1220,9 +1222,9 @@ export default function HomePageClient() {
                 }`}>
                   <div className="grid grid-cols-3 gap-2 lg:gap-4 text-center">
                     {[
-                      { number: '18+', label: 'Years Experience', icon: <Award className="w-3 h-3 lg:w-4 lg:h-4" /> },
-                      { number: '2000+', label: 'Happy Customers', icon: <Users className="w-3 h-3 lg:w-4 lg:h-4" /> },
-                      { number: '24/7', label: 'Support Available', icon: <Shield className="w-3 h-3 lg:w-4 lg:h-4" /> }
+                      { number: 'EPC', label: 'Industrial & Commercial', icon: <Award className="w-3 h-3 lg:w-4 lg:h-4" /> },
+                      { number: 'B2B', label: 'Business & Dealer Clients', icon: <Users className="w-3 h-3 lg:w-4 lg:h-4" /> },
+                      { number: 'AMC', label: 'O&M Support', icon: <Shield className="w-3 h-3 lg:w-4 lg:h-4" /> }
                     ].map((stat, index) => (
                       <div key={index} className="space-y-1 lg:space-y-2">
                         <div className={`inline-flex items-center justify-center w-6 h-6 lg:w-10 lg:h-10 rounded-full ${
@@ -1251,8 +1253,8 @@ export default function HomePageClient() {
             <div className="lg:col-span-5" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
               <ContactForm
                 formType="homepage"
-                title="Get Your Solar Quote"
-                subtitle="Personalized proposal with detailed ROI analysis"
+                title="Industrial / Dealer Enquiry"
+                subtitle="Share facility type, monthly bill and roof area — or your dealer supply requirement."
                 showUserTypeSelection={true}
                 isCompact={false}
                 isDay={isDay}
@@ -1279,10 +1281,10 @@ export default function HomePageClient() {
                     <span className="text-xs font-semibold tracking-wide">START TODAY</span>
                   </div>
                   <h3 className="text-lg lg:text-2xl font-bold mb-2 lg:mb-3 text-white">
-                    Start Saving Today
+                    Start With Your Bill
                   </h3>
                   <p className="text-blue-100 leading-relaxed text-xs lg:text-sm">
-                    Join 2000+ satisfied customers who are already saving with solar energy
+                    WhatsApp your latest electricity bill and roof area for a site-specific proposal.
                   </p>
                 </div>
 
@@ -1301,17 +1303,17 @@ export default function HomePageClient() {
                     className="w-full px-3 lg:px-6 py-2.5 lg:py-4 rounded-lg lg:rounded-xl font-bold border lg:border-2 border-white text-white hover:bg-white/10 transition-all duration-300 flex items-center justify-center space-x-2 lg:space-x-3 group"
                   >
                     <Play className="w-4 h-4 lg:w-5 lg:h-5 group-hover:scale-110 transition-transform duration-300" />
-                    <span className="text-sm lg:text-base">Watch Demo</span>
+                    <span className="text-sm lg:text-base">Project Gallery (Demo Media)</span>
                   </Link>
                 </div>
 
                 {/* Quick Features */}
                 <div className="space-y-1.5 lg:space-y-3">
                   {[
-                    'Free site assessment',
-                    '25-year warranty',
-                    'Government subsidy support',
-                    'EMI options available'
+                    'Site survey & plant sizing',
+                    'Net-metering liaison (MP)',
+                    'O&M / AMC support',
+                    'Panel & inverter dealer supply'
                   ].map((feature, index) => (
                     <div key={index} className="flex items-center space-x-2 lg:space-x-3 text-blue-100">
                       <CheckCircle className="w-3 h-3 lg:w-4 lg:h-4 text-green-400 flex-shrink-0" />
@@ -1340,7 +1342,7 @@ export default function HomePageClient() {
               Frequently Asked Questions
             </h2>
             <p className={`text-sm sm:text-base ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-              Get answers to common questions about solar installation and benefits.
+              Industrial solar cost, payback, net metering and AMC — answered for factories and businesses in Madhya Pradesh.
             </p>
           </div>
 
@@ -1352,7 +1354,7 @@ export default function HomePageClient() {
 
           <div className="text-center mt-4 sm:mt-6">
             <p className={`mb-3 sm:mb-4 text-xs sm:text-sm ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
-              Still have questions? Our experts are here to help!
+              Still have questions? Talk to our team on WhatsApp 8818880540.
             </p>
             <Link href="/contact" className={`px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-white transition-all duration-300 text-xs sm:text-sm ${hoverEffects.scale} ${
               isDay 

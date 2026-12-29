@@ -189,18 +189,18 @@ export default function ContactForm({
         return (
           <div>
             <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
-              Monthly Electricity Bill
+              Dealer Requirement
             </label>
-            <select 
+            <select
               className={commonClasses}
               value={formData.monthly_bill || ''}
               onChange={(e) => handleInputChange('monthly_bill', e.target.value)}
             >
-              <option value="">Select bill range</option>
-              <option value="2-5k">₹2,000 - ₹5,000</option>
-              <option value="5-15k">₹5,000 - ₹15,000</option>
-              <option value="15-50k">₹15,000 - ₹50,000</option>
-              <option value="50k+">₹50,000+</option>
+              <option value="">Select requirement</option>
+              <option value="dealer-panels">Solar panels — bulk supply</option>
+              <option value="dealer-inverters">Inverters — bulk supply</option>
+              <option value="dealer-structures">Mounting structures</option>
+              <option value="dealer-mixed">Panels + inverters + accessories</option>
             </select>
           </div>
         );
@@ -284,7 +284,7 @@ export default function ContactForm({
           Thank You!
         </h3>
         <p className={`text-sm ${themeClasses.textSecondary} mb-6`}>
-          We&apos;ve received your inquiry and will contact you within 24 hours with a detailed proposal.
+          We&apos;ve received your enquiry. Our team will contact you on call/WhatsApp. For anything urgent, WhatsApp +91 88188 80540.
         </p>
         <button
           onClick={() => {
@@ -463,7 +463,7 @@ export default function ContactForm({
             rows={isCompact ? 3 : 4}
             required
             className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
-            placeholder="Tell us about your solar requirements..."
+            placeholder="Facility type, monthly bill, roof area — or dealer requirement (panels/inverters, quantity, city)..."
             value={formData.message}
             onChange={(e) => handleInputChange('message', e.target.value)}
           />

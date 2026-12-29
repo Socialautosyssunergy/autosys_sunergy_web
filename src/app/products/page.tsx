@@ -7,7 +7,6 @@ import 'aos/dist/aos.css';
 import { 
   Search,
   Star,
-  CheckCircle,
   ArrowRight,
   TrendingUp,
   Award,
@@ -28,46 +27,33 @@ import {
   SortAsc,
   Package,
   ShoppingCart,
-  Download,
   Eye,
   Heart,
   Share2,
   Truck,
   BadgeCheck,
-  AlertCircle,
   ThumbsUp
 } from 'lucide-react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
 import Link from 'next/link';
-import { 
-  fetchProductCategories,
-  fetchProductStats,
-  getBrands,
-  getProductTestimonials,
-  getAllProducts,
-  searchProducts,
-  sortProducts,
-  filterProducts
+import {
+  productCategories,
+  sortProducts
 } from '@/data/products';
+import { getProductsWithFallback } from '@/lib/sanityCatalog';
 import { Product, ProductCategory } from '@/data/products/types';
-
-interface ProductTestimonial {
-  id: number;
-  customerName: string;
-  company: string;
-  location: string;
-  product: string;
-  testimonial: string;
-  rating: number;
-  date: string;
-  avatar: string;
-}
 
 const ProductsPage = () => {
   const { theme, isDay } = useTheme();
   const themeClasses = getThemeClasses(theme);
   const hoverClasses = getThemeHover(theme);
+
+  // Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled).
+  const whatsappHref = (productTitle?: string) =>
+    `https://wa.me/918818880540?text=${encodeURIComponent(
+      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${productTitle ?? 'Novasys panels / Microtek inverters / GI structure'}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
+    )}`;
 
   // State management
   const [searchQuery, setSearchQuery] = useState('');
@@ -86,7 +72,6 @@ const ProductsPage = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [brands, setBrands] = useState<string[]>([]);
   const [stats, setStats] = useState({ totalProducts: 0, categories: 0, brands: 0, avgRating: 0 });
-  const [testimonials, setTestimonials] = useState<ProductTestimonial[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Load data on component mount
@@ -95,26 +80,36 @@ const ProductsPage = () => {
       try {
         setLoading(true);
         
-        // Load all data in parallel
-        const [
-          categoriesData,
-          allProductsData,
-          brandsData,
-          statsData,
-          testimonialsData
-        ] = await Promise.all([
-          fetchProductCategories(),
-          getAllProducts(),
-          getBrands(),
-          fetchProductStats(),
-          getProductTestimonials()
-        ]);
+        // Published Sanity products win; empty/error falls back to the
+        // static catalogue. Categories/brands/stats derive from whichever
+        // list is shown, so filters always match the products on page.
+        const { products: allProductsData } = await getProductsWithFallback();
+
+        const categoriesData = productCategories
+          .map((category) => {
+            const inCategory = allProductsData.filter(
+              (product) => product.category === category.id
+            );
+            return {
+              ...category,
+              mainProducts: inCategory.slice(0, 3),
+              totalProducts: inCategory.length,
+            };
+          })
+          .filter((category) => category.totalProducts > 0);
+        const brandsData = Array.from(
+          new Set(allProductsData.map((product) => product.brand).filter(Boolean))
+        ).sort();
 
         setCategories(categoriesData as ProductCategory[]);
         setProducts(allProductsData as Product[]);
         setBrands(brandsData);
-        setStats(statsData);
-        setTestimonials(testimonialsData as ProductTestimonial[]);
+        setStats({
+          totalProducts: allProductsData.length,
+          categories: categoriesData.length,
+          brands: brandsData.length,
+          avgRating: 0,
+        });
       } catch (error) {
         console.error('Error loading product data:', error);
       } finally {
@@ -184,30 +179,6 @@ const ProductsPage = () => {
     return tokens.slice(0, 2).join(' ');
   };
 
-  // Helper to shorten lead time strings (e.g. "4-6 weeks" -> "4-6")
-  const shortenLeadTime = (l?: string) => {
-    if (!l) return 'N/A';
-    const t = l.trim();
-    if (!t) return 'N/A';
-    const tokens = t.split(/\s+/);
-    return tokens[0];
-  };
-
-  const renderStars = (rating: number) => {
-    return (
-      <div className="flex items-center space-x-1">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            className={`w-4 h-4 ${
-              star <= rating ? 'text-yellow-400 fill-current' : 'text-gray-300'
-            }`}
-          />
-        ))}
-      </div>
-    );
-  };
-
   const ProductCard = ({ product }: { product: Product }) => {
     const IconComponent = product.icon;
     
@@ -229,6 +200,9 @@ const ProductsPage = () => {
               ? 'bg-gradient-to-t from-black/20 to-transparent' 
               : 'bg-gradient-to-t from-blue-500/20 to-transparent'
           }`}></div>
+          {(product.imageIsDemo ?? true) && (
+            <span className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] sm:text-[10px] font-medium">Demo media</span>
+          )}
           
           {/* Quick action buttons - Hidden on mobile, Desktop only */}
           <div className="hidden sm:flex absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col space-y-2">
@@ -268,9 +242,19 @@ const ProductsPage = () => {
               {product.brand}
             </p>
             
+            <p className={`text-xs mb-2 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>{product.price}</p>
+
             {/* Spacer to push button to bottom */}
             <div className="flex-grow"></div>
-            
+
+            <a
+              href={product.dealerCtaLink || whatsappHref(product.title)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-1.5 mb-1.5 rounded-lg text-xs font-semibold text-center bg-green-600 text-white hover:bg-green-700 transition-all duration-300"
+            >
+              {product.dealerCtaText || 'WhatsApp Rate / Stock'}
+            </a>
             <Link
               href={`/products/${product.id}`}
               className={`w-full py-1.5 rounded-lg text-xs font-semibold text-center transition-all duration-300 ${
@@ -324,33 +308,19 @@ const ProductsPage = () => {
                 </div>
               )}
               <div>
-                <span className="text-gray-500">MOQ:</span>
-                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.moq.split(' ')[0]}</span>
+                <span className="text-gray-500">Supply:</span>
+                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>Bulk / Dealer</span>
               </div>
               <div>
-                <span className="text-gray-500">Time:</span>
-                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{shortenLeadTime(product.leadTime)}</span>
+                <span className="text-gray-500">Rate:</span>
+                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.price === 'Price on request' ? 'On request' : product.price}</span>
               </div>
             </div>
 
-            {/* Rating and Stock Status - Desktop Only */}
+            {/* Price / stock - confirmed on enquiry, nothing published */}
             <div className="flex items-center justify-between mb-3">
-              {product.rating ? (
-              <div className="flex items-center gap-1">
-                <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                <span className={`text-xs font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.rating}</span>
-                <span className={`text-xs ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>({product.reviews})</span>
-              </div>) : <span className="text-xs text-slate-500">Price on request</span>}
-              <div className="flex items-center space-x-1">
-                {product.inStock ? (
-                  <CheckCircle className="w-3 h-3 text-green-500" />
-                ) : (
-                  <AlertCircle className="w-3 h-3 text-red-500" />
-                )}
-                <span className={`text-xs ${product.inStock ? 'text-green-500' : 'text-red-500'}`}>
-                  {product.inStock ? 'In Stock' : 'Out of Stock'}
-                </span>
-              </div>
+              <span className="text-xs font-medium text-slate-500">{product.price}</span>
+              <span className="text-xs text-slate-500">Stock: confirm on enquiry</span>
             </div>
 
             {/* Spacer to push buttons to bottom */}
@@ -358,14 +328,17 @@ const ProductsPage = () => {
 
             {/* Action Buttons - Desktop Only */}
             <div className="flex flex-col gap-2 mt-auto">
-              <button 
+              <a
+                href={product.dealerCtaLink || whatsappHref(product.title)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
-                  isDay 
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-blue-500/25' 
-                    : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 shadow-md hover:shadow-blue-400/25'
+                  isDay
+                    ? 'bg-gradient-to-r from-green-600 to-green-700 text-white hover:from-green-700 hover:to-green-800 shadow-md hover:shadow-green-500/25'
+                    : 'bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-green-400/25'
                 }`}>
-                Request Price
-              </button>
+                {product.dealerCtaText || 'WhatsApp Rate / Stock'}
+              </a>
               <Link 
                 href={`/products/${product.id}`}
                 className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
@@ -395,6 +368,9 @@ const ProductsPage = () => {
               alt={product.title}
               className="w-full h-full object-cover rounded-lg"
             />
+            {(product.imageIsDemo ?? true) && (
+              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-medium">Demo media</span>
+            )}
           </div>
 
           {/* Product Info */}
@@ -414,11 +390,16 @@ const ProductsPage = () => {
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-w-[140px]">
-                <button className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
-                  'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-blue-500/25'
-                }`}>
-                  Request Price
-                </button>
+                <a
+                  href={product.dealerCtaLink || whatsappHref(product.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold text-center transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
+                    'bg-gradient-to-r from-green-600 to-green-700 text-white hover:from-green-700 hover:to-green-800 shadow-md hover:shadow-green-500/25'
+                  }`}
+                >
+                  {product.dealerCtaText || 'WhatsApp Rate / Stock'}
+                </a>
                 <Link 
                   href={`/products/${product.id}`}
                   className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center ${
@@ -445,12 +426,12 @@ const ProductsPage = () => {
                 </div>
               )}
               <div>
-                <span className="text-xs text-gray-500">MOQ</span>
-                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{product.moq.split(' ')[0]}</div>
+                <span className="text-xs text-gray-500">Supply</span>
+                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>Bulk / Dealer</div>
               </div>
               <div>
-                <span className="text-xs text-gray-500">Time</span>
-                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{shortenLeadTime(product.leadTime)}</div>
+                <span className="text-xs text-gray-500">Rate</span>
+                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{product.price === 'Price on request' ? 'On request' : product.price}</div>
               </div>
             </div>
 
@@ -473,21 +454,8 @@ const ProductsPage = () => {
             {/* Bottom Row */}
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
-                {product.rating ? (
-                <div className="flex items-center space-x-2">
-                  {renderStars(product.rating)}
-                  <span className="text-sm text-gray-500">({product.reviews})</span>
-                </div>) : <span className="text-sm text-gray-500">Price on request</span>}
-                <div className="flex items-center space-x-1">
-                  {product.inStock ? (
-                    <CheckCircle className="w-4 h-4 text-green-500" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 text-red-500" />
-                  )}
-                  <span className={`text-xs ${product.inStock ? 'text-green-500' : 'text-red-500'}`}>
-                    {product.inStock ? 'In Stock' : 'Out of Stock'}
-                  </span>
-                </div>
+                <span className="text-sm text-gray-500">{product.price}</span>
+                <span className="text-xs text-gray-500">Stock: confirm on enquiry</span>
               </div>
               <div className="flex gap-2">
                 <Link 
@@ -498,15 +466,17 @@ const ProductsPage = () => {
                 >
                   View Details
                 </Link>
-                <Link 
-                  href="/contact"
+                <a
+                  href={product.dealerCtaLink || whatsappHref(product.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`px-4 py-2.5 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center justify-center ${
                     'bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-700 hover:from-emerald-200 hover:to-emerald-300 border border-emerald-300 hover:border-emerald-400 shadow-md hover:shadow-emerald-300/25'
                   }`}
-                  title="Get Quote for this product"
+                  title="WhatsApp rate and stock enquiry for this product"
                 >
                   <ShoppingCart className="w-4 h-4" />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -530,37 +500,62 @@ const ProductsPage = () => {
                 ? 'bg-blue-100 text-blue-800 border border-blue-200' 
                 : 'bg-blue-900/50 text-blue-300 border border-blue-400/30'
             }`} data-aos="zoom-in" data-aos-delay="100">
-              COMPREHENSIVE SOLAR PRODUCTS
+              TRADING &amp; DEALER SUPPLY — MADHYA PRADESH
             </div>
             
             <h1 className={`text-2xl sm:text-4xl md:text-6xl font-black mb-3 sm:mb-6 ${
               isDay ? 'text-slate-800' : 'text-white'
             }`} data-aos="fade-up" data-aos-delay="200">
-              Solar Products for
+              Bulk Solar Supply for
               <span className={`block bg-gradient-to-r ${
-                isDay 
-                  ? 'from-blue-600 via-blue-500 to-blue-500' 
+                isDay
+                  ? 'from-blue-600 via-blue-500 to-blue-500'
                   : 'from-blue-400 to-cyan-400'
               } bg-clip-text text-transparent`}>
-                B2B Partners
+                Dealers &amp; Installers
               </span>
             </h1>
             
             <p className={`text-sm sm:text-xl max-w-3xl mx-auto ${
               isDay ? 'text-slate-600' : 'text-slate-300'
             }`} data-aos="fade-up" data-aos-delay="300">
-              Comprehensive range of premium solar products for dealers, installers, and system integrators. 
-              Enquiry-based pricing with technical support for dealers and installers.
+              Novasys solar panels, Microtek inverters and GI structure — bulk supply for solar
+              dealers, installers and EPC companies in Madhya Pradesh. Price on request: share the
+              product, quantity and city, and rate and stock are confirmed on your enquiry.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5 sm:mt-8">
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-green-600 text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+              >
+                WhatsApp Rate / Stock — 88188 80540
+              </a>
+              <Link
+                href="/contact"
+                className={`px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold border-2 transition-colors inline-flex items-center justify-center text-sm sm:text-base ${
+                  isDay ? 'border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white' : 'border-blue-400 text-blue-300 hover:bg-blue-500 hover:text-white'
+                }`}
+              >
+                Bulk / Dealer Enquiry
+              </Link>
+            </div>
+            <p className={`text-xs sm:text-sm mt-4 ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+              This page is for trading / bulk supply only. Looking for a home or commercial rooftop
+              installation instead? See our{' '}
+              <Link href="/services" className="underline font-medium">Services</Link>{' '}
+              or <Link href="/contact" className="underline font-medium">contact us</Link>.
             </p>
           </div>
 
           {/* Quick Stats - Compact Mobile */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-12" data-aos="fade-up" data-aos-delay="400">
             {[
-              { label: 'Products', value: `${stats.totalProducts}+`, icon: Package },
-              { label: 'Brands', value: `${stats.brands}+`, icon: Award },
+              { label: 'Product Lines', value: `${stats.totalProducts}`, icon: Package },
+              { label: 'Trading Lines', value: '3', icon: Award },
               { label: 'Categories', value: `${stats.categories}`, icon: Grid3X3 },
-              { label: 'Enquiry', value: 'B2B', icon: Star }
+              { label: 'Pricing', value: 'On Request', icon: Star }
             ].map((stat, index) => (
               <div key={index} className={`text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl backdrop-blur-sm border ${
                 isDay 
@@ -642,7 +637,7 @@ const ProductsPage = () => {
                 <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 text-blue-300 w-3.5 h-3.5" />
                 <input
                   type="text"
-                  placeholder="Search products..."
+                  placeholder="Search Novasys, Microtek, GI..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-48 pl-8 pr-3 py-1.5 text-sm bg-blue-700 text-white placeholder-blue-300 border border-blue-500 rounded-md focus:ring-2 focus:ring-white focus:border-transparent"
@@ -668,7 +663,6 @@ const ProductsPage = () => {
                 className="px-2.5 py-1.5 text-sm bg-blue-700 text-white border border-blue-500 rounded-md focus:ring-2 focus:ring-white"
               >
                 <option value="featured">Featured</option>
-                <option value="popular">Popular</option>
                                 <option value="name-asc">Name A-Z</option>
                 <option value="name-desc">Name Z-A</option>
               </select>
@@ -769,109 +763,99 @@ const ProductsPage = () => {
         </div>
       </section>
 
-      {/* Customer Testimonials - only when verified reviews exist */}
-      {testimonials.length > 0 && (<section className="py-8 sm:py-16 bg-gradient-to-br from-blue-50 to-blue-100">
+      {/* Who this is for / how ordering works / FAQ */}
+      <section className="py-8 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-12">
-            <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2 sm:mb-4`}>What Our B2B Partners Say</h2>
-            <p className={`text-sm sm:text-lg ${themeClasses.textSecondary}`}>Trusted by solar dealers and installers across India</p>
+          <div className="text-center mb-6 sm:mb-10">
+            <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2`}>Who This Supply Is For</h2>
+            <p className={`text-sm sm:text-lg ${themeClasses.textSecondary}`}>
+              Trading enquiries from businesses buying for resale or project execution in Madhya Pradesh.
+            </p>
           </div>
-          
-          {/* Mobile: Horizontal Scroll, Desktop: Grid */}
-          <div className="block sm:hidden">
-            <div className="overflow-x-auto scrollbar-hide pb-4">
-              <div className="flex space-x-4 min-w-max">
-                {testimonials.map((testimonial) => (
-                  <div key={testimonial.id} className={`${themeClasses.card} rounded-xl p-4 w-72 flex-shrink-0`}>
-                    <div className="flex items-center mb-3">
-                      <img
-                        src={testimonial.avatar}
-                        alt={testimonial.customerName}
-                        className="w-10 h-10 rounded-full mr-3"
-                      />
-                      <div>
-                        <h4 className={`font-semibold text-sm ${themeClasses.textPrimary}`}>{testimonial.customerName}</h4>
-                        <p className={`text-xs ${themeClasses.textSecondary}`}>{testimonial.company}</p>
-                        <p className="text-xs text-gray-500">{testimonial.location}</p>
-                      </div>
-                    </div>
-                    
-                    <div className="mb-3">
-                      {renderStars(testimonial.rating)}
-                    </div>
-                    
-                    <p className={`${themeClasses.textSecondary} mb-3 italic text-sm line-clamp-3`}>
-                      &quot;{testimonial.testimonial}&quot;
-                    </p>
-                    
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-blue-600 font-medium truncate">{testimonial.product}</span>
-                      <span className="text-gray-500">{testimonial.date}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Desktop: Original Grid */}
-          <div className="hidden sm:grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className={`${themeClasses.card} rounded-xl p-6`}>
-                <div className="flex items-center mb-4">
-                  <img
-                    src={testimonial.avatar}
-                    alt={testimonial.customerName}
-                    className="w-12 h-12 rounded-full mr-4"
-                  />
-                  <div>
-                    <h4 className={`font-semibold ${themeClasses.textPrimary}`}>{testimonial.customerName}</h4>
-                    <p className={`text-sm ${themeClasses.textSecondary}`}>{testimonial.company}</p>
-                    <p className="text-xs text-gray-500">{testimonial.location}</p>
-                  </div>
-                </div>
-                
-                <div className="mb-4">
-                  {renderStars(testimonial.rating)}
-                </div>
-                
-                <p className={`${themeClasses.textSecondary} mb-4 italic`}>
-                  &quot;{testimonial.testimonial}&quot;
-                </p>
-                
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-blue-600 font-medium">{testimonial.product}</span>
-                  <span className="text-gray-500">{testimonial.date}</span>
-                </div>
+          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
+            {[
+              { title: 'Solar Dealers', text: 'Stock Novasys panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.' },
+              { title: 'Installers', text: 'Source panels, inverters and structure for your ongoing rooftop and ground-mount jobs without holding every line yourself. Share the requirement, get rate and stock confirmed.' },
+              { title: 'EPC Companies', text: 'Bulk material supply for commercial and industrial projects. Share the bill of quantities and delivery city so availability can be checked before you commit.' },
+            ].map((item) => (
+              <div key={item.title} className={`${themeClasses.card} rounded-xl p-5 sm:p-6`}>
+                <h3 className={`font-semibold text-base sm:text-lg ${themeClasses.textPrimary} mb-2`}>{item.title}</h3>
+                <p className={`text-sm ${themeClasses.textSecondary}`}>{item.text}</p>
               </div>
             ))}
           </div>
+
+          <div className="text-center mb-6 sm:mb-10">
+            <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2`}>How Ordering Works</h2>
+            <p className={`text-sm sm:text-lg ${themeClasses.textSecondary}`}>Price on request — no published rate list, every quote is against a real requirement.</p>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
+            {[
+              { step: '1. Send Your Enquiry', text: 'WhatsApp or use the contact form with the product, quantity, your city, and whether you are a dealer, installer or EPC company.' },
+              { step: '2. Rate & Stock Confirmed', text: 'We confirm the current rate and stock position for that quantity and city on your enquiry — nothing is assumed from this page.' },
+              { step: '3. Dispatch', text: 'Once the quote is accepted, dispatch is arranged as confirmed with you. Delivery terms for your city are confirmed on the enquiry itself.' },
+            ].map((item) => (
+              <div key={item.step} className={`${themeClasses.card} rounded-xl p-5 sm:p-6`}>
+                <h3 className={`font-semibold text-base sm:text-lg ${themeClasses.textPrimary} mb-2`}>{item.step}</h3>
+                <p className={`text-sm ${themeClasses.textSecondary}`}>{item.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            <h2 className={`text-xl sm:text-3xl font-bold text-center ${themeClasses.textPrimary} mb-6`}>Dealer Enquiry FAQs</h2>
+            <div className="space-y-3">
+              {[
+                { q: 'How is bulk pricing decided?', a: 'Pricing is on request and depends on the product, quantity and delivery city. Share those three details on WhatsApp or the contact form and the current rate is confirmed on your enquiry.' },
+                { q: 'Is stock available right now?', a: 'Stock position changes with orders, so it is not published here. Ask on WhatsApp with the product and quantity and availability is confirmed on your enquiry before you commit.' },
+                { q: 'Which areas do you supply to?', a: 'This trading supply is aimed at dealers, installers and EPC companies in Madhya Pradesh. Delivery feasibility and terms for your specific city are confirmed on enquiry.' },
+                { q: 'I need a rooftop system for my home or business, not bulk material. Where do I go?', a: 'This page is only for trading / bulk supply. For installation, see our Services page or contact us and the requirement will be routed correctly.' },
+              ].map((item) => (
+                <details key={item.q} className={`${themeClasses.card} rounded-xl p-4 sm:p-5`}>
+                  <summary className={`font-semibold text-sm sm:text-base cursor-pointer ${themeClasses.textPrimary}`}>{item.q}</summary>
+                  <p className={`text-sm mt-2 ${themeClasses.textSecondary}`}>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className={`text-sm text-center mt-6 ${themeClasses.textSecondary}`}>
+              Also see our <Link href="/services" className="underline font-medium">Services</Link> for
+              installation work, or send a <Link href="/contact" className="underline font-medium">bulk / dealer enquiry</Link>.
+            </p>
+          </div>
         </div>
-      </section>)}
+      </section>
 
       {/* CTA Section - Compact Mobile */}
       <section className="py-8 sm:py-16 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl sm:text-3xl font-bold text-white mb-2 sm:mb-4">
-            Ready to Partner with Us?
+            Need a Bulk Rate?
           </h2>
           <p className="text-sm sm:text-xl text-blue-100 mb-4 sm:mb-8">
-            Talk to our team about dealer and installer supply for your next project
+            Send the product, quantity and city — rate and stock are confirmed on your enquiry.
+            Call or WhatsApp +91 88188 80540.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Link
-              href="/contact"
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-white text-blue-600 px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
             >
               <Phone className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-              Contact Our Sales Team
-            </Link>
+              WhatsApp Rate / Stock
+            </a>
             <Link
               href="/contact"
               className="border-2 border-white text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
             >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-              Request Catalog
+              Bulk / Dealer Enquiry
+            </Link>
+            <Link
+              href="/services"
+              className="border-2 border-white/60 text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+            >
+              Installation Services
             </Link>
           </div>
         </div>

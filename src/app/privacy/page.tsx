@@ -45,7 +45,7 @@ export default function PrivacyPage() {
             <p className={`text-sm mt-4 ${
               isDay ? 'text-slate-500' : 'text-slate-400'
             }`}>
-              Last updated: {new Date().toLocaleDateString()}
+              Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015
             </p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
                 Introduction
               </h2>
               <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                Autosys Sunergy (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+                Autosys Sunergy Pvt. Ltd. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
               </p>
             </div>
 
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
               </h3>
               <ul className={`list-disc pl-6 mb-4 space-y-2 ${themeClasses.textSecondary}`}>
                 <li>Name and contact information (email, phone number, address)</li>
-                <li>Property details for solar installation assessments</li>
+                <li>Facility, roof and electricity-bill details you share for a solar proposal</li>
                 <li>Energy consumption data and utility bills</li>
                 <li>Payment and billing information</li>
                 <li>Communication preferences</li>
@@ -198,7 +198,7 @@ export default function PrivacyPage() {
               <div className="space-y-2">
                 <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
                   <Mail className="w-4 h-4" />
-                  <span>privacy@autosyssunergy.com</span>
+                  <span>social@autosyssunergy.com</span>
                 </div>
                 <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
                   <Phone className="w-4 h-4" />

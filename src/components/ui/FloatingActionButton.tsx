@@ -28,19 +28,19 @@ export default function FloatingActionButton() {
     {
       icon: <MessageCircle className="w-5 h-5" />,
       label: "WhatsApp",
-      action: () => window.open('https://wa.me/918818880540?text=Hello, I need information about solar installation'),
+      action: () => window.open('https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20details%20for%20a%20commercial%2Findustrial%20solar%20project.'),
       color: "bg-green-600 hover:bg-green-700"
     },
     {
       icon: <Calculator className="w-5 h-5" />,
-      label: "ROI Calculator",
-      action: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }),
+      label: "Industrial Enquiry",
+      action: () => window.open('https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20a%20solar%20plant%20for%20my%20factory%2Fbusiness.'),
       color: "bg-blue-500 hover:bg-blue-600"
     },
     {
       icon: <Calendar className="w-5 h-5" />,
-      label: "Book Visit",
-      action: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }),
+      label: "Dealer Enquiry",
+      action: () => window.open('https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20am%20a%20solar%20dealer%2Fvendor%20and%20want%20panel%2Finverter%20supply%20details.'),
       color: "bg-purple-500 hover:bg-purple-600"
     }
   ];

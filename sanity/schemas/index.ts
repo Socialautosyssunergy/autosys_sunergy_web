@@ -1,21 +1,31 @@
 import post from './post'
 import category from './category'
 import author from './author'
+import service from './service'
+import product from './product'
+import project from './project'
 import siteMedia from './siteMedia'
 
-// Sanity: blog + site media (photos/videos). Business data is static in code.
+// Sanity (project qepvii24, dataset production): services, products, blog,
+// projects aur site media. Jab tak Sanity mein service/product documents
+// publish nahi hote, website static data (src/data) dikhati hai.
 export const schemaTypes = [
-  // Blog schemas only
-  post, 
-  category, 
+  service,
+  product,
+  post,
+  category,
   author,
-  siteMedia
+  project,
+  siteMedia,
 ]
 
 // Export individual schemas for flexibility
-export { 
-  post, 
-  category, 
+export {
+  service,
+  product,
+  post,
+  category,
   author,
-  siteMedia
+  project,
+  siteMedia,
 }

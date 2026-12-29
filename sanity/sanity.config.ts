@@ -7,21 +7,23 @@ import {autoFillPlugin} from './plugins/autoFill'
 import {schemaTypes} from './schemas'
 
 /**
- * Sanity CMS Configuration - BLOG/SEO ONLY
- * 
- * ⚠️ IMPORTANT: Sanity is now used EXCLUSIVELY for blog content management
- * 
- * Content Management:
- * - ✅ Blog Posts (via Sanity) - For SEO and content marketing
- * - ✅ Blog Categories (via Sanity)
- * - ✅ Blog Authors (via Sanity)
- * - ❌ Products (via Supabase) - All product data managed in Supabase
- * - ❌ Services (via Supabase) - All service data managed in Supabase
- * - ❌ Projects (via Supabase) - All project data managed in Supabase
+ * Sanity CMS Configuration — Autosys Sunergy
+ * Project qepvii24, dataset production. Studio: /studio
+ *
+ * Desk structure (simple labels):
+ * - Services    -> /services page ki services
+ * - Products    -> /products trading catalogue
+ * - Blog Posts  -> blog posts + unki categories/authors
+ * - Projects    -> project entries
+ * - Site Media  -> site ki photos/videos
+ *
+ * Jab tak Services/Products mein kuch publish nahi hota, website apna
+ * static data dikhati hai (fallback) — khaali page kabhi nahi aayega.
+ * Client guide: repo root mein SANITY-GUIDE.md
  */
 export default defineConfig({
   name: 'default',
-  title: 'AutoSys Sunergy CMS - Blog Management',
+  title: 'AutoSys Sunergy CMS',
 
   projectId: 'qepvii24',
   dataset: 'production',
@@ -32,20 +34,44 @@ export default defineConfig({
         S.list()
           .title('Content')
           .items([
-            // Blog Section (ONLY content type in Sanity)
             S.listItem()
-              .title('📝 Blog Posts')
+              .title('Services')
+              .schemaType('service')
+              .child(S.documentTypeList('service').title('Services')),
+            S.listItem()
+              .title('Products')
+              .schemaType('product')
+              .child(S.documentTypeList('product').title('Products')),
+            S.listItem()
+              .title('Blog Posts')
               .schemaType('post')
-              .child(S.documentTypeList('post')),
+              .child(
+                S.list()
+                  .title('Blog Posts')
+                  .items([
+                    S.listItem()
+                      .title('All Blog Posts')
+                      .schemaType('post')
+                      .child(S.documentTypeList('post').title('Blog Posts')),
+                    S.listItem()
+                      .title('Blog Categories')
+                      .schemaType('category')
+                      .child(S.documentTypeList('category').title('Blog Categories')),
+                    S.listItem()
+                      .title('Blog Authors')
+                      .schemaType('author')
+                      .child(S.documentTypeList('author').title('Blog Authors')),
+                  ]),
+              ),
             S.listItem()
-              .title('📁 Blog Categories')
-              .schemaType('category')
-              .child(S.documentTypeList('category')),
+              .title('Projects')
+              .schemaType('project')
+              .child(S.documentTypeList('project').title('Projects')),
             S.listItem()
-              .title('✍️ Blog Authors')
-              .schemaType('author')
-              .child(S.documentTypeList('author')),
-          ])
+              .title('Site Media')
+              .schemaType('siteMedia')
+              .child(S.documentTypeList('siteMedia').title('Site Media')),
+          ]),
     }),
     codeInput(),
     autoFillPlugin(),

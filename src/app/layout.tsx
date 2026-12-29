@@ -44,18 +44,11 @@ export const metadata: Metadata = {
         "industrial solar EPC Madhya Pradesh",
         "commercial rooftop solar Indore",
         "factory solar plant cost",
-        "best solar company Madhya Pradesh", 
-        "solar energy solutions MP",
-        
-        "solar inverter Indore",
-        "rooftop solar installation MP",
-        
-        "commercial solar systems Indore",
-        
-        "solar power plant installation",
+        "commercial rooftop solar Madhya Pradesh",
+        "solar O&M AMC Madhya Pradesh",
+        "solar panel dealer supply MP",
+        "net metering industrial MP",
         "Autosys Sunergy",
-        "solar company Indore",
-        "solar installation services MP",
         
       ],
       ogImage: "/Autosys_sunergy_logo_v2.jpg",

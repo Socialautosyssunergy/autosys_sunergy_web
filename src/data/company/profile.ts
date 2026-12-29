@@ -23,10 +23,11 @@ export const companyProfile = {
     "Authorized Distributor of Microtek Solar Inverters"
   ],
   
+  // Focus labels, not invented counts — verified numbers only when client confirms.
   statistics: {
     customersServed: "B2B",
     yearsOfExperience: "EPC",
-    totalCapacityInstalled: "Industrial",
+    totalCapacityInstalled: "O&M",
     awardsReceived: "MP"
   },
   
@@ -37,13 +38,13 @@ export const companyProfile = {
       icon: "🏗️"
     },
     {
-      title: "Insurance Free for a Year",
-      description: "Complete protection and peace of mind for our customers",
+      title: "Net-Metering Liaison",
+      description: "DISCOM application and meter process support in Madhya Pradesh",
       icon: "🛡️"
     },
     {
-      title: "Flexible Finance Options",
-      description: "Making solar energy accessible to everyone",
+      title: "Panel & Inverter Distribution",
+      description: "Supply for projects and dealer partners across Madhya Pradesh",
       icon: "💳"
     },
     {
@@ -57,8 +58,8 @@ export const companyProfile = {
       icon: "🔬"
     },
     {
-      title: "State Award Winner",
-      description: "Recognized for best solar installation excellence",
+      title: "O&M / AMC Support",
+      description: "Cleaning, monitoring and maintenance after commissioning",
       icon: "🥇"
     }
   ],
@@ -102,120 +103,11 @@ export const companyProfile = {
   
   awards: [] as Array<{year:string;title:string;description:string;category:string}>,
   
-  majorProjects: [
-    {
-      name: "Trident Group, Budhni",
-      capacity: "5.4 MW",
-      type: "Industrial",
-      description: "Largest industrial solar installation, powering manufacturing operations",
-      location: "Madhya Pradesh"
-    },
-    {
-      name: "Medicap University",
-      capacity: "240 kW",
-      type: "Educational",
-      description: "Sustainable energy solution for educational excellence",
-      location: "Indore"
-    },
-    {
-      name: "Pushp Masale",
-      capacity: "225 kW",
-      type: "Manufacturing",
-      description: "Clean energy for spice manufacturing operations",
-      location: "Indore"
-    },
-    {
-      name: "Shri Ganesh Mandir, Khajrana",
-      capacity: "120 kW",
-      type: "Religious",
-      description: "Powering one of Indore's most revered religious landmarks",
-      location: "Indore"
-    },
-    {
-      name: "Schon Pharmaceuticals",
-      capacity: "115 kW",
-      type: "Pharmaceutical",
-      description: "Clean energy for pharmaceutical production support",
-      location: "Pitra Parwat"
-    },
-    {
-      name: "Chhatrakaran Cold Storage",
-      capacity: "110 kW",
-      type: "Cold Storage",
-      description: "Reducing energy costs in cold storage facilities",
-      location: "Datoda"
-    },
-    {
-      name: "Nayan Udhyog",
-      capacity: "110 kW",
-      type: "Manufacturing",
-      description: "Supporting manufacturing unit operations",
-      location: "Palda, Indore"
-    },
-    {
-      name: "Ashirwad Nursing Homes",
-      capacity: "100 kW",
-      type: "Healthcare",
-      description: "Ensuring reliable power supply to healthcare services",
-      location: "Ratlam"
-    },
-    {
-      name: "New South Valley International School",
-      capacity: "100 kW",
-      type: "Educational",
-      description: "Sustainable educational operation",
-      location: "Betma"
-    }
-  ],
   
-  milestones: [
-    {
-      year: "2007",
-      title: "Foundation",
-      description: "Autosys Sunergy was established in Indore, Madhya Pradesh, with a vision to revolutionize solar energy adoption across India.",
-      icon: "🌱"
-    },
-    {
-      year: "2015",
-      title: "Authorized Partnership",
-      description: "Became authorized distributor of Novasys Greenergy Panels and Microtek Solar Inverters.",
-      icon: "🤝"
-    },
-    {
-      year: "2020",
-      title: "1000+ Customers",
-      description: "Reached milestone of serving over 1000 satisfied residential and commercial customers.",
-      icon: "👥"
-    },
-    {
-      year: "2022",
-      title: "State Recognition",
-      description: "Won Solar Developer of the Year and Solar Acumen awards at SolarQuarter State Leadership Awards.",
-      icon: "🏆"
-    },
-    {
-      year: "2023",
-      title: "Maximum Capacity",
-      description: "Achieved maximum rooftop solar capacity (~1,000 kW) in state government competitive tender.",
-      icon: "⚡"
-    },
-    {
-      year: "2024",
-      title: "Double Platinum",
-      description: "Won dual Platinum awards for Solar EPC Company and System Integrator of the Year (Residential).",
-      icon: "💎"
-    },
-    {
-      year: "2025",
-      title: "Industrial Excellence",
-      description: "Honored at Global Solar Expo for Best Industrial Project - Trident Group (5.4 MW installation).",
-      icon: "🏭"
-    }
-  ],
   
-  vision: "To be India's leading solar energy solutions provider, making clean energy accessible to businesses and institutions and business while contributing to a sustainable future.",
+  vision: "To be a trusted industrial and commercial solar partner for businesses and institutions in Madhya Pradesh.",
   
-  mission: "Delivering cutting-edge solar technology solutions with unmatched quality, reliability, and customer service, while pioneering innovative approaches to renewable energy adoption across commercial and industrial sectors.",
+  mission: "Design, install and maintain solar plants for factories, warehouses, hospitals, schools and commercial buildings — sized from the customer's actual electricity bill.",
   
   coreValues: [
     "Excellence in every installation",

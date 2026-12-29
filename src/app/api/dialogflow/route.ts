@@ -1,77 +1,73 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// Mock Dialogflow API for development (replace with actual Dialogflow integration)
+// Keyword FAQ endpoint for Autosys Sunergy Pvt. Ltd. (industrial/commercial).
+// No invented prices/savings/warranties. Home solar -> sister company
+// Autosys Indore (autosyssolar.com). Goal CTA: WhatsApp 8818880540.
+const SISTER =
+  'Ghar ke liye rooftop solar aur PM Surya Ghar subsidy hamari sister company Autosys Indore dekhti hai — autosyssolar.com. Autosys Sunergy factory, warehouse, hospital, school aur business solar par focus karta hai.';
+
 export async function POST(request: NextRequest) {
   try {
     const { text, sessionId, languageCode } = await request.json();
-
-    // For production, you would integrate with actual Dialogflow here
-    // This is a mock implementation that returns responses based on keywords
-    
-    const solarResponses = {
-      'price|cost|कीमत|दाम': [
-        "सोलर सिस्टम की कीमत ₹40,000 से ₹3,00,000 तक होती है। आपकी आवश्यकता के अनुसार हम best quote दे सकते हैं। +91 8818880540 पर कॉल करें।",
-        "1kW सिस्टम ₹45,000 से शुरू होता है। 3kW होम सिस्टम ₹1,35,000 में। सरकारी सब्सिडी भी मिलती है।"
+    const solarResponses: Record<string, string[]> = {
+      'home|ghar|residential|subsidy|सब्सिडी|योजना': [SISTER],
+      'dealer|vendor|bulk|supply|distribut': [
+        'Hum Madhya Pradesh mein dealer partners ko solar panels, inverters aur mounting structures supply karte hain. Apna sheher aur requirement WhatsApp karein: +91 8818880540.',
       ],
-      'subsidy|सब्सिडी|योजना': [
-        "सरकार 40% तक सब्सिडी देती है! PM सूर्य घर योजना के तहत ₹78,000 तक की सब्सिडी मिल सकती है। हम पूरी प्रक्रिया में आपकी मदद करते हैं।",
-        "केंद्र और राज्य सरकार दोनों की सब्सिडी मिलती है। Documentation हम handle करते हैं।"
+      'price|cost|कीमत|दाम|quote': [
+        'Plant ki cost size, structure, panel/inverter selection aur net-metering scope par depend karti hai. Apna latest electricity bill aur roof area WhatsApp karein (+91 8818880540), hum site-specific proposal banayenge.',
       ],
-      'installation|install|लगाना': [
-        "हमारी expert team 1-3 दिन में professional installation करती है। 25 साल की warranty के साथ। Site survey free है।",
-        "Installation process: Site survey → Design → Approval → Installation → Net metering। Total 15-20 दिन।"
+      'installation|install|लगाना|process': [
+        'Process: bill aur site study, design aur proposal, supply aur installation, DISCOM net-metering liaison, commissioning, phir O&M/AMC support. Timeline proposal mein confirm hota hai.',
       ],
-      'maintenance|रखरखाव|सर्विस': [
-        "सोलर पैनल को minimal maintenance चाहिए। साल में 2-3 बार cleaning। हम ₹5,000 सालाना AMC भी देते हैं।",
-        "25 साल तक low maintenance! हमारी AMC में cleaning, inspection और emergency support शामिल है।"
+      'maintenance|रखरखाव|सर्विस|amc': [
+        'AMC mein aam taur par module cleaning, generation monitoring, preventive maintenance, inverter/structure checks aur fault response shamil hota hai. Scope agreement mein plant size aur location ke hisaab se fix hota hai.',
       ],
-      'savings|बचत|फायदा': [
-        "80-95% तक electricity bill में कमी! 4-5 साल में investment recover हो जाता है। Net metering से extra income भी।",
-        "Monthly ₹5,000 का bill सिर्फ ₹300-400 हो जाता है। 25 साल में total saving 15-20 लाख तक।"
+      'savings|बचत|फायदा|payback': [
+        'Savings aur payback aapke tariff, daytime consumption, plant size aur actual generation par depend karta hai. Hum aapke bill se proposal mein calculation karte hain — koi generic promise nahi.',
       ],
       'warranty|वारंटी|गारंटी': [
-        "25 साल performance warranty! Panel पर 25 साल, inverter पर 10 साल। Complete service guarantee।",
-        "Tier-1 products से comprehensive warranty। Free replacement और service included।"
-      ]
+        'Manufacturer warranty panel/inverter datasheet aur warranty card ke hisaab se lagti hai. Workmanship aur AMC terms signed proposal/agreement mein specified hote hain.',
+      ],
+      'net metering|discom|mppkvvcl': [
+        'Grid-connected plant mein surplus power DISCOM net-metering rules ke hisaab se adjust hota hai. Madhya Pradesh mein application aur liaison hum EPC scope mein handle karte hain.',
+      ],
     };
 
-    const input = text.toLowerCase();
-    let response = "यह अच्छा सवाल है! विस्तृत जानकारी के लिए हमारे expert से बात करें: +91 8818880540";
-
-    // Find matching response
+    const input = String(text || '').toLowerCase();
+    let response =
+      'Apni facility type, monthly electricity bill aur roof area WhatsApp karein (+91 8818880540), hum plant size karke proposal banayenge.';
     for (const [pattern, responses] of Object.entries(solarResponses)) {
       const keywords = pattern.split('|');
-      if (keywords.some(keyword => input.includes(keyword))) {
-        response = responses[Math.floor(Math.random() * responses.length)];
+      if (keywords.some((keyword) => input.includes(keyword))) {
+        response = responses[0];
         break;
       }
     }
 
-    // Return Dialogflow-like response format
     return NextResponse.json({
       fulfillmentText: response,
-      sessionId: sessionId,
-      languageCode: languageCode,
-      confidence: 0.8
+      sessionId,
+      languageCode,
+      confidence: 0.8,
     });
-
   } catch (error) {
     console.error('Dialogflow API error:', error);
     return NextResponse.json(
-      { 
-        fulfillmentText: 'माफ करें, कुछ technical समस्या है। कृपया दोबारा try करें या +91 8818880540 पर कॉल करें।',
-        error: 'Internal server error' 
+      {
+        fulfillmentText:
+          'Kuch technical samasya hai. Kripya WhatsApp karein: +91 8818880540.',
+        error: 'Internal server error',
       },
       { status: 500 }
     );
   }
 }
 
-// GET method for health check
 export async function GET() {
-  return NextResponse.json({ 
-    status: 'OK', 
-    message: 'Dialogflow API endpoint is working',
-    timestamp: new Date().toISOString()
+  return NextResponse.json({
+    status: 'OK',
+    message: 'Autosys Sunergy FAQ endpoint is working',
+    timestamp: new Date().toISOString(),
   });
 }

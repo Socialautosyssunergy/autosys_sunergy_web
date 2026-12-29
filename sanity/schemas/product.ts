@@ -1,701 +1,194 @@
-import { defineField, defineType } from 'sanity'
+import {defineField, defineType} from 'sanity'
 
+/**
+ * Product — trading / dealer supply catalogue (/products page).
+ * Default price mode "price-on-request" hai: rate aur stock enquiry par hi
+ * confirm hota hai. Price tabhi bharein jab woh publish karna confirm ho.
+ */
 export default defineType({
   name: 'product',
   title: 'Product',
   type: 'document',
-  groups: [
-    {
-      name: 'basic',
-      title: 'Basic Information'
-    },
-    {
-      name: 'details',
-      title: 'Product Details'
-    },
-    {
-      name: 'media',
-      title: 'Media & Documents'
-    },
-    {
-      name: 'specifications',
-      title: 'Specifications'
-    },
-    {
-      name: 'pricing',
-      title: 'Pricing & Availability'
-    },
-    {
-      name: 'seo',
-      title: 'SEO & Meta'
-    }
-  ],
   fields: [
-    // Basic Information
     defineField({
-      name: 'title',
-      title: 'Product Title',
+      name: 'name',
+      title: 'Product Name',
       type: 'string',
-      validation: Rule => Rule.required().max(200),
-      group: 'basic'
+      validation: (Rule) => Rule.required().max(160),
     }),
     defineField({
       name: 'slug',
-      title: 'Slug',
+      title: 'Slug (URL)',
       type: 'slug',
-      options: {
-        source: 'title',
-        maxLength: 96,
-      },
-      validation: Rule => Rule.required(),
-      group: 'basic'
-    }),
-    defineField({
-      name: 'shortDescription',
-      title: 'Short Description',
-      type: 'text',
-      rows: 2,
-      validation: Rule => Rule.max(300),
-      group: 'basic'
-    }),
-    defineField({
-      name: 'description',
-      title: 'Full Description',
-      type: 'text',
-      rows: 6,
-      group: 'basic'
-    }),
-    defineField({
-      name: 'category',
-      title: 'Category',
-      type: 'reference',
-      to: [{ type: 'productCategory' }],
-      validation: Rule => Rule.required(),
-      group: 'basic'
+      options: {source: 'name', maxLength: 96},
+      description: 'Naam se auto banta hai — "Generate" dabayein. Baad mein badlein mat, purana link toot jayega.',
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'brand',
       title: 'Brand',
-      type: 'reference',
-      to: [{ type: 'productBrand' }],
-      validation: Rule => Rule.required(),
-      group: 'basic'
-    }),
-    defineField({
-      name: 'subcategory',
-      title: 'Subcategory',
       type: 'string',
-      group: 'basic'
+      description: 'Jaise Novasys, Microtek. Bina brand ke product ho to khaali chhod sakte hain.',
     }),
     defineField({
-      name: 'model',
-      title: 'Model Number',
-      type: 'string',
-      group: 'basic'
-    }),
-    defineField({
-      name: 'sku',
-      title: 'SKU',
-      type: 'string',
-      group: 'basic'
-    }),
-
-    // Product Details
-    defineField({
-      name: 'efficiency',
-      title: 'Efficiency',
-      type: 'string',
-      description: 'e.g., "22.5%" or "95%"',
-      group: 'details'
-    }),
-    defineField({
-      name: 'capacity',
-      title: 'Capacity/Power',
-      type: 'string',
-      description: 'e.g., "550W" or "5kWh"',
-      group: 'details'
-    }),
-    defineField({
-      name: 'powerOutput',
-      title: 'Power Output',
-      type: 'string',
-      description: 'Alternative power specification',
-      group: 'details'
-    }),
-    defineField({
-      name: 'features',
-      title: 'Key Features',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'feature',
-              title: 'Feature',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'description',
-              title: 'Feature Description',
-              type: 'text',
-              rows: 2
-            },
-            {
-              name: 'iconName',
-              title: 'Icon Name (Lucide)',
-              type: 'string'
-            }
-          ],
-          preview: {
-            select: {
-              title: 'feature',
-              subtitle: 'description'
-            }
-          }
-        }
-      ],
-      group: 'details'
-    }),
-    defineField({
-      name: 'applications',
-      title: 'Applications',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'name',
-              title: 'Application Name',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'description',
-              title: 'Application Description',
-              type: 'text',
-              rows: 2
-            }
-          ],
-          preview: {
-            select: {
-              title: 'name',
-              subtitle: 'description'
-            }
-          }
-        }
-      ],
-      group: 'details'
-    }),
-    defineField({
-      name: 'certifications',
-      title: 'Certifications',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'name',
-              title: 'Certification Name',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'certificationBody',
-              title: 'Certification Body',
-              type: 'string'
-            },
-            {
-              name: 'certificate',
-              title: 'Certificate Document',
-              type: 'file',
-              options: {
-                accept: '.pdf,.jpg,.jpeg,.png'
-              }
-            },
-            {
-              name: 'issueDate',
-              title: 'Issue Date',
-              type: 'date'
-            },
-            {
-              name: 'expiryDate',
-              title: 'Expiry Date',
-              type: 'date'
-            }
-          ],
-          preview: {
-            select: {
-              title: 'name',
-              subtitle: 'certificationBody'
-            }
-          }
-        }
-      ],
-      group: 'details'
-    }),
-    defineField({
-      name: 'compatibleProducts',
-      title: 'Compatible Products',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'product',
-              title: 'Compatible Product',
-              type: 'reference',
-              to: [{ type: 'product' }]
-            },
-            {
-              name: 'compatibilityType',
-              title: 'Compatibility Type',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Direct', value: 'direct' },
-                  { title: 'Recommended', value: 'recommended' },
-                  { title: 'Optional', value: 'optional' }
-                ]
-              }
-            },
-            {
-              name: 'notes',
-              title: 'Compatibility Notes',
-              type: 'text',
-              rows: 2
-            }
-          ]
-        }
-      ],
-      group: 'details'
-    }),
-
-    // Media & Documents
-    defineField({
-      name: 'primaryImage',
-      title: 'Primary Product Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          type: 'string',
-          title: 'Alternative Text',
-          validation: Rule => Rule.required()
-        }
-      ],
-      validation: Rule => Rule.required(),
-      group: 'media'
-    }),
-    defineField({
-      name: 'gallery',
-      title: 'Product Gallery',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'image',
-              title: 'Image',
-              type: 'image',
-              options: { hotspot: true },
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'alt',
-              title: 'Alternative Text',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'caption',
-              title: 'Caption',
-              type: 'string'
-            },
-            {
-              name: 'imageType',
-              title: 'Image Type',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Product', value: 'product' },
-                  { title: 'Installation', value: 'installation' },
-                  { title: 'Comparison', value: 'comparison' },
-                  { title: 'Certificate', value: 'certificate' }
-                ]
-              },
-              initialValue: 'product'
-            }
-          ],
-          preview: {
-            select: {
-              title: 'alt',
-              subtitle: 'caption',
-              media: 'image'
-            }
-          }
-        }
-      ],
-      group: 'media'
-    }),
-    defineField({
-      name: 'documents',
-      title: 'Product Documents',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'title',
-              title: 'Document Title',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'file',
-              title: 'Document File',
-              type: 'file',
-              options: {
-                accept: '.pdf,.doc,.docx,.xls,.xlsx'
-              },
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'documentType',
-              title: 'Document Type',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Datasheet', value: 'datasheet' },
-                  { title: 'Manual', value: 'manual' },
-                  { title: 'Certification', value: 'certification' },
-                  { title: 'Specification', value: 'specification' },
-                  { title: 'Installation Guide', value: 'installation' },
-                  { title: 'Warranty', value: 'warranty' },
-                  { title: 'Other', value: 'other' }
-                ]
-              },
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'description',
-              title: 'Description',
-              type: 'text',
-              rows: 2
-            }
-          ],
-          preview: {
-            select: {
-              title: 'title',
-              subtitle: 'documentType'
-            }
-          }
-        }
-      ],
-      group: 'media'
-    }),
-    defineField({
-      name: 'videos',
-      title: 'Product Videos',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'title',
-              title: 'Video Title',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'youtubeUrl',
-              title: 'YouTube URL',
-              type: 'url',
-              validation: Rule => Rule.uri({
-                scheme: ['https']
-              })
-            },
-            {
-              name: 'description',
-              title: 'Video Description',
-              type: 'text',
-              rows: 3
-            },
-            {
-              name: 'videoType',
-              title: 'Video Type',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Product Demo', value: 'demo' },
-                  { title: 'Installation', value: 'installation' },
-                  { title: 'Review', value: 'review' },
-                  { title: 'Comparison', value: 'comparison' },
-                  { title: 'Technical', value: 'technical' }
-                ]
-              }
-            },
-            {
-              name: 'thumbnail',
-              title: 'Custom Thumbnail',
-              type: 'image',
-              options: { hotspot: true }
-            }
-          ],
-          preview: {
-            select: {
-              title: 'title',
-              subtitle: 'videoType'
-            }
-          }
-        }
-      ],
-      group: 'media'
-    }),
-
-    // Specifications
-    defineField({
-      name: 'specifications',
-      title: 'Technical Specifications',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            {
-              name: 'category',
-              title: 'Specification Category',
-              type: 'string',
-              options: {
-                list: [
-                  { title: 'Electrical', value: 'electrical' },
-                  { title: 'Physical', value: 'physical' },
-                  { title: 'Environmental', value: 'environmental' },
-                  { title: 'Performance', value: 'performance' },
-                  { title: 'Safety', value: 'safety' },
-                  { title: 'General', value: 'general' }
-                ]
-              }
-            },
-            {
-              name: 'key',
-              title: 'Specification Name',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'value',
-              title: 'Value',
-              type: 'string',
-              validation: Rule => Rule.required()
-            },
-            {
-              name: 'unit',
-              title: 'Unit',
-              type: 'string',
-              description: 'e.g., kW, V, A, kg, mm, %'
-            }
-          ],
-          preview: {
-            select: {
-              title: 'key',
-              subtitle: 'value',
-              unit: 'unit'
-            },
-            prepare(selection) {
-              const { title, subtitle, unit } = selection
-              return {
-                title,
-                subtitle: `${subtitle}${unit ? ` ${unit}` : ''}`
-              }
-            }
-          }
-        }
-      ],
-      group: 'specifications'
-    }),
-
-    // Pricing & Availability
-    defineField({
-      name: 'priceRange',
-      title: 'Price Range',
-      type: 'string',
-      description: 'e.g., "₹25,000 - ₹30,000" or "Contact for pricing"',
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'moq',
-      title: 'Minimum Order Quantity (MOQ)',
-      type: 'string',
-      validation: Rule => Rule.required(),
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'warranty',
-      title: 'Warranty',
-      type: 'string',
-      validation: Rule => Rule.required(),
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'leadTime',
-      title: 'Lead Time',
-      type: 'string',
-      validation: Rule => Rule.required(),
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'inStock',
-      title: 'In Stock',
-      type: 'boolean',
-      initialValue: true,
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'rating',
-      title: 'Product Rating',
-      type: 'number',
-      validation: Rule => Rule.min(0).max(5),
-      initialValue: 4.5,
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'reviewCount',
-      title: 'Number of Reviews',
-      type: 'number',
-      initialValue: 0,
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'isFeatured',
-      title: 'Featured Product',
-      type: 'boolean',
-      initialValue: false,
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'isPopular',
-      title: 'Popular Product',
-      type: 'boolean',
-      initialValue: false,
-      group: 'pricing'
-    }),
-    defineField({
-      name: 'sortOrder',
-      title: 'Sort Order',
-      type: 'number',
-      initialValue: 0,
-      group: 'pricing'
-    }),
-
-    // SEO & Meta
-    defineField({
-      name: 'seoTitle',
-      title: 'SEO Title',
-      type: 'string',
-      validation: Rule => Rule.max(60),
-      group: 'seo'
-    }),
-    defineField({
-      name: 'seoDescription',
-      title: 'SEO Description',
-      type: 'text',
-      rows: 3,
-      validation: Rule => Rule.max(160),
-      group: 'seo'
-    }),
-    defineField({
-      name: 'ogImage',
-      title: 'Open Graph Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      group: 'seo'
-    }),
-    defineField({
-      name: 'status',
-      title: 'Publication Status',
+      name: 'category',
+      title: 'Category',
       type: 'string',
       options: {
         list: [
-          { title: 'Draft', value: 'draft' },
-          { title: 'Published', value: 'published' },
-          { title: 'Archived', value: 'archived' }
-        ]
+          {title: 'Solar Panels', value: 'solar-panels'},
+          {title: 'Inverters', value: 'inverters'},
+          {title: 'GI Structure', value: 'mounting'},
+          {title: 'Batteries', value: 'batteries'},
+          {title: 'Accessories', value: 'accessories'},
+          {title: 'Monitoring', value: 'monitoring'},
+        ],
       },
-      initialValue: 'draft',
-      group: 'seo'
-    })
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 4,
+      description: 'Product kya hai, kis kaam aata hai — sirf confirm jaankari likhein.',
+    }),
+    defineField({
+      name: 'specs',
+      title: 'Specs',
+      type: 'array',
+      description: 'Har spec alag add karein — jaise Label: Capacity, Value: 550W.',
+      of: [
+        {
+          type: 'object',
+          name: 'spec',
+          title: 'Spec',
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Label',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'value',
+              title: 'Value',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {title: 'label', subtitle: 'value'},
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: 'image',
+      title: 'Image',
+      type: 'image',
+      options: {hotspot: true},
+      description: 'Real product photo lagayein. Photo na ho to khaali chhodein — website demo image dikhayegi.',
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt Text (photo mein kya hai)',
+          type: 'string',
+          validation: (Rule) => Rule.required(),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'videoFile',
+      title: 'Video File (upload)',
+      type: 'file',
+      options: {accept: 'video/*'},
+      description: 'Chhoti video file upload karein, YA neeche Video URL dein — dono mein se ek hi kaafi hai.',
+    }),
+    defineField({
+      name: 'videoUrl',
+      title: 'Video URL (YouTube link)',
+      type: 'url',
+      description: 'YouTube video ka link. Video file upload ki hai to ye khaali chhodein.',
+      validation: (Rule) => Rule.uri({scheme: ['https']}),
+    }),
+    defineField({
+      name: 'priceMode',
+      title: 'Price Mode',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Price on request', value: 'price-on-request'},
+          {title: 'Show price', value: 'price'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'price-on-request',
+      description: 'Default "Price on request" rakhein — rate enquiry par confirm hota hai.',
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'price',
+      title: 'Price (₹)',
+      type: 'number',
+      description: 'Sirf tab bharein jab Price Mode = "Show price" ho aur rate publish karna confirm ho.',
+      hidden: ({parent}) => parent?.priceMode !== 'price',
+      validation: (Rule) =>
+        Rule.min(0).custom((value, context) => {
+          const parent = context.parent as {priceMode?: string} | undefined
+          if (parent?.priceMode === 'price' && (value === undefined || value === null)) {
+            return 'Price Mode "Show price" hai — price bharein, ya mode "Price on request" karein.'
+          }
+          return true
+        }),
+    }),
+    defineField({
+      name: 'dealerCtaText',
+      title: 'Dealer Enquiry Button Text',
+      type: 'string',
+      description: 'Button par kya likha ho. Khaali chhoda to standard WhatsApp rate/stock button dikhega.',
+    }),
+    defineField({
+      name: 'dealerCtaLink',
+      title: 'Dealer Enquiry Link',
+      type: 'string',
+      description: 'Button kahan le jaye — /contact ya pura https:// link (jaise WhatsApp link). Khaali chhoda to WhatsApp enquiry khulegi.',
+    }),
+    defineField({
+      name: 'order',
+      title: 'Order (chhota number = pehle)',
+      type: 'number',
+      initialValue: 0,
+      validation: (Rule) => Rule.integer().min(0),
+    }),
+    defineField({
+      name: 'active',
+      title: 'Active (website par dikhayein)',
+      type: 'boolean',
+      initialValue: true,
+      description: 'OFF karne se product website se hat jayega, delete nahi hoga.',
+    }),
   ],
-
   preview: {
-    select: {
-      title: 'title',
-      subtitle: 'shortDescription',
-      media: 'primaryImage',
-      category: 'category.name',
-      brand: 'brand.name',
-      status: 'status'
-    },
-    prepare(selection) {
-      const { title, subtitle, media, category, brand, status } = selection
+    select: {title: 'name', brand: 'brand', category: 'category', active: 'active', media: 'image'},
+    prepare({title, brand, category, active, media}) {
       return {
-        title: `${title}${status !== 'published' ? ` (${status})` : ''}`,
-        subtitle: `${brand || 'No Brand'} • ${category || 'No Category'}`,
-        media
+        title,
+        subtitle: `${[brand, category].filter(Boolean).join(' · ') || 'no brand/category'}${
+          active === false ? ' — inactive' : ''
+        }`,
+        media,
       }
-    }
+    },
   },
-
   orderings: [
     {
-      title: 'Featured First',
-      name: 'featuredFirst',
+      title: 'Order',
+      name: 'orderAsc',
       by: [
-        { field: 'isFeatured', direction: 'desc' },
-        { field: 'sortOrder', direction: 'asc' },
-        { field: 'title', direction: 'asc' }
-      ]
+        {field: 'order', direction: 'asc'},
+        {field: 'name', direction: 'asc'},
+      ],
     },
-    {
-      title: 'Popular First',
-      name: 'popularFirst',
-      by: [
-        { field: 'isPopular', direction: 'desc' },
-        { field: 'rating', direction: 'desc' },
-        { field: 'title', direction: 'asc' }
-      ]
-    },
-    {
-      title: 'Sort Order',
-      name: 'sortOrder',
-      by: [{ field: 'sortOrder', direction: 'asc' }]
-    },
-    {
-      title: 'Name A-Z',
-      name: 'nameAsc',
-      by: [{ field: 'title', direction: 'asc' }]
-    },
-    {
-      title: 'Recently Added',
-      name: 'createdDesc',
-      by: [{ field: '_createdAt', direction: 'desc' }]
-    },
-    {
-      title: 'Recently Updated',
-      name: 'updatedDesc',
-      by: [{ field: '_updatedAt', direction: 'desc' }]
-    }
-  ]
+  ],
 })

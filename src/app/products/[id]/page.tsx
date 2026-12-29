@@ -18,7 +18,6 @@ import {
   TrendingUp,
   Users,
   Phone,
-  Mail,
   Calendar,
   Download,
   Share2,
@@ -35,7 +34,6 @@ import {
   ArrowRight,
   ShoppingCart,
   Package,
-  AlertCircle,
   BadgeCheck,
   Play,
   FileDown,
@@ -48,7 +46,7 @@ import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { getProductById, getRelatedProducts } from '@/data/products';
+import { getProductDetailWithFallback, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
 import { notFound } from 'next/navigation';
 
 export default function ProductDetailPage() {
@@ -74,18 +72,16 @@ export default function ProductDetailPage() {
     const fetchProductData = async () => {
       try {
         setIsLoading(true);
-        const productData = await getProductById(productId);
-        
-        if (!productData) {
+        // Sanity first, static catalogue as fallback (see sanityCatalog.ts).
+        const detail = await getProductDetailWithFallback(productId);
+
+        if (!detail) {
           notFound();
           return;
         }
 
-        setProduct(productData);
-        
-        // Fetch related products
-        const related = await getRelatedProducts(productData, 4);
-        setRelatedProducts(related);
+        setProduct(detail.product);
+        setRelatedProducts(detail.related);
       } catch (error) {
         console.error('Error fetching product:', error);
         notFound();
@@ -117,17 +113,6 @@ export default function ProductDetailPage() {
     if (/\d/.test(tokens[0]) || tokens[0].includes('-')) return tokens[0];
     // otherwise, return first two tokens to keep it short but meaningful
     return tokens.slice(0, 2).join(' ');
-  };
-
-  // Helper to shorten lead time strings (e.g. "4-6 weeks" -> "4-6" or "6 weeks" -> "6")
-  const shortenLeadTime = (l?: string) => {
-    if (!l) return 'N/A';
-    const t = l.trim();
-    if (!t) return 'N/A';
-    const tokens = t.split(/\s+/);
-    // prefer first token which often contains numeric or numeric-range
-    if (tokens.length > 0) return tokens[0];
-    return t;
   };
 
   useEffect(() => {
@@ -170,13 +155,19 @@ export default function ProductDetailPage() {
     );
   }
 
+  // Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled).
+  const whatsappHref = (qty?: number) =>
+    `https://wa.me/918818880540?text=${encodeURIComponent(
+      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${product.title}\nQuantity: ${qty ?? ''}\nCity: \nI am a: Dealer / Installer / EPC company`
+    )}`;
+
   const tabs = [
     { id: 'overview', label: 'Overview', icon: Home },
     { id: 'specifications', label: 'Specifications', icon: Star },
     { id: 'media', label: 'Media', icon: Play },
     { id: 'documents', label: 'Documents', icon: FileText },
     { id: 'applications', label: 'Applications', icon: Target },
-    { id: 'quote', label: 'Quote', icon: Calculator }
+    { id: 'quote', label: 'Bulk Enquiry', icon: Calculator }
   ];
 
   return (
@@ -202,7 +193,7 @@ export default function ProductDetailPage() {
               </Link>
               <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
               <Link href="/products" className={`${isDay ? 'text-slate-600 hover:text-amber-600' : 'text-slate-400 hover:text-blue-400'} transition-colors`}>
-                Products
+                Trading Products
               </Link>
               <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
               <span className={`${isDay ? 'text-amber-600' : 'text-blue-400'} font-medium`}>
@@ -232,16 +223,11 @@ export default function ProductDetailPage() {
                       : 'bg-gradient-to-t from-blue-500/20 to-transparent'
                   }`}></div>
                   
-                  {/* Badge */}
-                  {(product.isPopular || product.isFeatured) && (
-                    <div className={`absolute top-2 md:top-4 right-2 md:right-4 px-2 md:px-3 py-1 rounded-full text-xs font-bold ${
-                      product.isPopular 
-                        ? 'bg-green-500 text-white' 
-                        : 'bg-purple-500 text-white'
-                    }`}>
-                      {product.isPopular ? 'POPULAR' : 'FEATURED'}
-                    </div>
-                  )}    
+                  {(product.imageIsDemo ?? true) && (
+                    <span className="absolute bottom-2 left-2 md:bottom-4 md:left-4 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] md:text-xs font-medium">
+                      Demo media — representative image
+                    </span>
+                  )}
                 </div>
                 
                 {/* Thumbnail Gallery - Compact Design */}
@@ -405,7 +391,7 @@ export default function ProductDetailPage() {
                         <p className={`text-xs md:text-base ${
                           isDay ? 'text-amber-600' : 'text-blue-400'
                         }`}>
-                          {product.brand} - {product.model}
+                          {product.brand} · Bulk / dealer supply · {product.price}
                         </p>
                       </div>
                     </div>
@@ -417,34 +403,11 @@ export default function ProductDetailPage() {
                     </p>
                   </div>
 
-                  {/* Rating and Stats - Balanced */}
+                  {/* Price / stock - confirmed on enquiry */}
                   <div className="flex items-center justify-between">
-                    {product.rating ? (
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <div className="flex items-center">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-3 h-3 md:w-4 md:h-4 ${
-                              i < Math.floor(product.rating ?? 0)
-                                ? 'text-yellow-400 fill-current'
-                                : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className={`text-xs md:text-sm font-semibold ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        {product.rating}
-                      </span>
-                      <span className={`text-[10px] md:text-xs ${
-                        isDay ? 'text-slate-500' : 'text-slate-400'
-                      }`}>
-                        ({product.reviews})
-                      </span>
-                    </div>) : <span className="text-sm text-slate-500">Price on request — Novasys / Microtek distribution enquiries welcome</span>}
-                    
+                    <span className="text-xs md:text-sm font-medium text-slate-500">
+                      {product.price} — bulk / dealer enquiry
+                    </span>
                     <div className="flex items-center gap-1 md:gap-2">
                       <button
                         onClick={() => setIsLiked(!isLiked)}
@@ -470,7 +433,7 @@ export default function ProductDetailPage() {
     { label: 'Capacity', value: product.capacity || 'N/A', icon: TrendingUp },
     { label: 'Efficiency', value: product.efficiency || 'N/A', icon: Zap },
     { label: 'Warranty', value: product.warranty, icon: Shield },
-    { label: 'Lead Time', value: product.leadTime, icon: Clock }
+    { label: 'Availability', value: 'On enquiry', icon: Clock }
                     ].map((spec, index) => (
                       <div key={index} className={`p-0.5 md:p-2 rounded md:rounded-lg border ${
                         isDay 
@@ -490,7 +453,7 @@ export default function ProductDetailPage() {
                             <div className={`text-[8px] md:text-xs font-semibold leading-tight ${
                               isDay ? 'text-slate-800' : 'text-white'
                             }`}>
-            {spec.label === 'Warranty' ? shortenWarranty(spec.value as string) : spec.label === 'Lead Time' ? shortenLeadTime(spec.value as string) : spec.value}
+            {spec.label === 'Warranty' ? shortenWarranty(spec.value as string) : spec.value}
                             </div>
                           </div>
                         </div>
@@ -572,33 +535,17 @@ export default function ProductDetailPage() {
                     : 'bg-white/5 border-white/20'
                 }`}>
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-1 md:gap-3">
-                    {/* Stock Status */}
+                    {/* Stock Status - confirmed on enquiry, not published */}
                     <div className="flex items-center gap-1 md:gap-2">
-                      {product.inStock ? (
-                        <>
-                          <CheckCircle className="w-2.5 h-2.5 md:w-6 md:h-6 text-green-500" />
-                          <div className="min-w-0">
-                            <div className={`text-[8px] md:text-base font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                              In Stock
-                            </div>
-                            <div className={`text-[7px] md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                              MOQ: {product.moq}
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <AlertCircle className="w-2.5 h-2.5 md:w-6 md:h-6 text-red-500" />
-                          <div className="min-w-0">
-                            <div className={`text-[8px] md:text-base font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                              Out of Stock
-                            </div>
-                            <div className={`text-[7px] md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                              Contact us
-                            </div>
-                          </div>
-                        </>
-                      )}
+                      <Package className="w-2.5 h-2.5 md:w-6 md:h-6 text-blue-500" />
+                      <div className="min-w-0">
+                        <div className={`text-[8px] md:text-base font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>
+                          Rate &amp; stock on enquiry
+                        </div>
+                        <div className={`text-[7px] md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+                          For dealers, installers &amp; EPC companies
+                        </div>
+                      </div>
                     </div>
 
                     {/* Quote Request */}
@@ -607,21 +554,24 @@ export default function ProductDetailPage() {
                         <div className={`text-[8px] md:text-base font-bold ${
                           isDay ? 'text-amber-600' : 'text-blue-400'
                         }`}>
-                          Request Quote
+                          Bulk / Dealer Enquiry
                         </div>
                         <div className={`text-[7px] md:text-sm ${
                           isDay ? 'text-slate-500' : 'text-slate-400'
                         }`}>
-                          Get competitive pricing
+                          Share quantity &amp; city for rate / stock
                         </div>
                       </div>
                       <div className="flex gap-1 md:gap-3">
+                        <a href={product.dealerCtaLink || whatsappHref()} target="_blank" rel="noopener noreferrer" className="px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center bg-green-600 text-white hover:bg-green-700">
+                          {product.dealerCtaText || 'WhatsApp Rate / Stock'}
+                        </a>
                         <Link href="/contact" className={`px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center ${
-                          isDay 
-                            ? 'bg-amber-500 text-white hover:bg-amber-600' 
+                          isDay
+                            ? 'bg-amber-500 text-white hover:bg-amber-600'
                             : 'bg-blue-500 text-white hover:bg-blue-600'
                         }`}>
-                          Get Quote
+                          Enquiry Form
                         </Link>
                         <a href="tel:+918818880540" className={`px-1.5 md:px-4 py-1 md:py-3 rounded md:rounded-lg font-semibold border transition-all duration-300 flex items-center justify-center ${
                           isDay 
@@ -638,6 +588,25 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </section>
+
+        {/* Product video file from Sanity — YouTube links already show as a
+            thumbnail above, so only direct video files render here. */}
+        {product.videoUrl && !getYouTubeEmbedUrl(product.videoUrl) && (
+          <section className="pb-4 md:pb-8">
+            <div className="max-w-4xl mx-auto px-6">
+              <div className="relative aspect-video rounded-lg md:rounded-2xl overflow-hidden shadow-xl bg-black">
+                <video
+                  src={product.videoUrl}
+                  poster={product.image}
+                  className="w-full h-full object-cover"
+                  controls
+                  playsInline
+                  preload="metadata"
+                />
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Tab Navigation */}
         <section className="sticky top-16 z-40 py-1 md:py-4">
@@ -786,6 +755,9 @@ export default function ProductDetailPage() {
                 }`}>
                   Product Media
                 </h2>
+                <p className={`text-xs md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+                  Demo media — representative images/video. Confirm the exact item, rate and stock on your enquiry.
+                </p>
                 
                 {/* YouTube Video Section */}
                 {product.media?.youtubeVideoUrl && (
@@ -1213,7 +1185,7 @@ export default function ProductDetailPage() {
                 <h2 className={`text-lg md:text-xl lg:text-2xl font-bold ${
                   isDay ? 'text-slate-800' : 'text-white'
                 }`}>
-                  Request Quote
+                  Bulk / Dealer Enquiry
                 </h2>
                 
                 {/* Quote Request Section */}
@@ -1225,13 +1197,15 @@ export default function ProductDetailPage() {
                   <div className={`text-xl md:text-2xl lg:text-3xl font-bold mb-3 md:mb-4 ${
                     isDay ? 'text-amber-600' : 'text-blue-400'
                   }`}>
-                    Get Custom Quote
+                    Price on Request
                   </div>
                   <p className={`text-sm md:text-base lg:text-lg mb-4 md:mb-6 ${
                     isDay ? 'text-slate-600' : 'text-slate-300'
                   }`}>
-                    Our pricing varies based on quantity, specifications, and delivery requirements. 
-                    Contact us for competitive quotes tailored to your project needs.
+                    Rate depends on quantity and delivery city, and stock is confirmed against your
+                    requirement. Share the product, quantity and city — and whether you are a dealer,
+                    installer or EPC company — and rate and stock are confirmed on your enquiry.
+                    Dispatch is arranged once the quote is accepted, on the terms confirmed with you.
                   </p>
                   
                   {/* Quantity Input */}
@@ -1256,7 +1230,7 @@ export default function ProductDetailPage() {
                     <p className={`text-xs md:text-sm mt-1 ${
                       isDay ? 'text-slate-500' : 'text-slate-400'
                     }`}>
-                      Minimum Order: {product.moq}
+                      Share this quantity with your city on WhatsApp or the enquiry form
                     </p>
                   </div>
                   
@@ -1271,12 +1245,12 @@ export default function ProductDetailPage() {
                       <h4 className={`text-sm md:text-base font-semibold mb-1 ${
                         isDay ? 'text-slate-800' : 'text-white'
                       }`}>
-                        Volume Discounts
+                        Rate &amp; Stock Confirm
                       </h4>
                       <p className={`text-xs md:text-sm ${
                         isDay ? 'text-slate-600' : 'text-slate-300'
                       }`}>
-                        Better pricing for larger quantities
+                        Confirmed against your quantity and city
                       </p>
                     </div>
                     
@@ -1289,12 +1263,12 @@ export default function ProductDetailPage() {
                       <h4 className={`text-sm md:text-base font-semibold mb-1 ${
                         isDay ? 'text-slate-800' : 'text-white'
                       }`}>
-                        Technical Support
+                        Who It Is For
                       </h4>
                       <p className={`text-xs md:text-sm ${
                         isDay ? 'text-slate-600' : 'text-slate-300'
                       }`}>
-                        Expert guidance and support included
+                        Solar dealers, installers and EPC companies in Madhya Pradesh
                       </p>
                     </div>
                     
@@ -1307,12 +1281,12 @@ export default function ProductDetailPage() {
                       <h4 className={`text-sm md:text-base font-semibold mb-1 ${
                         isDay ? 'text-slate-800' : 'text-white'
                       }`}>
-                        Warranty Coverage
+                        Dispatch
                       </h4>
                       <p className={`text-xs md:text-sm ${
                         isDay ? 'text-slate-600' : 'text-slate-300'
                       }`}>
-                        {shortenWarranty(product.warranty)} comprehensive warranty
+                        Arranged after quote acceptance, as confirmed on enquiry
                       </p>
                     </div>
                   </div>
@@ -1324,15 +1298,18 @@ export default function ProductDetailPage() {
                         ? 'bg-amber-500 text-white hover:bg-amber-600' 
                         : 'bg-blue-500 text-white hover:bg-blue-600'
                     }`}>
-                      Request Detailed Quote
+                      Bulk / Dealer Enquiry Form
                     </Link>
+                    <a href={whatsappHref(quantity)} target="_blank" rel="noopener noreferrer" className="px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-all duration-300 flex items-center justify-center bg-green-600 text-white hover:bg-green-700">
+                      WhatsApp Rate / Stock
+                    </a>
                     <a href="tel:+918818880540" className={`px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold border-2 transition-all duration-300 flex items-center justify-center ${
-                      isDay 
-                        ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white' 
+                      isDay
+                        ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white'
                         : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
                     }`}>
                       <Phone className="w-4 h-4 md:w-5 md:h-5 mr-2" />
-                      Call for Pricing
+                      Call 88188 80540
                     </a>
                   </div>
                 </div>
@@ -1433,7 +1410,7 @@ export default function ProductDetailPage() {
               <h2 className={`text-base md:text-2xl lg:text-3xl font-bold mb-4 md:mb-8 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
-                Related Products
+                More Trading Lines
               </h2>
               <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-6">
                 {relatedProducts.map((relatedProduct) => (
@@ -1458,30 +1435,11 @@ export default function ProductDetailPage() {
                     }`}>
                       {relatedProduct.title}
                     </h3>
-                    {relatedProduct.rating ? (
-                    <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
-                      <div className="flex items-center">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-2 h-2 md:w-4 md:h-4 ${
-                              i < Math.floor(relatedProduct.rating ?? 0)
-                                ? 'text-yellow-400 fill-current'
-                                : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className={`text-[8px] md:text-sm ${
-                        isDay ? 'text-slate-500' : 'text-slate-400'
-                      }`}>
-                        ({relatedProduct.reviews})
-                      </span>
-                    </div>) : null}
+                    <div className="text-[10px] md:text-sm text-slate-500 mb-1 md:mb-2">Price on request</div>
                     <div className={`text-[10px] md:text-base font-bold ${
                       isDay ? 'text-amber-600' : 'text-blue-400'
                     }`}>
-                      Request Quote
+                      Bulk / Dealer Enquiry
                     </div>
                   </Link>
                 ))}
@@ -1494,11 +1452,12 @@ export default function ProductDetailPage() {
         <section className="py-4 sm:py-6 md:py-12 bg-blue-600">
           <div className="max-w-4xl mx-auto text-center px-4 sm:px-6">
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
-              Need Help Choosing the Right Product?
+              Need a Bulk Rate for This Product?
             </h2>
             <p className="text-sm sm:text-base md:text-lg text-blue-100 mb-4 sm:mb-6">
-              <span className="block md:hidden">Our experts can help you choose the right product.</span>
-              <span className="hidden md:block">Our technical experts are here to help you find the perfect solution for your project</span>
+              Share the quantity and your city — rate and stock are confirmed on your enquiry.
+              For installation instead of bulk supply, see our{' '}
+              <Link href="/services" className="underline font-medium">Services</Link>.
             </p>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center">
               <a
@@ -1510,13 +1469,19 @@ export default function ProductDetailPage() {
                 <span className="font-medium">+91 8818880540</span>
               </a>
               <a
-                href="mailto:social@autosyssunergy.com"
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-green-600 text-white px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-green-700 transition-colors inline-flex items-center justify-center text-sm md:text-base"
+              >
+                WhatsApp Rate / Stock
+              </a>
+              <Link
+                href="/contact"
                 className="border-2 border-white text-white px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm md:text-base"
               >
-                <Mail className="w-4 h-4 md:w-5 md:h-5 mr-2" />
-                <span className="hidden sm:inline">Email </span>
-                <span className="font-medium">Us</span>
-              </a>
+                Bulk / Dealer Enquiry
+              </Link>
             </div>
           </div>
         </section>

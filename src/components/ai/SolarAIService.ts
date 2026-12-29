@@ -1,178 +1,110 @@
-// Enhanced AI response service for Autosys Sunergy - FAQ Assistant
+// FAQ assistant for Autosys Sunergy Pvt. Ltd. (industrial/commercial only).
+// No invented prices, savings, warranties or counts. Home solar -> sister
+// company Autosys Indore (autosyssolar.com). Goal CTA: WhatsApp 8818880540.
+const WA = "WhatsApp us on +91 88188 80540";
+const SISTER =
+  "Home rooftop solar and PM Surya Ghar subsidy work is handled by our sister company Autosys Indore — visit autosyssolar.com. Autosys Sunergy focuses on factories, warehouses, hospitals, schools and other businesses.";
+
 export class SolarAIService {
   private knowledgeBase = {
     greetings: [
-      "Hello! I'm your Autosys Solar Energy Expert. How can I help you today?",
-      "Welcome to Autosys Sunergy! Feel free to ask any questions about solar panels.",
-      "Hi there! I'm here to answer all your solar energy questions.",
-      "Hello! Are you thinking about installing solar panels? I'll guide you through everything."
+      "Hello! I can help with industrial and commercial solar questions. For a proposal, share your monthly electricity bill and roof area.",
+      "Welcome to Autosys Sunergy. Ask me about factory solar, net metering, AMC or dealer supply.",
     ],
-
-    // Comprehensive keyword-based responses
     responses: {
-      'price|cost|rates|money|pricing|expensive|cheap': {
+      "home|house|residential|ghar|subsidy|pm surya": { priority: 1, answers: [SISTER] },
+      "dealer|vendor|bulk|supply|distribut|wholesale|trade": {
         priority: 1,
-        answers: [
-          "Solar system costs range from ₹40,000 to ₹3,00,000 depending on your needs. A 1kW system starts at ₹45,000. For detailed pricing, call us at +91 8818880540",
-          "We have solar packages for every budget. 3kW home system costs ₹1,35,000, 5kW costs ₹2,00,000. Government subsidies are also available.",
-          "Solar costs ₹45-50 per watt. What's your monthly electricity bill? I can suggest the right system size based on that."
-        ]
+        answers: [`We supply solar panels, inverters and mounting structures to dealer partners across Madhya Pradesh. Share your city and requirement — ${WA}.`],
       },
-
-      'subsidy|government|scheme|rebate|incentive': {
+      "price|cost|rates|money|pricing|expensive|cheap|quote": {
         priority: 1,
-        answers: [
-          "Government provides up to 40% subsidy! Under PM Surya Ghar Muft Bijli Yojana, you get ₹78,000 subsidy for up to 3kW. We handle all the paperwork.",
-          "Central government MNRE subsidy + additional state government subsidy available. Total benefit can be 40-60%.",
-          "We handle the complete subsidy process from documentation to approval - everything is taken care of by our team."
-        ]
+        answers: [`Plant cost depends on size, structure, panel/inverter selection and net-metering scope. Share your latest electricity bill and roof area and we will prepare a site-specific proposal — ${WA}.`],
       },
-
-      'installation|install|setup|fitting|mounting': {
+      "installation|install|setup|fitting|mounting|process": {
         priority: 1,
-        answers: [
-          "Installation is very simple! Our certified engineer team installs the complete system at your home in 1-3 days. Comes with 25-year warranty.",
-          "Process: Site survey first, then design, then professional installation. Complete process takes 15-20 days.",
-          "After installation, we also handle net metering connection. You don't need to do anything."
-        ]
+        answers: ["Process: bill and site study, design and proposal, supply and installation, DISCOM net-metering liaison, commissioning, then O&M/AMC support. Timeline is confirmed in the proposal for your plant size and location."],
       },
-
-      'maintenance|service|cleaning|repair': {
+      "maintenance|service|cleaning|repair|amc|o&m": {
         priority: 1,
-        answers: [
-          "Solar panels need very little maintenance. Cleaning 2-3 times a year is sufficient. We offer AMC at ₹5,000 annually.",
-          "Minimal maintenance for 25 years! Just keep panels clean. Inverter needs servicing every 5-10 years.",
-          "Our AMC includes cleaning, inspection, and performance monitoring. Any issues are resolved within 24 hours."
-        ]
+        answers: [`AMC typically covers scheduled module cleaning, generation monitoring, preventive maintenance, inverter and structure checks, and fault response. Scope is fixed in the agreement by plant size and location — ${WA} for a quote.`],
       },
-
-      'savings|benefit|electricity bill|reduction': {
+      "savings|benefit|electricity bill|reduction|payback|roi": {
         priority: 1,
-        answers: [
-          "You can reduce your electricity bill by 80-95%! If your bill is ₹5,000, it will come down to just ₹300-400. System pays for itself in 4-5 years.",
-          "With net metering, you can also sell excess electricity. This becomes an additional income source. Total savings over 25 years can be 15-20 lakhs.",
-          "Installing solar also increases your property value by 15-20%. It's a smart investment."
-        ]
+        answers: ["Savings and payback depend on your tariff, daytime consumption, plant size and actual generation. We calculate generation, savings and payback from your electricity bill in the proposal — no generic promise."],
       },
-
-      'warranty|guarantee|lifespan|durability': {
+      "warranty|guarantee|lifespan|durability": {
         priority: 1,
-        answers: [
-          "We provide 25-year performance warranty. Panels have 25 years, inverter 10 years, and installation 5 years warranty.",
-          "All our products are from tier-1 companies - Novasys Greenergy panels and Mikrotek inverters. International quality guarantee.",
-          "Warranty includes free replacement and service. Any problem gets resolved immediately."
-        ]
+        answers: ["Manufacturer warranties apply as per the panel/inverter datasheet and warranty card supplied with your order. Workmanship and AMC terms are specified in your signed proposal/agreement."],
       },
-
-      'capacity|size|kw|kilowatt|how much|how many': {
+      "capacity|size|kw|kilowatt|how much|how many": {
         priority: 1,
-        answers: [
-          "Capacity depends on your monthly electricity consumption. 1kW generates 3-4 units daily. What's your monthly bill amount?",
-          "For normal homes, 3-5kW is sufficient. For larger homes or commercial use, 10-20kW can be installed.",
-          "For load calculation, I need your last 12 months electricity bills. Based on that, I can suggest the perfect size."
-        ]
+        answers: [`Plant size comes from your monthly bill, sanctioned load and available roof or ground area. Share those three and we will size it — ${WA}.`],
       },
-
-      'company|autosys|novasys|mikrotek|about us': {
+      "company|autosys|novasys|mikrotek|microtek|about us": {
         priority: 1,
-        answers: [
-          "Autosys Sunergy has 17+ years in the solar industry. We're authorized distributors of Novasys Greenergy panels and Mikrotek inverters.",
-          "We've completed 1000+ successful installations. Government recognition received. You can see our projects on our website.",
-          "Our company is based in Indore but serves all over India and worldwide. Expert team with quality guarantee."
-        ]
+        answers: ["Autosys Sunergy Pvt. Ltd., Pologround Industrial Area, Indore, builds industrial and commercial solar plants in Madhya Pradesh and distributes solar panels and inverters. " + SISTER],
       },
-
-      'contact|number|call|phone|reach': {
+      "contact|number|call|phone|reach|whatsapp|email": {
         priority: 1,
-        answers: [
-          "You can call us at +91 8818880540. Our experts will give you detailed consultation. Site visit is also free.",
-          "Contact us: Phone: +91 8818880540. You can also click the Get Quote button.",
-          "For immediate expert consultation, call +91 8818880540 or send an inquiry through our website."
-        ]
+        answers: ["Call or WhatsApp +91 88188 80540, email social@autosyssunergy.com, or use the contact page for an industrial / dealer enquiry."],
       },
-
-      'grid tie|net metering|grid connected': {
+      "grid tie|net metering|grid connected|discom|mppkvvcl": {
         priority: 2,
-        answers: [
-          "Grid-tie system allows you to sell excess electricity to the grid. Net metering makes your electricity meter count both ways.",
-          "Grid-tie is the most popular system because no battery is needed. Lower cost and less maintenance.",
-          "We handle net metering approval from the electricity board. Bi-directional meter is installed for free."
-        ]
+        answers: ["For grid-connected plants, surplus power is adjusted as per DISCOM net-metering rules for your consumer category. We handle the application and liaison as part of the EPC scope in Madhya Pradesh."],
       },
-
-      'battery|backup|off grid|storage': {
+      "battery|backup|off grid|storage|power cut": {
         priority: 2,
-        answers: [
-          "For battery backup, you can install a hybrid system. Uses solar during day, battery at night, and grid when needed.",
-          "Lithium battery lasts 10-15 years. Lead acid is cheaper but needs replacement every 3-5 years.",
-          "Off-grid system is perfect for remote areas without electricity. Gives complete independence."
-        ]
-      }
+        answers: ["A standard grid-tied plant shuts down during a grid outage for safety. If backup is required, a hybrid design with battery storage is sized separately from your critical load and backup hours."],
+      },
+      "career|job|hiring|vacancy|resume": {
+        priority: 2,
+        answers: ["See the Careers page for roles we hire for in Indore, and email your resume to social@autosyssunergy.com with the role in the subject."],
+      },
     },
-
-    // Fallback responses for unmatched queries
     fallbacks: [
-      "That's a great question! For detailed information, please speak with our expert at +91 8818880540. Free site visit is also available.",
-      "I'd recommend our solar consultant for this specific query. They can provide you with a complete solution. Call: +91 8818880540",
-      "For more information about this, you can explore our website or call directly at +91 8818880540",
-      "Could you please clarify your question? Or for detailed discussion with our expert, contact +91 8818880540."
+      `For a specific answer, ${WA} with your facility type, monthly bill and roof area — or use the contact page.`,
+      "I can help with industrial solar cost factors, sizing, net metering, AMC and dealer supply. " + SISTER,
     ],
-
-    // Context-aware responses
     contextualResponses: {
-      'how|what|why|when|where': [
-        "Solar energy converts sunlight into electricity using photovoltaic cells with silicon semiconductors. It's completely safe and clean energy.",
-        "Solar panels last 25+ years. ROI is achieved in 4-5 years. After that, it's pure profit and free electricity.",
-        "Installation process: 1) Site survey 2) Design 3) Approval 4) Installation 5) Net metering connection. Total 15-20 days."
-      ]
-    }
+      "how|what|why|when|where": [
+        `Share your facility type, monthly electricity bill and roof area and we will size the plant and prepare a proposal — ${WA}.`,
+      ],
+    },
   };
 
-  // Generate intelligent response based on user input
   generateResponse(userInput: string): string {
     const input = userInput.toLowerCase().trim();
-    
-    // Priority matching - check high priority keywords first
-    const priorityKeywords = Object.entries(this.knowledgeBase.responses)
-      .sort(([,a], [,b]) => (a.priority || 0) - (b.priority || 0));
-    
+    const priorityKeywords = Object.entries(this.knowledgeBase.responses).sort(
+      ([, a], [, b]) => (a.priority || 0) - (b.priority || 0)
+    );
     for (const [pattern, responseData] of priorityKeywords) {
-      const keywords = pattern.split('|');
-      if (keywords.some(keyword => input.includes(keyword))) {
+      const keywords = pattern.split("|");
+      if (keywords.some((keyword) => input.includes(keyword))) {
         const answers = responseData.answers;
         return answers[Math.floor(Math.random() * answers.length)];
       }
     }
-    
-    // Contextual responses for question words
     if (/^(how|what|why|when|where)/.test(input)) {
-      const contextResponses = this.knowledgeBase.contextualResponses['how|what|why|when|where'];
+      const contextResponses = this.knowledgeBase.contextualResponses["how|what|why|when|where"];
       return contextResponses[Math.floor(Math.random() * contextResponses.length)];
     }
-    
-    // Default fallback
-    return this.knowledgeBase.fallbacks[
-      Math.floor(Math.random() * this.knowledgeBase.fallbacks.length)
-    ];
+    return this.knowledgeBase.fallbacks[Math.floor(Math.random() * this.knowledgeBase.fallbacks.length)];
   }
 
-  // Get random greeting
   getGreeting(): string {
-    return this.knowledgeBase.greetings[
-      Math.floor(Math.random() * this.knowledgeBase.greetings.length)
-    ];
+    return this.knowledgeBase.greetings[Math.floor(Math.random() * this.knowledgeBase.greetings.length)];
   }
 
-  // Get contextual help
   getContextualHelp(): string[] {
     return [
       "You can ask me about:",
-      "• What is the price of solar?",
-      "• How much subsidy do I get?", 
-      "• How is installation done?",
-      "• What maintenance is required?",
-      "• How much will I save?",
-      "• What warranty do you provide?"
+      "• Factory solar plant cost factors",
+      "• How plant size is decided",
+      "• Net metering in Madhya Pradesh",
+      "• AMC / maintenance scope",
+      "• Dealer / bulk supply",
+      "• Home solar (sister company)",
     ];
   }
 }

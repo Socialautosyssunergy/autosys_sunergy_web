@@ -6,8 +6,8 @@ import BlogListingContent from './BlogListingContent';
 
 // Generate metadata for SEO
 export const metadata: Metadata = {
-  title: 'Solar Energy Blog | Latest News & Insights | AutoSys Sunergy',
-  description: 'Stay updated with the latest solar energy trends, technologies, and insights. Expert articles on solar installation, maintenance, government policies, and ROI analysis.',
+  title: 'Industrial Solar Blog | Autosys Sunergy, Indore',
+  description: 'Industrial and commercial solar guides for Madhya Pradesh — factory plant sizing and cost factors, net metering, AMC and dealer supply. Call +91 88188 80540.',
   keywords: [
     'solar energy blog',
     'renewable energy news',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'AutoSys Sunergy Team' }],
   openGraph: {
     type: 'website',
-    title: 'Solar Energy Blog | Latest News & Insights | AutoSys Sunergy',
+    title: 'Industrial Solar Blog | Autosys Sunergy, Indore',
     description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates from AutoSys Sunergy.',
     images: [
       {

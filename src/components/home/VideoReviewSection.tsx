@@ -32,17 +32,17 @@ const VideoReviewSection = ({ isDay }: VideoReviewSectionProps) => {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div className="col-span-full text-center text-blue-600 py-8">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p>Loading video reviews...</p>
+          <p>Loading project videos...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-row gap-3 sm:gap-6 overflow-x-auto pb-4" role="region" aria-label="Customer video reviews">
+    <div className="flex flex-row gap-3 sm:gap-6 overflow-x-auto pb-4" role="region" aria-label="Project videos">
       {videoReviews.length === 0 ? (
         <div className="w-full text-center text-gray-600 py-8">
-          <p>No video reviews available at the moment.</p>
+          <p>Verified project videos are published here with client permission. For references, WhatsApp us on <a className="font-semibold underline" href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20please%20share%20industrial%20project%20references." target="_blank" rel="noopener noreferrer">+91 88188 80540</a>.</p>
         </div>
       ) : (
         videoReviews.map((review) => (

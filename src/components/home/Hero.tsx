@@ -13,8 +13,8 @@ const Hero: React.FC = () => {
   const cards = [
     {
       icon: <Sun className="w-8 h-8" />,
-      title: "Clean Energy",
-      description: "100% renewable solar power",
+      title: "Industrial EPC",
+      description: "Factory & warehouse rooftop plants",
       gradient: "from-orange-500 to-yellow-500",
       bgGradient: "from-orange-50 to-yellow-50",
       borderGradient: "from-orange-200 to-yellow-200",
@@ -23,8 +23,8 @@ const Hero: React.FC = () => {
     },
     {
       icon: <Shield className="w-8 h-8" />,
-      title: "25 Year Warranty",
-      description: "Guaranteed performance & protection",
+      title: "Net Metering",
+      description: "DISCOM liaison in Madhya Pradesh",
       gradient: "from-blue-500 to-cyan-500",
       bgGradient: "from-blue-50 to-cyan-50",
       borderGradient: "from-blue-200 to-cyan-200",
@@ -33,8 +33,8 @@ const Hero: React.FC = () => {
     },
     {
       icon: <TrendingUp className="w-8 h-8" />,
-      title: "Save Money",
-      description: "Up to 90% reduction in bills",
+      title: "O&M / AMC",
+      description: "Cleaning, monitoring & maintenance",
       gradient: "from-green-500 to-emerald-500",
       bgGradient: "from-green-50 to-emerald-50",
       borderGradient: "from-green-200 to-emerald-200",
@@ -43,8 +43,8 @@ const Hero: React.FC = () => {
     },
     {
       icon: <Clock className="w-8 h-8" />,
-      title: "Quick Installation",
-      description: "Professional setup in 1-3 days",
+      title: "Distribution",
+      description: "Panels & inverters for partners",
       gradient: "from-purple-500 to-pink-500",
       bgGradient: "from-purple-50 to-pink-50",
       borderGradient: "from-purple-200 to-pink-200",
@@ -74,6 +74,7 @@ const Hero: React.FC = () => {
           }}
         />
         
+        <span className="absolute left-3 top-20 z-20 rounded bg-amber-500 px-2 py-1 text-xs font-bold text-white">DEMO MEDIA</span>
         {/* Blended Gradient Overlay for text visibility */}
         <div className={`absolute inset-0 ${
           theme === 'day' 
@@ -95,9 +96,9 @@ const Hero: React.FC = () => {
               text-3xl sm:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight
               ${isDay ? 'text-white drop-shadow-2xl' : 'text-white drop-shadow-2xl'}
             `}>
-              <span className="block sm:inline">Solar Energy </span>
+              <span className="block sm:inline">Industrial Solar </span>
               <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500">
-                Solutions
+                EPC in MP
               </span>
             </h1>
             <p className={`
@@ -105,30 +106,34 @@ const Hero: React.FC = () => {
               ${isDay ? 'text-white/90 drop-shadow-lg' : 'text-white/90 drop-shadow-lg'}
               max-w-2xl mx-auto px-4
             `}>
-              Transform your home with clean, renewable energy. Save up to 90% on electricity bills.
+              Solar plants for factories, warehouses, hospitals and schools in Indore and across Madhya Pradesh — design, installation, net-metering support and maintenance.
             </p>
             
             {/* CTA Buttons - Mobile Optimized */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <motion.a
-                href="tel:+918818880540"
+                href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20a%20solar%20plant%20for%20my%20factory%2Fbusiness.%20My%20monthly%20electricity%20bill%20is%20around%20Rs%20____%20and%20roof%20area%20is%20____%20sq%20ft." target="_blank" rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
                 className="group px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 text-sm sm:text-base w-full sm:w-auto"
               >
-                Get Free Quote
+                WhatsApp Enquiry: 8818880540
               </motion.a>
               <motion.a
-                href="#contact"
+                href="/services"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
                 className="group px-6 py-3 sm:px-8 sm:py-4 border-2 border-white/80 text-white font-semibold rounded-full hover:bg-white/10 backdrop-blur-sm shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-sm sm:text-base w-full sm:w-auto"
               >
-                Learn More
+                Industrial Services
               </motion.a>
             </div>
+            <p className="mt-4 text-xs sm:text-sm text-white/85 drop-shadow">
+              For home rooftop solar and PM Surya Ghar subsidy, visit our sister company{' '}
+              <a href="https://www.autosyssolar.com" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Autosys Indore</a>.
+            </p>
           </motion.div>
         </div>
       </div>

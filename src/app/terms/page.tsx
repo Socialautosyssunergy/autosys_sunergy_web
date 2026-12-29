@@ -45,7 +45,7 @@ export default function TermsPage() {
             <p className={`text-sm mt-4 ${
               isDay ? 'text-slate-500' : 'text-slate-400'
             }`}>
-              Last updated: {new Date().toLocaleDateString()}
+              Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015
             </p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function TermsPage() {
                 1. Acceptance of Terms
               </h2>
               <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                By accessing and using the Autosys Sunergy website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+                By accessing and using the Autosys Sunergy Pvt. Ltd. website and services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
               </p>
             </div>
 
@@ -74,7 +74,7 @@ export default function TermsPage() {
                 2. Services Provided
               </h2>
               <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                Autosys Sunergy provides solar energy solutions including:
+                Autosys Sunergy Pvt. Ltd. provides industrial and commercial solar solutions including:
               </p>
               <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
                 <li>Solar panel installation and maintenance</li>
@@ -122,11 +122,9 @@ export default function TermsPage() {
                 5. Warranties and Guarantees
               </h2>
               <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>Solar panels: 25-year performance warranty</li>
-                <li>Inverters: 5-10 year manufacturer warranty</li>
-                <li>Installation: 2-year workmanship warranty</li>
-                <li>System performance guarantees as specified in contracts</li>
-                <li>Maintenance services with defined response times</li>
+                <li>Manufacturer warranties apply as per the panel/inverter datasheet and warranty card supplied with your order</li>
+                <li>Workmanship and performance terms are as specified in your signed proposal / contract</li>
+                <li>AMC scope and response process are as specified in your AMC agreement</li>
               </ul>
             </div>
 
@@ -173,7 +171,7 @@ export default function TermsPage() {
                 9. Governing Law
               </h2>
               <p className={`leading-relaxed ${themeClasses.textSecondary}`}>
-                These Terms shall be interpreted and governed by the laws of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts in [Your City], India.
+                These Terms shall be interpreted and governed by the laws of India. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of the courts in Indore, Madhya Pradesh, India.
               </p>
             </div>
 
@@ -210,7 +208,7 @@ export default function TermsPage() {
               <div className="space-y-2">
                 <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
                   <Mail className="w-4 h-4" />
-                  <span>legal@autosyssunergy.com</span>
+                  <span>social@autosyssunergy.com</span>
                 </div>
                 <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
                   <Phone className="w-4 h-4" />

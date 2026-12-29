@@ -1,7 +1,6 @@
 'use client';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeClasses, getThemeHover, TRANSITION_CLASSES } from '@/utils/themeUtils';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import '@/styles/servicesCoverage.css';
@@ -12,7 +11,6 @@ import {
   TrendingUp,
   Award,
   Clock,
-  Users,
   Grid3X3,
   List,
   MapPin,
@@ -35,107 +33,96 @@ import {
   sortServices,
   getServiceStats 
 } from '@/data/services';
+import { getServicesWithFallback } from '@/lib/sanityCatalog';
+import type { Service } from '@/data/services/types';
 
-interface Service {
-  id: string;
-  title: string;
-  shortDesc: string;
-  description: string;
-  category: 'residential' | 'commercial' | 'industrial' | 'maintenance';
-  subcategory: string;
-  features: string[];
-  capacity: string;
-  duration: string;
-  warranty: string;
-  savings: string;
-  image: string;
-  icon: React.ComponentType<{ className?: string }> | null;
-  projects: number;
-  rating: number;
-  isPopular?: boolean;
-  isFeatured?: boolean;
-}
+// WhatsApp qualifier: facility type, monthly bill, roof area and city are
+// what we need to judge fit and size a plant. Phone/WhatsApp: 8818880540.
+const WHATSAPP_ENQUIRY_URL = 'https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20an%20industrial%2Fcommercial%20solar%20enquiry.%0AFacility%20type%3A%20%0AMonthly%20electricity%20bill%3A%20%0ARoof%20area%3A%20%0ACity%3A%20';
+
 
 export default function ServicesPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeUserType, setActiveUserType] = useState('industrial');
-  const [sortBy, setSortBy] = useState('recommended');
+  const [sortBy] = useState('recommended');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
   const [isLoading, setIsLoading] = useState(true);
   const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  // Published Sanity services, when they exist. Null = static catalogue
+  // (Sanity empty or fetch failed) — page renders exactly as before.
+  const [sanityServices, setSanityServices] = useState<Service[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getServicesWithFallback().then(({ services, source }) => {
+      if (!cancelled && source === 'sanity') setSanityServices(services);
+    });
+    return () => { cancelled = true; };
+  }, []);
   
-  const { theme, isDay, isNight } = useTheme();
-  const themeClasses = getThemeClasses(theme);
-  const hoverEffects = getThemeHover(theme);
+  const { isDay } = useTheme();
 
   // Demo videos until real project videos are uploaded via Sanity.
   // No fake customer testimonials.
   const userTypeVideos = {
     'small-business': [{ id: 1, url: "/videos/demo-project.mp4", title: "Commercial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
-    company: [{ id: 1, url: "/videos/demo-project.mp4", title: "Commercial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
+    company: [{ id: 1, url: "/videos/demo-project.mp4", title: "Corporate & Institutional Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
     industrial: [{ id: 1, url: "/videos/demo-project.mp4", title: "Industrial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
-    agriculture: [{ id: 1, url: "/videos/demo-project.mp4", title: "Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }]
   };
 
-  const userTypeStats = {
-    'small-business': { installations: 680, locations: 12, satisfaction: "96%" },
-    company: { installations: 185, locations: 10, satisfaction: "97%" },
-    industrial: { installations: 65, locations: 4, satisfaction: "100%" },
-    agriculture: { installations: 1250, locations: 10, satisfaction: "95%" }
-  };
-
+  // Outcome-led points per facility type. No savings percentages, payback
+  // years or satisfaction figures are published: estimates come from the
+  // facility's own bill, tariff, load pattern and site survey.
   const userTypeUniquePoints = {
     'small-business': [
-      { icon: TrendingUp, title: "Quick ROI (2-3 Years)", desc: "Fast payback period for business investments" },
-      { icon: Shield, title: "Tax Benefits & Depreciation", desc: "Accelerated depreciation and tax advantages" },
-      { icon: Award, title: "Green Business Certification", desc: "Enhance brand image with sustainability credentials" },
-      { icon: Target, title: "Scalable Solutions", desc: "Expand system as your business grows" }
+      { icon: TrendingUp, title: "Cut Daytime Grid Units", desc: "Solar generation used on site first reduces the units you buy during working hours" },
+      { icon: Shield, title: "Sized From Your Bill", desc: "Plant size follows your monthly bill, load pattern and usable roof — not a standard package" },
+      { icon: Award, title: "Net-Metering Support", desc: "DISCOM application, meter and grid synchronisation handled as part of the EPC scope" },
+      { icon: Target, title: "AMC / O&M After Handover", desc: "Monitoring, cleaning and preventive maintenance under a defined AMC scope" }
     ],
     company: [
-      { icon: Globe, title: "CSR & ESG Goals", desc: "Achieve corporate sustainability objectives" },
-      { icon: TrendingUp, title: "Significant Cost Reduction", desc: "Reduce operational expenses substantially" },
-      { icon: Shield, title: "Energy Security", desc: "Hedge against rising electricity tariffs" },
-      { icon: Award, title: "Carbon Neutral Certification", desc: "Professional carbon footprint reduction" }
+      { icon: Globe, title: "One EPC Partner", desc: "Survey, design, installation, net metering and AMC / O&M under one accountable team" },
+      { icon: TrendingUp, title: "Bill-Linked Proposal", desc: "Estimated generation and bill impact shown from your tariff and consumption before you decide" },
+      { icon: Shield, title: "Critical-Load Backup Options", desc: "Hybrid design keeps agreed critical loads running through power cuts" },
+      { icon: Award, title: "Reporting You Can Audit", desc: "Generation monitoring and maintenance reporting as agreed in the AMC" }
     ],
     industrial: [
-      { icon: Zap, title: "Megawatt Scale Projects", desc: "Large-scale installations for heavy industries" },
-      { icon: Shield, title: "Grid Integration", desc: "Seamless integration with existing infrastructure" },
-      { icon: Award, title: "Process Heat Solutions", desc: "Solar thermal for industrial processes" },
-      { icon: Target, title: "Captive Power Plants", desc: "Dedicated solar farms for industrial use" }
-    ],
-    agriculture: [
-      { icon: Zap, title: "Solar Water Pumping", desc: "Zero cost irrigation with solar-powered pumps" },
-      { icon: Shield, title: "Government Subsidies", desc: "Up to 90% subsidy for agricultural solar" },
-      { icon: Award, title: "Crop Protection Systems", desc: "Solar fencing and protection solutions" },
-      { icon: Target, title: "Rural Electrification", desc: "Complete power solutions for remote farms" }
+      { icon: Zap, title: "Built Around Your Load", desc: "Design starts from production load pattern, sanctioned load and roof/land — not nameplate size" },
+      { icon: Shield, title: "Grid Integration & Net Metering", desc: "DISCOM approvals, protection and synchronisation planned into the project" },
+      { icon: Award, title: "Payback Shown, Not Promised", desc: "Payback logic worked out from your tariff, daytime use and plant cost in the proposal" },
+      { icon: Target, title: "AMC / O&M for Generation", desc: "Cleaning, preventive maintenance and monitoring to protect output after commissioning" }
     ]
   };
 
   const generalFAQs = [
     {
-      question: "What is the typical payback period for solar installations?",
-      answer: "Payback depends on your tariff, daytime consumption, plant size and generation. We calculate it from your actual electricity bill in the proposal, so you see the estimate before deciding."
+      question: "What decides the cost of an industrial or commercial solar plant?",
+      answer: "Plant size, module and inverter selection, mounting structure and roof/land condition, cable and evacuation distance, net-metering and approval scope, and whether battery storage is included. That is why we quote after a site survey and bill review instead of publishing a per-kW rate that may not fit your facility."
     },
     {
-      question: "What maintenance is required for solar systems?",
-      answer: "Solar systems require minimal maintenance. We recommend quarterly cleaning, annual electrical checks, and performance monitoring. Our O&M services handle all maintenance requirements professionally."
+      question: "How is payback calculated — and why don't you quote a fixed period?",
+      answer: "Payback is plant cost divided by the annual bill saving. The saving depends on your tariff, how much solar generation you consume on site during the day, export credit for surplus units, and actual generation at your site. We work this out from your electricity bill and load pattern in the proposal, so the estimate is tied to your facility rather than a generic claim."
     },
     {
-      question: "How much roof space is needed for solar installation?",
-      answer: "Typically, 100 sq ft of roof space generates 1kW of solar power. For a typical home system of 5kW, you need about 500 sq ft of unshaded roof area."
+      question: "How does net metering work with MPPKVVCL in Indore / Madhya Pradesh?",
+      answer: "With net metering, solar power is used on site first and surplus is exported to the grid through a bi-directional meter; your bill is adjusted as per the DISCOM's prevailing rules. Application, approvals, meter installation and grid synchronisation with MPPKVVCL (or your local DISCOM) are supported as part of our EPC scope, subject to DISCOM approval and timelines."
     },
     {
-      question: "What happens during power outages with grid-tied systems?",
-      answer: "Standard grid-tied systems shut down during outages for safety. However, hybrid systems with battery backup continue to provide power to essential loads during outages."
+      question: "What does AMC / O&M cover after installation?",
+      answer: "A defined scope agreed in writing: scheduled cleaning, preventive inspection and electrical checks, generation monitoring, fault reporting and corrective action, with performance reporting. Visit frequency and response terms are stated in the AMC so expectations are clear before you sign."
     },
     {
-      question: "Are there financing options available?",
-      answer: "Yes, we offer multiple financing options including zero down payment plans, solar loans, lease models, and power purchase agreements (PPA) to make solar accessible for all budgets."
+      question: "What happens during a power cut? Do I need a hybrid system?",
+      answer: "A standard grid-tied plant shuts down during a power cut for grid safety, so it gives bill reduction but no backup. If outages stop production or affect critical loads, a hybrid plant with battery storage can keep agreed critical loads running. Battery size follows your critical load and the backup duration you need — we define both in the design."
     },
     {
-      question: "How long does installation take?",
-      answer: "Installation timeline depends on system size: Residential (1-3 days), Commercial (5-15 days), Industrial (1-6 months). This includes permits, approvals, and grid connection."
+      question: "Who is Autosys Sunergy for, and what do you need to start?",
+      answer: "Factories, warehouses, hospitals, schools and commercial buildings. To judge fit and size a plant we need four things: facility type, monthly electricity bill, approximate roof area and city. Send them on WhatsApp (8818880540) or through the contact page, and we will take it to survey and a bill-linked proposal."
+    },
+    {
+      question: "I need solar for my home / PM Surya Ghar subsidy. Is this the right company?",
+      answer: "Autosys Sunergy serves industrial and commercial facilities. For home rooftop solar and PM Surya Ghar subsidy enquiries, please visit our sister company Autosys Indore at autosyssolar.com — they handle residential installations."
     }
   ];
 
@@ -163,12 +150,31 @@ export default function ServicesPage() {
   }, []);
 
   const filteredAndSortedServices = useMemo(() => {
+    if (sanityServices) {
+      // Sanity categories onto the existing facility tabs: industrial ->
+      // Industrial, commercial -> Commercial and Corporate & Institutions.
+      // Trading services render in their own section below the grid.
+      const categories =
+        activeUserType === 'industrial' ? ['industrial'] : ['commercial'];
+      return sanityServices.filter(
+        (service) =>
+          service.sanityCategory && categories.includes(service.sanityCategory)
+      );
+    }
     // Get services for the active user type
     const userTypeServices = getServicesByUserType(activeUserType);
-    
+
     // Sort the services
     return sortServices(userTypeServices, sortBy);
-  }, [sortBy, activeUserType]);
+  }, [sortBy, activeUserType, sanityServices]);
+
+  const tradingServices = useMemo(
+    () =>
+      sanityServices?.filter(
+        (service) => service.sanityCategory === 'trading'
+      ) ?? [],
+    [sanityServices]
+  );
 
   // Get statistics
   const stats = getServiceStats();
@@ -229,18 +235,24 @@ export default function ServicesPage() {
               <p className={`text-sm sm:text-base max-w-2xl mx-auto ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`} data-aos="fade-up" data-aos-delay="300">
-                Industrial and commercial solar EPC, O&M and distribution from Indore, Madhya Pradesh.
+                Solar EPC for factories, warehouses, hospitals, schools and commercial buildings — sized from your electricity bill, load and roof, with net metering and AMC / O&M. From Indore, Madhya Pradesh.
               </p>
-              <p className="text-xs sm:text-sm mt-2 text-slate-500">Looking for home rooftop solar or PM Surya Ghar subsidy? Visit our sister company <a href="https://www.autosyssolar.com" className="underline font-semibold">Autosys Indore</a>.</p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5">
+                <Link href="/contact" className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-all">Start an Enquiry</Link>
+                <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition-all inline-flex items-center justify-center gap-2"><MessageCircle className="w-4 h-4" /> WhatsApp: 8818880540</a>
+                <a href="tel:+918818880540" className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-all inline-flex items-center justify-center gap-2 ${isDay ? 'border-blue-600 text-blue-700 hover:bg-blue-50' : 'border-blue-400 text-blue-300 hover:bg-white/10'}`}><Phone className="w-4 h-4" /> Call 8818880540</a>
+              </div>
+              <p className="text-xs sm:text-sm mt-3 text-slate-500">On WhatsApp, share facility type, monthly electricity bill, roof area and city — that is enough for us to judge fit.</p>
+              <p className="text-xs sm:text-sm mt-2 text-slate-500">Looking for home rooftop solar or PM Surya Ghar subsidy? Visit our sister company <a href="https://www.autosyssolar.com" className="underline font-semibold">Autosys Indore (autosyssolar.com)</a>.</p>
             </div>
 
             {/* Quick Stats - Compact */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8" data-aos="fade-up" data-aos-delay="400">
               {[
-                { label: 'Services', value: `${stats.totalServices}+`, icon: Grid3X3 },
-                { label: 'Sectors', value: '4', icon: Award },
-                { label: 'Coverage', value: 'MP', icon: Clock },
-                { label: 'Support', value: 'AMC', icon: Star }
+                { label: 'EPC Services', value: `${sanityServices ? sanityServices.length : stats.totalServices}`, icon: Grid3X3 },
+                { label: 'Facility Types', value: 'Factory to Hospital', icon: Award },
+                { label: 'Estimate Basis', value: 'Your Bill', icon: Clock },
+                { label: 'After Handover', value: 'AMC / O&M', icon: Star }
               ].map((stat, index) => (
                 <div key={index} className={`text-center p-3 sm:p-4 rounded-xl backdrop-blur-sm border ${
                   isDay 
@@ -262,6 +274,35 @@ export default function ServicesPage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Who it's for, process and payback logic */}
+        <section className="pb-8 sm:pb-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-4">
+            <div className={`p-5 rounded-xl backdrop-blur-sm border ${isDay ? 'bg-white/70 border-blue-200' : 'bg-white/10 border-white/20'}`}>
+              <h2 className={`font-bold mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>Who This Is For</h2>
+              <p className={`text-sm leading-relaxed ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>Factories, warehouses, hospitals, schools and commercial buildings with daytime load and usable roof or land. If your electricity bill is a material operating cost, solar sizing should start from that bill — not from a package.</p>
+            </div>
+            <div className={`p-5 rounded-xl backdrop-blur-sm border ${isDay ? 'bg-white/70 border-blue-200' : 'bg-white/10 border-white/20'}`}>
+              <h2 className={`font-bold mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>How It Works</h2>
+              <ol className={`text-sm leading-relaxed space-y-1 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                <li>1. Survey — site, roof/land, load and bill review</li>
+                <li>2. Design — sizing, layout and bill-linked proposal</li>
+                <li>3. Installation — structure, modules, inverter, safety</li>
+                <li>4. Net Metering — DISCOM application and synchronisation</li>
+                <li>5. AMC / O&M — monitoring, cleaning, maintenance, reporting</li>
+              </ol>
+            </div>
+            <div className={`p-5 rounded-xl backdrop-blur-sm border ${isDay ? 'bg-white/70 border-blue-200' : 'bg-white/10 border-white/20'}`}>
+              <h2 className={`font-bold mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>Payback, Explained Honestly</h2>
+              <p className={`text-sm leading-relaxed ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>Payback = plant cost ÷ annual bill saving. Saving depends on your tariff, daytime self-consumption, export credit and site generation — so we calculate it from your bill in the proposal instead of advertising a fixed period.</p>
+              <p className="text-sm mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                <Link href="/products" className="underline font-semibold text-blue-600">Products</Link>
+                <Link href="/projects" className="underline font-semibold text-blue-600">Projects</Link>
+                <Link href="/contact" className="underline font-semibold text-blue-600">Contact</Link>
+              </p>
             </div>
           </div>
         </section>
@@ -288,10 +329,9 @@ export default function ServicesPage() {
                         <span className="text-[10px] sm:text-sm font-semibold">
                           {/* Ultra compact labels for mobile */}
                           <span className="block sm:hidden">
-                            {                             userType.id === 'small-business' ? 'Business' :
+                            {                             userType.id === 'small-business' ? 'Commercial' :
                              userType.id === 'company' ? 'Corporate' :
-                             userType.id === 'industrial' ? 'Industry' :
-                             userType.id === 'agriculture' ? 'Agriculture' :
+                             userType.id === 'industrial' ? 'Industrial' :
                              userType.label}
                           </span>
                           {/* Full labels for desktop */}
@@ -394,6 +434,9 @@ export default function ServicesPage() {
                             ? 'bg-gradient-to-t from-black/20 to-transparent' 
                             : 'bg-gradient-to-t from-blue-500/20 to-transparent'
                         }`}></div>
+                        {(service.imageIsDemo ?? true) && (
+                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">Demo image</span>
+                        )}
                       </div>
 
                       {/* Content - Mobile: Only Title + Button, Desktop: Full Content */}
@@ -458,34 +501,21 @@ export default function ServicesPage() {
                             )}
                           </div>
 
-                          {/* Rating and Projects - Desktop Only */}
                           <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-1">
-                              <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                              <span className={`text-xs font-medium ${
-                                isDay ? 'text-slate-700' : 'text-slate-300'
-                              }`}>
-                                {service.rating}
-                              </span>
-                            </div>
-                            <span className={`text-xs ${
-                              isDay ? 'text-slate-500' : 'text-slate-400'
-                            }`}>
-                              {service.projects} projects
-                            </span>
+                            <span className={`text-xs font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{service.subcategory}</span>
+                            <span className={`text-xs ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>Quote after survey</span>
                           </div>
 
                           {/* Action Buttons - Desktop Only */}
                           <div className="flex flex-col gap-2">
-                            <button 
-                              onClick={(e) => e.preventDefault()}
+                            <span
                               className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
                                 isDay 
                                   ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white hover:from-blue-700 hover:to-blue-800 shadow-md hover:shadow-blue-500/25' 
                                   : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 shadow-md hover:shadow-blue-400/25'
                               }`}>
-                              Request Price
-                            </button>
+                              Enquire for This Service
+                            </span>
                             <div className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
                               isDay 
                                 ? 'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 hover:from-slate-200 hover:to-slate-300 border border-slate-300 hover:border-slate-400 shadow-md hover:shadow-slate-300/25' 
@@ -519,6 +549,9 @@ export default function ServicesPage() {
                             alt={service.title}
                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-300"
                           />
+                          {(service.imageIsDemo ?? true) && (
+                            <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">Demo image</span>
+                          )}
                           {/* Compact Badge for Mobile */}
                           {(service.isPopular || service.isFeatured) && (
                             <div className={`absolute -top-1 -right-1 sm:top-2 sm:right-2 w-3 h-3 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-full sm:rounded-lg ${
@@ -561,15 +594,7 @@ export default function ServicesPage() {
 
                               {/* Mobile Metrics Row - Larger spacing */}
                               <div className="flex items-center gap-3 sm:hidden mt-1">
-                                {/* Rating */}
-                                <div className="flex items-center gap-1">
-                                  <Star className="w-3.5 h-3.5 text-yellow-400 fill-current" />
-                                  <span className={`text-sm font-medium ${
-                                    isDay ? 'text-slate-700' : 'text-slate-300'
-                                  }`}>
-                                    {service.rating}
-                                  </span>
-                                </div>
+                                <span className={`text-sm font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>Quote after survey</span>
                                 
                                 {/* Capacity */}
                                 <span className={`text-sm ${
@@ -587,14 +612,14 @@ export default function ServicesPage() {
                             
                             {/* Action Buttons - Larger Mobile, Standard Desktop */}
                             <div className="flex flex-row sm:flex-col gap-2 sm:gap-2 sm:min-w-[120px] mt-2 sm:mt-0">
-                              <button className={`flex-1 sm:w-full px-3 py-2 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl text-sm sm:text-sm font-semibold transition-all duration-300 ${
-                                isDay 
-                                  ? 'bg-blue-600 text-white hover:bg-blue-700' 
+                              <Link href={service.ctaLink || '/contact'} className={`flex-1 sm:w-full px-3 py-2 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl text-sm sm:text-sm font-semibold transition-all duration-300 text-center ${
+                                isDay
+                                  ? 'bg-blue-600 text-white hover:bg-blue-700'
                                   : 'bg-blue-500 text-white hover:bg-blue-600'
                               }`}>
-                                <span className="sm:hidden">Price</span>
-                                <span className="hidden sm:inline">Request Price</span>
-                              </button>
+                                <span className="sm:hidden">Enquire</span>
+                                <span className="hidden sm:inline">{service.ctaText || 'Start Enquiry'}</span>
+                              </Link>
                               <Link 
                                 href={`/services/${service.id}`}
                                 className={`flex-1 sm:w-full px-3 py-2 sm:px-3 sm:py-2.5 rounded-lg sm:rounded-xl text-sm sm:text-sm font-semibold transition-all duration-300 text-center ${
@@ -636,20 +661,7 @@ export default function ServicesPage() {
                             {/* Desktop Metrics */}
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-4">
-                                {/* Rating */}
-                                <div className="flex items-center gap-1">
-                                  <Star className="w-4 h-4 text-yellow-500 fill-current" />
-                                  <span className={`text-sm font-semibold ${
-                                    isDay ? 'text-slate-700' : 'text-slate-300'
-                                  }`}>
-                                    {service.rating}
-                                  </span>
-                                  <span className={`text-sm ${
-                                    isDay ? 'text-slate-500' : 'text-slate-400'
-                                  }`}>
-                                    ({service.projects} projects)
-                                  </span>
-                                </div>
+                                <span className={`text-sm font-semibold ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>Estimate from your bill in the proposal</span>
 
                                 {/* Warranty */}
                                 <div className="flex items-center gap-1">
@@ -668,7 +680,7 @@ export default function ServicesPage() {
                                   ? 'bg-green-100 text-green-700 border border-green-200' 
                                   : 'bg-green-900/50 text-green-300 border border-green-700/50'
                               }`}>
-                                Available
+                                Enquiries Open
                               </div>
                             </div>
                           </div>
@@ -684,7 +696,61 @@ export default function ServicesPage() {
 
 
 
-        {/* Premium Multiple Video Testimonials Section */}
+        {/* Trading services from Sanity — only when published there */}
+        {tradingServices.length > 0 && (
+          <section className="pb-16">
+            <div className="max-w-7xl mx-auto px-6">
+              <h2 className={`text-xl sm:text-2xl font-bold mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>
+                Trading / Dealer Supply
+              </h2>
+              <p className={`text-sm sm:text-base mb-6 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                Bulk supply for dealers, installers and EPC companies — rate and stock are confirmed on your enquiry. See also our{' '}
+                <Link href="/products" className="underline font-semibold text-blue-600">Products</Link>.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                {tradingServices.map((service) => (
+                  <div
+                    key={service.id}
+                    className={`overflow-hidden rounded-xl backdrop-blur-sm border ${
+                      isDay ? 'bg-white/90 border-blue-200' : 'bg-white/10 border-white/20'
+                    }`}
+                  >
+                    <div className="relative w-full h-40 overflow-hidden">
+                      <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+                      {(service.imageIsDemo ?? true) && (
+                        <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">Demo image</span>
+                      )}
+                    </div>
+                    <div className="p-4 sm:p-5">
+                      <h3 className={`font-bold text-base mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>{service.title}</h3>
+                      <p className={`text-sm mb-4 line-clamp-3 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>{service.shortDesc}</p>
+                      <div className="flex gap-2">
+                        <Link
+                          href={service.ctaLink || '/contact'}
+                          className="flex-1 px-3 py-2.5 rounded-xl text-sm font-semibold text-center bg-blue-600 text-white hover:bg-blue-700 transition-all"
+                        >
+                          {service.ctaText || 'Start Enquiry'}
+                        </Link>
+                        <Link
+                          href={`/services/${service.id}`}
+                          className={`flex-1 px-3 py-2.5 rounded-xl text-sm font-semibold text-center transition-all ${
+                            isDay
+                              ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300'
+                              : 'bg-slate-700 text-slate-200 hover:bg-slate-600 border border-slate-600'
+                          }`}
+                        >
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Demo Video Section (no customer testimonials) */}
         <section className="py-20 relative overflow-hidden">
           {/* Advanced Background */}
           <div className={`absolute inset-0 ${
@@ -714,20 +780,20 @@ export default function ServicesPage() {
                   : 'bg-blue-900/30 text-blue-300 border border-blue-400/30'
               } backdrop-blur-sm`}>
                 <Play className="w-4 h-4" />
-                <span className="font-semibold text-sm">REAL SUCCESS STORIES</span>
+                <span className="font-semibold text-sm">DEMO VIDEO</span>
                 <Play className="w-4 h-4" />
               </div>
               
               <h2 className={`text-2xl md:text-3xl font-bold mb-4 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
-                Customer Success Stories
+                Industrial & Commercial Solar — Overview (Demo)
               </h2>
               
               <p className={`text-base max-w-2xl mx-auto ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`}>
-                Real stories from {userTypes.find(ut => ut.id === activeUserType)?.label.toLowerCase()} who transformed with solar
+                Demo video for {userTypes.find(ut => ut.id === activeUserType)?.label.toLowerCase()} facilities — real project videos will replace this as they are published
               </p>
             </div>
 
@@ -742,7 +808,7 @@ export default function ServicesPage() {
                 <div className="aspect-[16/10] relative">
                   <iframe
                     src={userTypeVideos[activeUserType as keyof typeof userTypeVideos][activeVideoIndex]?.url}
-                    title="Customer Success Story"
+                    title="Demo Video"
                     className="w-full h-full"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -805,7 +871,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              {/* More Success Stories - Mobile Horizontal Swipe */}
+              {/* Demo Media - Mobile Horizontal Swipe */}
               <div className={`relative rounded-xl overflow-hidden shadow-lg ${
                 isDay ? 'bg-white/90 border border-blue-200/50' : 'bg-white/10 border border-white/20'
               } backdrop-blur-sm`}>
@@ -819,12 +885,12 @@ export default function ServicesPage() {
                       <h4 className={`text-xs font-bold ${
                         isDay ? 'text-slate-800' : 'text-white'
                       }`}>
-                        More Success Stories
+                        Demo Media
                       </h4>
                       <p className={`text-xs ${
                         isDay ? 'text-slate-600' : 'text-slate-400'
                       }`}>
-                        Swipe to view more
+                        Demo media
                       </p>
                     </div>
                     <div className={`text-xs px-1.5 py-0.5 rounded-full ${
@@ -1000,7 +1066,7 @@ export default function ServicesPage() {
                   <h4 className={`text-base font-bold ${
                     isDay ? 'text-slate-800' : 'text-white'
                   }`}>
-                    More Success Stories 
+                    Demo Media 
                   </h4>
                   <p className={`text-xs mt-1 ${
                     isDay ? 'text-slate-600' : 'text-slate-400'
@@ -1098,7 +1164,7 @@ export default function ServicesPage() {
                   <div className={`text-xs ${
                     isDay ? 'text-slate-600' : 'text-slate-400'
                   }`}>
-                    {userTypeVideos[activeUserType as keyof typeof userTypeVideos].length} Success Stories Available
+                    {userTypeVideos[activeUserType as keyof typeof userTypeVideos].length} Demo Video
                   </div>
                 </div>
               </div>
@@ -1106,431 +1172,67 @@ export default function ServicesPage() {
 
             {/* Call to Action */}
             <div className="text-center">
-              <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg ${
+              <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg ${
                 isDay ? 'bg-blue-500 hover:bg-blue-600' : 'bg-blue-500 hover:bg-blue-600'
               } text-white font-semibold text-sm transition-all duration-300 hover:scale-105 cursor-pointer`}>
-                <Play className="w-4 h-4" />
-                <span>Share Your Story</span>
-              </div>
+                <MessageCircle className="w-4 h-4" />
+                <span>Start a WhatsApp Enquiry</span>
+              </a>
             </div>
           </div>
         </section>
 
-        {/* Compact Service Coverage - India and Worldwide */}
+        {/* What we need to size your plant + process */}
         <section className="py-8 sm:py-16 relative">
-          {/* Premium Background */}
           <div className={`absolute inset-0 ${
-            isDay 
-              ? 'bg-gradient-to-br from-slate-50 via-white to-amber-50/30' 
+            isDay
+              ? 'bg-gradient-to-br from-slate-50 via-white to-amber-50/30'
               : 'bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900/50'
           }`}>
             <div className="absolute inset-0 bg-dot-pattern opacity-5"></div>
           </div>
-
           <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-            {/* Section Header - Compact for Mobile */}
             <div className="text-center mb-6 sm:mb-10">
               <div className={`inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full mb-3 sm:mb-4 ${
-                isDay 
-                  ? 'bg-green-100/80 text-green-800 border border-green-200/50' 
+                isDay
+                  ? 'bg-green-100/80 text-green-800 border border-green-200/50'
                   : 'bg-green-900/30 text-green-300 border border-green-400/30'
               } backdrop-blur-sm`}>
                 <MapPin className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="font-semibold text-xs sm:text-sm">INDIA AND WORLDWIDE COVERAGE</span>
+                <span className="font-semibold text-xs sm:text-sm">INDORE, MADHYA PRADESH — INDUSTRIAL & COMMERCIAL EPC</span>
               </div>
-              
-              <h2 className={`text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 ${
-                isDay ? 'text-slate-800' : 'text-white'
-              }`}>
-                Nationwide Service Coverage
-                <span className={`block bg-gradient-to-r ${
-                  isDay ? 'from-green-600 to-blue-600' : 'from-green-400 to-blue-400'
-                } bg-clip-text text-transparent`}>
-                  for {userTypes.find(ut => ut.id === activeUserType)?.label}
-                </span>
+              <h2 className={`text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 ${isDay ? 'text-slate-800' : 'text-white'}`}>
+                Four Details Start Your Proposal
               </h2>
-              
-              <p className={`text-sm sm:text-base max-w-2xl mx-auto ${
-                isDay ? 'text-slate-600' : 'text-slate-300'
-              }`}>
-                Professional solar installations across India with international service capabilities
+              <p className={`text-sm sm:text-base max-w-2xl mx-auto ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                No generic per-kW quote. Share these and we judge fit, then move to survey and a bill-linked design.
               </p>
             </div>
-
-            {/* Mobile Compact Horizontal Row + Desktop Grid */}
-            <div className="block sm:hidden mb-6">
-              {/* Mobile: Horizontal Scroll Row */}
-              <div className="overflow-x-auto scrollbar-hide pb-2">
-                <div className="flex gap-3 min-w-max px-2">
-                  {/* Coverage Stats - Mobile */}
-                  <div className={`flex-shrink-0 w-28 p-3 rounded-lg text-center ${
-                    isDay ? 'bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200/50 shadow-sm' : 'bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-400/30 shadow-sm'
-                  } backdrop-blur-sm`}>
-                    <div className={`w-8 h-8 mx-auto mb-2 rounded-full flex items-center justify-center ${
-                      isDay ? 'bg-green-500' : 'bg-green-600'
-                    }`}>
-                      <MapPin className="w-4 h-4 text-white" />
-                    </div>
-                    <h3 className={`text-lg font-bold mb-1 ${
-                      isDay ? 'text-green-700' : 'text-green-300'
-                    }`}>
-                      {userTypeStats[activeUserType as keyof typeof userTypeStats].locations}+
-                    </h3>
-                    <p className={`font-semibold text-xs ${
-                      isDay ? 'text-slate-700' : 'text-slate-300'
-                    }`}>
-                      Cities
-                    </p>
-                  </div>
-
-                  {/* Installation Count - Mobile */}
-                  <div className={`flex-shrink-0 w-28 p-3 rounded-lg text-center ${
-                    isDay ? 'bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/50 shadow-sm' : 'bg-gradient-to-br from-blue-900/20 to-cyan-900/20 border border-blue-400/30 shadow-sm'
-                  } backdrop-blur-sm`}>
-                    <div className={`w-8 h-8 mx-auto mb-2 rounded-full flex items-center justify-center ${
-                      isDay ? 'bg-blue-500' : 'bg-blue-600'
-                    }`}>
-                      <Award className="w-4 h-4 text-white" />
-                    </div>
-                    <h3 className={`text-lg font-bold mb-1 ${
-                      isDay ? 'text-blue-700' : 'text-blue-300'
-                    }`}>
-                      {userTypeStats[activeUserType as keyof typeof userTypeStats].installations}+
-                    </h3>
-                    <p className={`font-semibold text-xs ${
-                      isDay ? 'text-slate-700' : 'text-slate-300'
-                    }`}>
-                      Projects
-                    </p>
-                  </div>
-
-                  {/* Customer Satisfaction - Mobile */}
-                  <div className={`flex-shrink-0 w-28 p-3 rounded-lg text-center ${
-                    isDay ? 'bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-200/50 shadow-sm' : 'bg-gradient-to-br from-purple-900/20 to-violet-900/20 border border-purple-400/30 shadow-sm'
-                  } backdrop-blur-sm`}>
-                    <div className={`w-8 h-8 mx-auto mb-2 rounded-full flex items-center justify-center ${
-                      isDay ? 'bg-purple-500' : 'bg-purple-600'
-                    }`}>
-                      <CheckCircle className="w-4 h-4 text-white" />
-                    </div>
-                    <h3 className={`text-lg font-bold mb-1 ${
-                      isDay ? 'text-purple-700' : 'text-purple-300'
-                    }`}>
-                      {userTypeStats[activeUserType as keyof typeof userTypeStats].satisfaction}
-                    </h3>
-                    <p className={`font-semibold text-xs ${
-                      isDay ? 'text-slate-700' : 'text-slate-300'
-                    }`}>
-                      Rating
-                    </p>
-                  </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+              {[
+                { title: 'Facility Type', desc: 'Factory, warehouse, hospital, school or commercial building' },
+                { title: 'Monthly Bill', desc: 'Your typical monthly electricity bill and tariff' },
+                { title: 'Roof Area', desc: 'Approximate usable roof or land area' },
+                { title: 'City', desc: 'Facility location for survey and DISCOM scope' }
+              ].map((item) => (
+                <div key={item.title} className={`p-4 sm:p-5 rounded-xl text-center backdrop-blur-sm border ${isDay ? 'bg-white/90 border-blue-200/50 shadow-md' : 'bg-white/10 border-white/20 shadow-md'}`}>
+                  <CheckCircle className={`w-6 h-6 mx-auto mb-2 ${isDay ? 'text-green-600' : 'text-green-400'}`} />
+                  <h3 className={`font-bold text-sm sm:text-base mb-1 ${isDay ? 'text-slate-800' : 'text-white'}`}>{item.title}</h3>
+                  <p className={`text-xs sm:text-sm ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>{item.desc}</p>
                 </div>
-              </div>
+              ))}
             </div>
-
-            {/* Desktop: Original Grid Layout (Hidden on Mobile) */}
-            <div className="hidden sm:grid md:grid-cols-3 gap-6 mb-10">
-              {/* Coverage Stats */}
-              <div className={`p-6 rounded-xl text-center ${
-                isDay ? 'bg-gradient-to-br from-green-50 to-emerald-50 border border-green-200/50 shadow-md' : 'bg-gradient-to-br from-green-900/20 to-emerald-900/20 border border-green-400/30 shadow-md'
-              } backdrop-blur-sm`}>
-                <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${
-                  isDay ? 'bg-green-500' : 'bg-green-600'
-                }`}>
-                  <MapPin className="w-6 h-6 text-white" />
-                </div>
-                <h3 className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-green-700' : 'text-green-300'
-                }`}>
-                  {userTypeStats[activeUserType as keyof typeof userTypeStats].locations}+
-                </h3>
-                <p className={`font-semibold text-sm ${
-                  isDay ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                  Cities Served
-                </p>
-                <p className={`text-xs mt-1 ${
-                  isDay ? 'text-slate-600' : 'text-slate-400'
-                }`}>
-                  Pan-India Coverage
-                </p>
-              </div>
-
-              {/* Installation Count */}
-              <div className={`p-6 rounded-xl text-center ${
-                isDay ? 'bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/50 shadow-md' : 'bg-gradient-to-br from-blue-900/20 to-cyan-900/20 border border-blue-400/30 shadow-md'
-              } backdrop-blur-sm`}>
-                <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${
-                  isDay ? 'bg-blue-500' : 'bg-blue-600'
-                }`}>
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <h3 className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-blue-700' : 'text-blue-300'
-                }`}>
-                  {userTypeStats[activeUserType as keyof typeof userTypeStats].installations}+
-                </h3>
-                <p className={`font-semibold text-sm ${
-                  isDay ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                  Installations
-                </p>
-                <p className={`text-xs mt-1 ${
-                  isDay ? 'text-slate-600' : 'text-slate-400'
-                }`}>
-                  Completed Projects
-                </p>
-              </div>
-
-              {/* Customer Satisfaction */}
-              <div className={`p-6 rounded-xl text-center ${
-                isDay ? 'bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-200/50 shadow-md' : 'bg-gradient-to-br from-purple-900/20 to-violet-900/20 border border-purple-400/30 shadow-md'
-              } backdrop-blur-sm`}>
-                <div className={`w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center ${
-                  isDay ? 'bg-purple-500' : 'bg-purple-600'
-                }`}>
-                  <CheckCircle className="w-6 h-6 text-white" />
-                </div>
-                <h3 className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-purple-700' : 'text-purple-300'
-                }`}>
-                  {userTypeStats[activeUserType as keyof typeof userTypeStats].satisfaction}
-                </h3>
-                <p className={`font-semibold text-sm ${
-                  isDay ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                  Satisfaction Rate
-                </p>
-                <p className={`text-xs mt-1 ${
-                  isDay ? 'text-slate-600' : 'text-slate-400'
-                }`}>
-                  Happy Customers
-                </p>
-              </div>
+            <div className={`p-4 sm:p-6 rounded-xl backdrop-blur-sm border mb-6 sm:mb-8 ${isDay ? 'bg-white/90 border-amber-200/50 shadow-md' : 'bg-white/10 border-white/20 shadow-md'}`}>
+              <h3 className={`text-base sm:text-lg font-bold mb-3 ${isDay ? 'text-slate-800' : 'text-white'}`}>Survey → Design → Installation → Net Metering → AMC / O&M</h3>
+              <p className={`text-sm leading-relaxed ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
+                Survey covers site, roof/land, load and bill. Design sizes the plant and shows estimated generation, bill impact and payback logic from your tariff. Installation covers structure, modules, inverter and safety systems. Net metering covers DISCOM application, meter and grid synchronisation support. AMC / O&M then covers monitoring, cleaning, preventive maintenance and reporting under a defined scope.
+              </p>
             </div>
-
-            {/* Service Regions - Mobile Compact + Desktop Full */}
-            <div className={`p-4 sm:p-6 rounded-xl ${
-              isDay ? 'bg-white/90 border border-amber-200/50 shadow-md' : 'bg-white/10 border border-white/20 shadow-md'
-            } backdrop-blur-sm mb-6 sm:mb-8`}>
-              <div className="flex items-center gap-2 mb-3 sm:mb-4">
-                <Globe className={`w-4 h-4 sm:w-5 sm:h-5 ${
-                  isDay ? 'text-blue-600' : 'text-amber-400'
-                }`} />
-                <h3 className={`text-base sm:text-lg font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Service Regions
-                </h3>
-              </div>
-              
-              {/* Mobile: Horizontal Scroll Row */}
-              <div className="block sm:hidden">
-                <div className="overflow-x-auto scrollbar-hide pb-2">
-                  <div className="flex gap-3 min-w-max px-1">
-                    {[
-                      { region: 'North India', coverage: '95%', color: 'blue' },
-                      { region: 'South India', coverage: '90%', color: 'green' },
-                      { region: 'West India', coverage: '88%', color: 'purple' },
-                      { region: 'East India', coverage: '85%', color: 'orange' }
-                    ].map((area, index) => (
-                      <div key={index} className={`flex-shrink-0 w-24 p-3 rounded-lg text-center ${
-                        isDay ? 'bg-white/80 border border-slate-200' : 'bg-white/5 border border-white/20'
-                      } transition-all duration-300 hover:scale-105`}>
-                        <h4 className={`font-bold text-xs mb-1 ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          {area.region.split(' ')[0]}
-                        </h4>
-                        <div className={`text-lg font-bold mb-1 ${
-                          isDay ? `text-${area.color}-600` : `text-${area.color}-400`
-                        }`}>
-                          {area.coverage}
-                        </div>
-                        <p className={`text-xs ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          Coverage
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Desktop: Original Grid Layout (Hidden on Mobile) */}
-              <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-4">
-                {[
-                  { region: 'North India', coverage: '95%', color: 'blue' },
-                  { region: 'South India', coverage: '90%', color: 'green' },
-                  { region: 'West India', coverage: '88%', color: 'purple' },
-                  { region: 'East India', coverage: '85%', color: 'orange' }
-                ].map((area, index) => (
-                  <div key={index} className={`p-4 rounded-lg text-center ${
-                    isDay ? 'bg-white/80 border border-slate-200' : 'bg-white/5 border border-white/20'
-                  } transition-all duration-300 hover:scale-105`}>
-                    <h4 className={`font-bold text-sm mb-1 ${
-                      isDay ? 'text-slate-800' : 'text-white'
-                    }`}>
-                      {area.region}
-                    </h4>
-                    <div className={`text-xl font-bold mb-1 ${
-                      isDay ? `text-${area.color}-600` : `text-${area.color}-400`
-                    }`}>
-                      {area.coverage}
-                    </div>
-                    <p className={`text-xs ${
-                      isDay ? 'text-slate-600' : 'text-slate-300'
-                    }`}>
-                      Coverage
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Performance Metrics - Mobile Horizontal + Desktop Grid */}
-            <div className="mb-6 sm:mb-8">
-              {/* Mobile: Horizontal Scroll */}
-              <div className="block sm:hidden">
-                <div className="overflow-x-auto scrollbar-hide pb-2">
-                  <div className="flex gap-3 min-w-max px-2">
-                    <div className={`flex-shrink-0 w-20 p-3 rounded-lg text-center ${
-                      isDay ? 'bg-gradient-to-br from-emerald-50 to-green-50 border border-emerald-200/50 shadow-sm' : 'bg-gradient-to-br from-emerald-900/20 to-green-900/20 border border-emerald-400/30 shadow-sm'
-                    } backdrop-blur-sm`}>
-                      <div className={`text-lg font-bold mb-1 ${
-                        isDay ? 'text-emerald-600' : 'text-emerald-400'
-                      }`}>
-                        24/7
-                      </div>
-                      <p className={`text-xs font-semibold ${
-                        isDay ? 'text-emerald-700' : 'text-emerald-300'
-                      }`}>
-                        Support
-                      </p>
-                    </div>
-
-                    <div className={`flex-shrink-0 w-20 p-3 rounded-lg text-center ${
-                      isDay ? 'bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/50 shadow-sm' : 'bg-gradient-to-br from-blue-900/20 to-cyan-900/20 border border-blue-400/30 shadow-sm'
-                    } backdrop-blur-sm`}>
-                      <div className={`text-lg font-bold mb-1 ${
-                        isDay ? 'text-blue-600' : 'text-blue-400'
-                      }`}>
-                        50+
-                      </div>
-                      <p className={`text-xs font-semibold ${
-                        isDay ? 'text-blue-700' : 'text-blue-300'
-                      }`}>
-                        Engineers
-                      </p>
-                    </div>
-
-                    <div className={`flex-shrink-0 w-20 p-3 rounded-lg text-center ${
-                      isDay ? 'bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-200/50 shadow-sm' : 'bg-gradient-to-br from-purple-900/20 to-violet-900/20 border border-purple-400/30 shadow-sm'
-                    } backdrop-blur-sm`}>
-                      <div className={`text-lg font-bold mb-1 ${
-                        isDay ? 'text-purple-600' : 'text-purple-400'
-                      }`}>
-                        17+
-                      </div>
-                      <p className={`text-xs font-semibold ${
-                        isDay ? 'text-purple-700' : 'text-purple-300'
-                      }`}>
-                        Years
-                      </p>
-                    </div>
-
-                    <div className={`flex-shrink-0 w-20 p-3 rounded-lg text-center ${
-                      isDay ? 'bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200/50 shadow-sm' : 'bg-gradient-to-br from-orange-900/20 to-red-900/20 border border-orange-400/30 shadow-sm'
-                    } backdrop-blur-sm`}>
-                      <div className={`text-lg font-bold mb-1 ${
-                        isDay ? 'text-orange-600' : 'text-orange-400'
-                      }`}>
-                        98%
-                      </div>
-                      <p className={`text-xs font-semibold ${
-                        isDay ? 'text-orange-700' : 'text-orange-300'
-                      }`}>
-                        On-Time
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Desktop: Grid Layout (Hidden on Mobile) */}
-              <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className={`p-4 rounded-xl text-center ${
-                  isDay ? 'bg-gradient-to-br from-emerald-50 to-green-50 border border-emerald-200/50 shadow-md' : 'bg-gradient-to-br from-emerald-900/20 to-green-900/20 border border-emerald-400/30 shadow-md'
-                } backdrop-blur-sm`}>
-                  <div className={`text-xl font-bold mb-1 ${
-                    isDay ? 'text-emerald-600' : 'text-emerald-400'
-                  }`}>
-                    24/7
-                  </div>
-                  <p className={`text-xs font-semibold ${
-                    isDay ? 'text-emerald-700' : 'text-emerald-300'
-                  }`}>
-                    Support Available
-                  </p>
-                </div>
-
-                <div className={`p-4 rounded-xl text-center ${
-                  isDay ? 'bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/50 shadow-md' : 'bg-gradient-to-br from-blue-900/20 to-cyan-900/20 border border-blue-400/30 shadow-md'
-                } backdrop-blur-sm`}>
-                  <div className={`text-xl font-bold mb-1 ${
-                    isDay ? 'text-blue-600' : 'text-blue-400'
-                  }`}>
-                    50+
-                  </div>
-                  <p className={`text-xs font-semibold ${
-                    isDay ? 'text-blue-700' : 'text-blue-300'
-                  }`}>
-                    Service Engineers
-                  </p>
-                </div>
-
-                <div className={`p-4 rounded-xl text-center ${
-                  isDay ? 'bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-200/50 shadow-md' : 'bg-gradient-to-br from-purple-900/20 to-violet-900/20 border border-purple-400/30 shadow-md'
-                } backdrop-blur-sm`}>
-                  <div className={`text-xl font-bold mb-1 ${
-                    isDay ? 'text-purple-600' : 'text-purple-400'
-                  }`}>
-                    17+
-                  </div>
-                  <p className={`text-xs font-semibold ${
-                    isDay ? 'text-purple-700' : 'text-purple-300'
-                  }`}>
-                    Years Experience
-                  </p>
-                </div>
-
-                <div className={`p-4 rounded-xl text-center ${
-                  isDay ? 'bg-gradient-to-br from-orange-50 to-red-50 border border-orange-200/50 shadow-md' : 'bg-gradient-to-br from-orange-900/20 to-red-900/20 border border-orange-400/30 shadow-md'
-                } backdrop-blur-sm`}>
-                  <div className={`text-xl font-bold mb-1 ${
-                    isDay ? 'text-orange-600' : 'text-orange-400'
-                  }`}>
-                    98%
-                  </div>
-                  <p className={`text-xs font-semibold ${
-                    isDay ? 'text-orange-700' : 'text-orange-300'
-                  }`}>
-                    On-Time Delivery
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Call to Action */}
-            <div className="text-center">
-              <div className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl ${
-                isDay ? 'bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600' : 'bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600'
-              } text-white font-semibold text-sm transition-all duration-300 hover:scale-105 shadow-md cursor-pointer`}>
-                <MapPin className="w-4 h-4" />
-                <span>Find Service Near You</span>
-                <ArrowRight className="w-4 h-4" />
-              </div>
+            <div className="text-center flex flex-col sm:flex-row gap-3 justify-center">
+              <Link href="/contact" className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-all">Enquire via Contact Page</Link>
+              <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition-all inline-flex items-center justify-center gap-2"><MessageCircle className="w-4 h-4" /> WhatsApp 8818880540</a>
+              <Link href="/projects" className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${isDay ? 'border-blue-600 text-blue-700 hover:bg-blue-50' : 'border-blue-400 text-blue-300 hover:bg-white/10'}`}>See Projects</Link>
+              <Link href="/products" className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-all ${isDay ? 'border-blue-600 text-blue-700 hover:bg-blue-50' : 'border-blue-400 text-blue-300 hover:bg-white/10'}`}>See Products</Link>
             </div>
           </div>
         </section>
@@ -1555,20 +1257,20 @@ export default function ServicesPage() {
                   : 'bg-blue-900/30 text-blue-300 border border-blue-400/30'
               } backdrop-blur-sm`}>
                 <Award className="w-3 h-3 sm:w-4 sm:h-4" />
-                <span className="font-semibold text-xs sm:text-sm">EXCLUSIVE ADVANTAGES</span>
+                <span className="font-semibold text-xs sm:text-sm">OUTCOME-LED EPC</span>
                 <Award className="w-3 h-3 sm:w-4 sm:h-4" />
               </div>
               
               <h2 className={`text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
-                Why Choose Autosys Sunergy
+                What You Get From Autosys Sunergy
               </h2>
               
               <p className={`text-sm sm:text-base max-w-2xl mx-auto ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`}>
-                Unmatched expertise and personalized solutions for {userTypes.find(ut => ut.id === activeUserType)?.label.toLowerCase()}
+                Bill-linked design, net-metering support and AMC / O&M for {userTypes.find(ut => ut.id === activeUserType)?.label.toLowerCase()} facilities
               </p>
             </div>
 
@@ -1641,7 +1343,7 @@ export default function ServicesPage() {
                         isDay ? 'bg-green-100 text-green-700' : 'bg-green-900/50 text-green-300'
                       }`}>
                         <CheckCircle className="w-3 h-3" />
-                        <span>Guaranteed</span>
+                        <span>Stated in proposal</span>
                       </div>
                     </div>
                   </div>
@@ -1657,12 +1359,12 @@ export default function ServicesPage() {
                 <div className={`text-2xl font-bold mb-1 ${
                   isDay ? 'text-green-600' : 'text-green-400'
                 }`}>
-                  100%
+                  Bill
                 </div>
                 <div className={`text-xs font-semibold ${
                   isDay ? 'text-green-700' : 'text-green-300'
                 }`}>
-                  Money Back Guarantee
+                  Linked Proposal
                 </div>
               </div>
               
@@ -1670,12 +1372,12 @@ export default function ServicesPage() {
                 <div className={`text-2xl font-bold mb-1 ${
                   isDay ? 'text-blue-600' : 'text-blue-400'
                 }`}>
-                  25+
+                  Survey
                 </div>
                 <div className={`text-xs font-semibold ${
                   isDay ? 'text-blue-700' : 'text-blue-300'
                 }`}>
-                  Year Warranty
+                  Before Quote
                 </div>
               </div>
               
@@ -1683,12 +1385,12 @@ export default function ServicesPage() {
                 <div className={`text-2xl font-bold mb-1 ${
                   isDay ? 'text-purple-600' : 'text-purple-400'
                 }`}>
-                  24/7
+                  Net Metering
                 </div>
                 <div className={`text-xs font-semibold ${
                   isDay ? 'text-purple-700' : 'text-purple-300'
                 }`}>
-                  Premium Support
+                  DISCOM Support
                 </div>
               </div>
               
@@ -1696,12 +1398,12 @@ export default function ServicesPage() {
                 <div className={`text-2xl font-bold mb-1 ${
                   isDay ? 'text-orange-600' : 'text-orange-400'
                 }`}>
-                  ₹0
+                  AMC
                 </div>
                 <div className={`text-xs font-semibold ${
                   isDay ? 'text-orange-700' : 'text-orange-300'
                 }`}>
-                  Down Payment*
+                  / O&M Scope in Writing
                 </div>
               </div>
             </div>
@@ -1741,7 +1443,7 @@ export default function ServicesPage() {
               <p className={`text-sm sm:text-base max-w-2xl mx-auto ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`}>
-                Get expert answers to common questions about solar installations and services
+                Cost and payback factors, net metering with MPPKVVCL, AMC / O&M, power cuts and the home-solar sister company
               </p>
             </div>
 
@@ -1978,17 +1680,17 @@ export default function ServicesPage() {
                 <h3 className={`text-xl font-bold mb-3 ${
                   isDay ? 'text-slate-800' : 'text-white'
                 }`}>
-                  Still Have Questions?
+                  Ready to Size a Plant for Your Facility?
                 </h3>
                 
                 <p className={`text-sm mb-6 max-w-xl mx-auto ${
                   isDay ? 'text-slate-600' : 'text-slate-300'
                 }`}>
-                  Our solar experts are ready to provide personalized answers for your specific needs
+                  Share facility type, monthly electricity bill, roof area and city — we will judge fit and take it to survey and a bill-linked proposal.
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                  <div className={`flex items-center gap-2 px-6 py-3 rounded-lg ${
+                  <a href="tel:+918818880540" className={`flex items-center gap-2 px-6 py-3 rounded-lg ${
                     isDay ? 'bg-blue-500 text-white hover:bg-blue-600' : 'bg-blue-500 text-white hover:bg-blue-600'
                   } transition-all duration-300 hover:scale-105 shadow-sm cursor-pointer`}>
                     <Phone className="w-4 h-4" />
@@ -1996,17 +1698,24 @@ export default function ServicesPage() {
                       <div className="font-semibold text-sm">Call Now</div>
                       <div className="text-xs opacity-90">+91 8818880540</div>
                     </div>
-                  </div>
+                  </a>
+                  <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 rounded-lg bg-green-600 text-white hover:bg-green-700 transition-all duration-300 hover:scale-105 shadow-sm">
+                    <MessageCircle className="w-4 h-4" />
+                    <div>
+                      <div className="font-semibold text-sm">WhatsApp Enquiry</div>
+                      <div className="text-xs opacity-90">Facility, bill, roof, city</div>
+                    </div>
+                  </a>
                   
-                  <div className={`flex items-center gap-2 px-6 py-3 rounded-lg border ${
+                  <Link href="/contact" className={`flex items-center gap-2 px-6 py-3 rounded-lg border ${
                     isDay ? 'border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white' : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
                   } transition-all duration-300 hover:scale-105 cursor-pointer`}>
                     <Globe className="w-4 h-4" />
                     <div>
-                      <div className="font-semibold text-sm">Get Quote</div>
-                      <div className="text-xs opacity-75">Free Consultation</div>
+                      <div className="font-semibold text-sm">Contact Page</div>
+                      <div className="text-xs opacity-75">Start an enquiry</div>
                     </div>
-                  </div>
+                  </Link>
                 </div>
                 
                 {/* Trust Indicators */}
@@ -2015,21 +1724,27 @@ export default function ServicesPage() {
                     isDay ? 'text-green-600' : 'text-green-400'
                   }`}>
                     <CheckCircle className="w-3 h-3" />
-                    <span className="font-semibold">Free Consultation</span>
+                    <span className="font-semibold">Bill-linked proposal</span>
                   </div>
                   <div className={`flex items-center gap-1 ${
                     isDay ? 'text-blue-600' : 'text-blue-400'
                   }`}>
                     <CheckCircle className="w-3 h-3" />
-                    <span className="font-semibold">Expert Guidance</span>
+                    <span className="font-semibold">Survey before quote</span>
                   </div>
                   <div className={`flex items-center gap-1 ${
                     isDay ? 'text-purple-600' : 'text-purple-400'
                   }`}>
                     <CheckCircle className="w-3 h-3" />
-                    <span className="font-semibold">No Obligation</span>
+                    <span className="font-semibold">AMC / O&M options</span>
                   </div>
                 </div>
+                <p className="mt-5 text-sm flex flex-wrap justify-center gap-x-5 gap-y-1">
+                  <Link href="/products" className="underline font-semibold text-blue-600">Products</Link>
+                  <Link href="/projects" className="underline font-semibold text-blue-600">Projects</Link>
+                  <Link href="/contact" className="underline font-semibold text-blue-600">Contact</Link>
+                  <a href="https://www.autosyssolar.com" className="underline font-semibold text-blue-600">Home solar: Autosys Indore</a>
+                </p>
               </div>
             </div>
           </div>

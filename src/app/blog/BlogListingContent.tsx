@@ -74,13 +74,13 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
             <h1 className={`relative text-5xl md:text-6xl lg:text-7xl font-black mb-6 transition-colors duration-500 ${
               isDay ? 'text-slate-800' : 'text-white'
             } tracking-tight leading-none`}>
-              Solar Energy 
+              Industrial Solar 
               <span className={`block bg-gradient-to-r ${
                 isDay 
                   ? 'from-blue-600 via-blue-600 to-blue-600' 
                   : 'from-blue-400 via-blue-400 to-blue-400'
               } bg-clip-text text-transparent`}>
-                Insights & News
+                Guides & Updates
               </span>
             </h1>
           </div>
@@ -88,7 +88,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
           <p className={`text-xl md:text-2xl max-w-4xl mx-auto mb-12 transition-colors duration-500 ${
             isDay ? 'text-slate-600' : 'text-slate-300'
           } leading-relaxed font-light`}>
-            Stay updated with the latest trends, technologies, and insights from the world of solar energy and renewable solutions
+            Practical guides for factories and businesses in Madhya Pradesh — plant sizing, net metering, AMC and dealer supply. Home solar: sister company Autosys Indore (autosyssolar.com).
           </p>
 
           {/* Search and Filter */}
@@ -220,7 +220,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
               <p className={`text-lg ${
                 isDay ? 'text-slate-600' : 'text-slate-300'
               }`}>
-                Try adjusting your search terms or selecting a different category.
+                Try another search, or ask us directly on WhatsApp +91 88188 80540.
               </p>
             </div>
           ) : (

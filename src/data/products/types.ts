@@ -51,6 +51,12 @@ export interface Product {
       type: 'datasheet' | 'manual' | 'certification' | 'specification' | 'installation' | 'other';
     }[];
   };
+  // Optional — set only when the product comes from Sanity (see
+  // src/lib/sanityCatalog.ts). Static catalogue entries leave these unset.
+  dealerCtaText?: string;
+  dealerCtaLink?: string;
+  videoUrl?: string;
+  imageIsDemo?: boolean;
 }
 
 export interface ProductCategory {

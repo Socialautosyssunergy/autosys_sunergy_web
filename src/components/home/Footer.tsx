@@ -74,14 +74,14 @@ const Footer = () => {
   ];
 
   const services = [
-    'On-Grid Solar Systems',
-    'Off-Grid Solar Systems',
-    'Hybrid Solar Systems',
-    'Solar Pumps',
-    'Solar Street Lighting',
-    'EV Charging Stations',
-    'AMC & Maintenance',
-    'System Integration'
+    'Industrial Solar EPC',
+    'Commercial Rooftop Solar',
+    'Net-Metering Liaison (MP)',
+    'Mounting Structures',
+    'Panel & Inverter Distribution',
+    'Dealer / Bulk Supply',
+    'O&M / AMC',
+    'Plant Health Support'
   ];
 
   const socialLinks = [
@@ -196,8 +196,7 @@ const Footer = () => {
                 </div>
                 
                 <p className="text-gray-300 text-xs leading-relaxed max-w-xs mx-auto mb-2">
-                  Leading solar energy solutions provider since {companyProfile.founded}, 
-                  delivering cutting-edge renewable energy systems across India.
+                  Industrial & commercial solar EPC and distribution, based in Pologround Industrial Area, Indore. Home rooftop solar: sister company Autosys Indore (autosyssolar.com).
                 </p>
               </div>
 
@@ -234,19 +233,19 @@ const Footer = () => {
               <div className="grid grid-cols-4 gap-1 mb-2">
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.customersServed}</div>
-                  <div className="text-gray-400 text-xs">Customers</div>
+                  <div className="text-gray-400 text-xs">Business Clients</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.yearsOfExperience}</div>
-                  <div className="text-gray-400 text-xs">Years</div>
+                  <div className="text-gray-400 text-xs">Industrial EPC</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.totalCapacityInstalled}</div>
-                  <div className="text-gray-400 text-xs">Capacity</div>
+                  <div className="text-gray-400 text-xs">AMC Support</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.awardsReceived}</div>
-                  <div className="text-gray-400 text-xs">Awards</div>
+                  <div className="text-gray-400 text-xs">Madhya Pradesh</div>
                 </div>
               </div>
 
@@ -359,8 +358,7 @@ const Footer = () => {
               </div>
               
               <p className="text-gray-300 text-sm leading-relaxed mb-4">
-                Leading solar energy solutions provider since {companyProfile.founded}, 
-                delivering cutting-edge renewable energy systems across India.
+                Industrial & commercial solar EPC and distribution, based in Pologround Industrial Area, Indore. Home rooftop solar: sister company Autosys Indore (autosyssolar.com).
               </p>
 
               <div className="grid grid-cols-1 gap-1">
@@ -449,19 +447,19 @@ const Footer = () => {
               <div className="grid grid-cols-2 gap-2 mb-4">
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.customersServed}</div>
-                  <div className="text-gray-400 text-xs">Customers</div>
+                  <div className="text-gray-400 text-xs">Business Clients</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.yearsOfExperience}</div>
-                  <div className="text-gray-400 text-xs">Experience</div>
+                  <div className="text-gray-400 text-xs">Industrial EPC</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.totalCapacityInstalled}</div>
-                  <div className="text-gray-400 text-xs">Capacity</div>
+                  <div className="text-gray-400 text-xs">AMC Support</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.awardsReceived}</div>
-                  <div className="text-gray-400 text-xs">Awards</div>
+                  <div className="text-gray-400 text-xs">Madhya Pradesh</div>
                 </div>
               </div>
 
@@ -469,10 +467,10 @@ const Footer = () => {
               <div className="mb-4 p-3 footer-glass-effect rounded border border-amber-400/10">
                 <div className="flex items-center mb-1">
                   <div className="w-2 h-2 bg-amber-400 rounded-full mr-2"></div>
-                  <span className="text-amber-400 text-xs font-semibold">Latest Achievement</span>
+                  <span className="text-amber-400 text-xs font-semibold">Start an Enquiry</span>
                 </div>
                 <p className="text-gray-300 text-xs leading-relaxed">
-                  Best Industrial Project - Trident Group (5.4 MW) at Global Solar Expo 2025
+                  WhatsApp your electricity bill & roof area: +91 88188 80540
                 </p>
               </div>
 

@@ -90,7 +90,7 @@ const BottomNavigation: React.FC = () => {
       name: 'Projects',
       href: '/projects',
       icon: <Award className="w-5 h-5" />,
-      description: 'Our success stories',
+      description: 'Project references',
       color: 'text-green-600'
     },
     {
@@ -132,8 +132,15 @@ const BottomNavigation: React.FC = () => {
       name: 'Certifications',
       href: '/certifications',
       icon: <Shield className="w-5 h-5" />,
-      description: 'Quality assurance',
+      description: 'Documents on request',
       color: 'text-yellow-600'
+    },
+    {
+      name: 'Why Us',
+      href: '/unique',
+      icon: <Shield className="w-5 h-5" />,
+      description: 'Why businesses choose us',
+      color: 'text-blue-600'
     }
   ];
 

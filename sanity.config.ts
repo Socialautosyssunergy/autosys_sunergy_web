@@ -1,8 +1,10 @@
 /**
  * Sanity Studio Configuration
- * 
- * ⚠️ Sanity is used ONLY for Blog/SEO content management
- * All products, services, and other business data managed via Supabase
+ *
+ * Sanity (project qepvii24, dataset production) manages: Services, Products,
+ * Blog Posts, Projects and Site Media. Until service/product documents are
+ * published in Sanity, the website falls back to its static data.
+ * Client guide: SANITY-GUIDE.md
  */
 
 // Import the organized Sanity configuration

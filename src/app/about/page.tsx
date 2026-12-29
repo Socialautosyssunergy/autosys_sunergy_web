@@ -47,52 +47,52 @@ export default function AboutPage() {
   // Timeline data with 4-year gaps starting from 2007
   const timelineData = [
     {
-      year: "2007",
-      title: "Foundation & Vision",
-      description: "Autosys Sunergy was established in Indore, Madhya Pradesh, with a revolutionary vision to transform solar energy adoption across India.",
+      year: "Step 1",
+      title: "Bill & Site Study",
+      description: "We study your monthly electricity bill, sanctioned load, daytime consumption and available roof or ground area.",
       icon: SunIcon,
       color: "from-blue-400 to-blue-600",
-      achievements: ["Company established", "First solar installations", "Indore base"]
+      achievements: ["Latest electricity bill", "Roof / ground area", "Facility type"]
     },
     {
-      year: "2011",
-      title: "Growth & Expansion",
-      description: "Expanded operations across Madhya Pradesh, building strong foundations in commercial and industrial solar markets.",
+      year: "Step 2",
+      title: "Design & Proposal",
+      description: "Plant size, structure, panel and inverter selection, with generation and payback estimates calculated for your facility.",
       icon: ChartBarIcon,
       color: "from-green-400 to-green-600",
-      achievements: ["Madhya Pradesh focus", "Regional expansion", "Technology partnerships"]
+      achievements: ["Site-specific sizing", "Structure design", "Proposal with estimates"]
     },
     {
-      year: "2015",
-      title: "Strategic Partnerships",
-      description: "Became authorized distributor of Novasys Greenergy Panels and Microtek Solar Inverters, ensuring premium quality solutions.",
+      year: "Step 3",
+      title: "Supply & Installation",
+      description: "Panels, inverters and mounting structures supplied and installed by our team, including civil and electrical work in scope.",
       icon: BuildingOfficeIcon,
       color: "from-purple-400 to-purple-600",
-      achievements: ["Authorized partnerships", "Premium product portfolio", "Quality certifications"]
+      achievements: ["Panel & inverter supply", "Mounting structure", "Electrical work"]
     },
     {
-      year: "2019",
-      title: "Market Leadership",
-      description: "Built solar EPC capability with mounting structures and comprehensive service offerings.",
+      year: "Step 4",
+      title: "Net Metering",
+      description: "DISCOM net-metering application and liaison support in Madhya Pradesh, through to meter installation and commissioning.",
       icon: TrophyIcon,
       color: "from-amber-400 to-amber-600",
-      achievements: ["Commercial projects", "Industrial projects", "Innovation leadership"]
+      achievements: ["MPPKVVCL liaison", "Meter process", "Commissioning"]
     },
     {
-      year: "2023",
-      title: "Excellence Recognition",
-      description: "Expanded industrial rooftop work with mounting structures and comprehensive service offerings.",
+      year: "Step 5",
+      title: "O&M / AMC",
+      description: "Scheduled cleaning, generation monitoring, preventive maintenance and fault response, with scope fixed in the agreement.",
       icon: SparklesIcon,
       color: "from-red-400 to-red-600",
-      achievements: ["Industrial focus", "Structure fabrication", "O&M support"]
+      achievements: ["Module cleaning", "Monitoring", "Fault response"]
     },
     {
-      year: "2024",
-      title: "Industrial Focus",
-      description: "Autosys Sunergy Pvt. Ltd. focuses on commercial and industrial solar EPC, distribution and maintenance.",
+      year: "Also",
+      title: "Trading & Distribution",
+      description: "Solar panels, inverters and structures supplied to dealer partners and vendors across Madhya Pradesh.",
       icon: CheckBadgeIcon,
       color: "from-indigo-400 to-indigo-600",
-      achievements: ["Industrial EPC", "Trading & distribution", "AMC support"]
+      achievements: ["Dealer supply", "Bulk enquiry", "WhatsApp 8818880540"]
     }
   ];
 
@@ -178,8 +178,7 @@ export default function AboutPage() {
               variants={itemVariants}
               className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed"
             >
-              {companyProfile.tagline} - Pioneering solar energy solutions across India with 
-              innovation, excellence, and unwavering commitment to a sustainable future.
+              {companyProfile.tagline} — solar plants for factories, warehouses, hospitals and schools in Indore and across Madhya Pradesh. For home rooftop solar, visit our sister company Autosys Indore (autosyssolar.com).
             </motion.p>
 
             <motion.div
@@ -187,10 +186,10 @@ export default function AboutPage() {
               className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
             >
               {[
-                { label: "Years of Excellence", value: companyProfile.statistics.yearsOfExperience, icon: CalendarIcon },
-                { label: "Happy Customers", value: companyProfile.statistics.customersServed, icon: UsersIcon },
-                { label: "Capacity Installed", value: companyProfile.statistics.totalCapacityInstalled, icon: BoltIcon },
-                { label: "Awards Won", value: companyProfile.statistics.awardsReceived, icon: TrophyIcon }
+                { label: "Industrial & Commercial", value: companyProfile.statistics.yearsOfExperience, icon: CalendarIcon },
+                { label: "Business & Dealer Clients", value: companyProfile.statistics.customersServed, icon: UsersIcon },
+                { label: "AMC Support", value: companyProfile.statistics.totalCapacityInstalled, icon: BoltIcon },
+                { label: "Madhya Pradesh", value: companyProfile.statistics.awardsReceived, icon: TrophyIcon }
               ].map((stat, index) => (
                 <div key={index} className="text-center">
                   <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center mx-auto mb-3 border border-white/20">
@@ -262,11 +261,10 @@ export default function AboutPage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-              Our Journey of <span className="text-blue-600">Excellence</span>
+              How We <span className="text-blue-600">Work</span>
             </h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              From a small startup in 2007 to India&apos;s leading solar solutions provider - 
-              witness our remarkable transformation over the years.
+              How an industrial project moves with us — from your electricity bill to a maintained, net-metered plant.
             </p>
           </motion.div>
 
@@ -380,9 +378,9 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold text-gray-800 mb-6">Awards & Recognition</h2>
+            <h2 className="text-4xl font-bold text-gray-800 mb-6">Documents & References</h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Our commitment to excellence has been recognized by industry leaders and government bodies.
+              Company documents, distribution authorisations and project references are shared during proposal and vendor-registration stage. <a href="/certifications" className="font-semibold text-blue-700 underline">See certifications page</a> or WhatsApp +91 88188 80540.
             </p>
           </motion.div>
 
@@ -460,23 +458,23 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl font-bold text-white mb-6">
-              Ready to Join Our Solar Revolution?
+              Planning a Plant for Your Facility?
             </h2>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              Let&apos;s work together to create a sustainable future with clean, renewable solar energy.
+              Share your monthly electricity bill and roof area — we will size the plant and prepare a site-specific proposal.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="/contact"
                 className="px-8 py-4 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
-                Get Free Consultation
+                Industrial Enquiry
               </a>
               <Link
                 href="/projects"
                 className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 backdrop-blur-sm border border-white/20"
               >
-                View Our Projects
+                Project References
               </Link>
             </div>
           </motion.div>

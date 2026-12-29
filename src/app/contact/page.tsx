@@ -37,7 +37,7 @@ export default function ContactPage() {
       icon: Phone,
       title: 'Call Us',
       value: '+91 8818880540',
-      desc: 'Instant Support',
+      desc: 'Call / WhatsApp 8818880540',
       action: 'tel:+918818880540',
       color: isDay ? 'text-green-600' : 'text-green-400'
     },
@@ -52,9 +52,9 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: 'Visit Us',
-      value: 'A-1/C, Pologround Road, Indore',
-      desc: 'Showroom & Office',
-      action: '#',
+      value: 'A-1/C, Pologround Road, Indore 452015',
+      desc: 'Pologround Industrial Area — tap for map',
+      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Road+Indore+452015',
       color: isDay ? 'text-purple-600' : 'text-purple-400'
     }
   ];
@@ -73,10 +73,10 @@ export default function ContactPage() {
               transition={{ duration: 0.6 }}
             >
               <h1 className={`text-2xl md:text-4xl font-bold ${themeClasses.text} mb-3`}>
-                Get Your Free Solar Quote
+                Industrial / Dealer Enquiry
               </h1>
               <p className={`text-sm md:text-lg ${themeClasses.textSecondary} max-w-2xl mx-auto`}>
-                Connect with our solar experts for personalized consultation and detailed proposal
+                Share your facility type, monthly electricity bill and roof area for a plant proposal — or your panel/inverter requirement for dealer supply. For home solar, visit sister company Autosys Indore (autosyssolar.com).
               </p>
             </motion.div>
           </div>
@@ -97,8 +97,8 @@ export default function ContactPage() {
             >
               <ContactForm
                 formType="contact"
-                title="Solar Quote Request"
-                subtitle="Get a personalized solar proposal with detailed ROI analysis"
+                title="Send an Enquiry"
+                subtitle="Industrial, commercial or dealer enquiry — we reply on call/WhatsApp."
                 showUserTypeSelection={true}
                 isCompact={false}
                 isDay={isDay}
@@ -175,9 +175,9 @@ export default function ContactPage() {
                 <div className="space-y-2">
                   {[
                     { icon: Award, text: 'Industrial & Commercial EPC' },
-                    { icon: Shield, text: '25-Year Warranty' },
-                    { icon: Zap, text: 'Premium Components' },
-                    { icon: Headphones, text: '24/7 Support' }
+                    { icon: Shield, text: 'Net-Metering Liaison (MP)' },
+                    { icon: Zap, text: 'Panel & Inverter Supply' },
+                    { icon: Headphones, text: 'O&M / AMC Support' }
                   ].map((feature, index) => (
                     <div key={index} className="flex items-center space-x-2">
                       <feature.icon className="w-3 h-3 text-blue-600 flex-shrink-0" />
