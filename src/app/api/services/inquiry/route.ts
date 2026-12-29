@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { submitServiceInquiry, getClientIP } from '@/utils/supabaseUtils';
+import { submitServiceInquiry, getClientIP } from '@/utils/enquiryUtils';
 import { rateLimit } from '@/utils/rateLimit';
 
 // Rate limiting: 3 requests per 10 minutes per IP for service inquiries

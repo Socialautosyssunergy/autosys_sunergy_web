@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { submitContactForm, getClientIP } from '@/utils/supabaseUtils';
+import { submitContactForm, getClientIP } from '@/utils/enquiryUtils';
 import { 
   sendNotificationEmail, 
   sendCustomerReplyEmail, 

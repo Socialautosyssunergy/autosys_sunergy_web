@@ -159,7 +159,7 @@ export class SEOOptimizer {
         streetAddress: 'A-1/C, Pologround Road',
         addressLocality: 'Indore',
         addressRegion: 'Madhya Pradesh',
-        postalCode: '452001',
+        postalCode: '452015',
         addressCountry: 'IN',
       },
       // Midgrow Studio attribution as creator
@@ -184,11 +184,6 @@ export class SEOOptimizer {
             longitude: 75.8577,
           },
           openingHours: 'Mo-Sa 09:00-18:00',
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '2000',
-          },
           ...data,
         };
 
@@ -209,11 +204,6 @@ export class SEOOptimizer {
             price: data.price,
             priceCurrency: 'INR',
             seller: baseOrganization,
-          },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: data.rating || '4.9',
-            reviewCount: data.reviewCount || '500',
           },
           ...data,
         };

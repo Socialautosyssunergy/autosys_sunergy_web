@@ -38,24 +38,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   ...enhanceMetadataWithMidgrow(
     generatePageMetadata('home', {
-      title: "Best Solar Panel Installation Company in Indore, Madhya Pradesh | Autosys Sunergy",
-      description: "Leading solar energy solutions provider in MP with 18+ years experience. Premium solar panels, inverters & installation services. MNRE approved. 2000+ happy customers. Free consultation!",
+      title: "Industrial & Commercial Solar EPC Company in Madhya Pradesh | Autosys Sunergy",
+      description: "Autosys Sunergy Pvt. Ltd. builds industrial and commercial solar plants in Indore and Madhya Pradesh — factory, warehouse, hospital and school rooftop EPC, O&M, and solar panel/inverter distribution. Call +91 88188 80540.",
       keywords: [
-        "solar panel installation Indore",
+        "industrial solar EPC Madhya Pradesh",
+        "commercial rooftop solar Indore",
+        "factory solar plant cost",
         "best solar company Madhya Pradesh", 
         "solar energy solutions MP",
-        "solar panels Indore price",
+        
         "solar inverter Indore",
         "rooftop solar installation MP",
-        "solar subsidy Indore",
+        
         "commercial solar systems Indore",
-        "residential solar panels MP",
+        
         "solar power plant installation",
         "MNRE approved solar installer",
         "Autosys Sunergy",
         "solar company Indore",
         "solar installation services MP",
-        "solar financing Indore"
+        
       ],
       ogImage: "/og-home.jpg",
     }),
@@ -74,9 +76,7 @@ export const metadata: Metadata = {
 // Generate structured data for organization
 const organizationData = {
   name: "Autosys Sunergy",
-  description: "Leading solar energy solutions provider in Madhya Pradesh with 18+ years of experience",
-  foundingDate: "2006",
-  employees: "50-100",
+  description: "Industrial and commercial solar EPC company in Indore, Madhya Pradesh. Sister company of Autosys Indore (home rooftop solar).",
   industry: "Renewable Energy",
   services: [
     "Solar Panel Installation",
@@ -86,11 +86,6 @@ const organizationData = {
     "Industrial Solar Plants",
     "Solar Maintenance Services"
   ],
-  awards: [
-    "MNRE Approved Solar Installer",
-    "ISO 9001:2015 Certified",
-    "Top Solar Company in MP 2024"
-  ]
 };
 
 export default function RootLayout({
@@ -128,7 +123,6 @@ export default function RootLayout({
         />
 
         {/* Preconnect to external domains for better performance */}
-        <link rel="preconnect" href="https://nvwqkpwakpujlmgowmdb.supabase.co" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         

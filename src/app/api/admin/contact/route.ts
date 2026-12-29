@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getContactSubmissions, updateContactSubmissionStatus } from '@/utils/supabaseUtils';
+import { getContactSubmissions, updateContactSubmissionStatus } from '@/utils/enquiryUtils';
 
 export async function GET(request: NextRequest) {
   try {

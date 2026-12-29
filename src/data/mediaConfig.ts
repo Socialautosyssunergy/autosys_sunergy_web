@@ -1,33 +1,34 @@
+import { mediaUrl } from '@/lib/media';
 /**
  * Centralized Media Configuration for Autosys Sunergy Website
- * All Supabase storage URLs and media assets are managed here
+ * Media paths resolve via Cloudflare R2 (NEXT_PUBLIC_MEDIA_BASE_URL) with local /public fallback
  */
 
 export const MEDIA_CONFIG = {
   // Main homepage videos
   hero: {
-    main: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/Hero_section_video.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9IZXJvX3NlY3Rpb25fdmlkZW8ubXA0IiwiaWF0IjoxNzU1MzI3NDEwLCJleHAiOjE5MTMwMDc0MTB9.4rXZLq6TWlKeARvSt5RZH-EulOYioIUDbCp8q3flwMk',
+    main: mediaUrl('videos/Hero_section_video.mp4'),
     fallback: '/Hero_section_video_1.mov'
   },
 
   footer: {
-    background: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/Footer_background_video.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9Gb290ZXJfYmFja2dyb3VuZF92aWRlby5tcDQiLCJpYXQiOjE3NTUzMjc0NDQsImV4cCI6MTkxMzAwNzQ0NH0.TBMi4lJT_rU5A-XKOm8EDEDav-4KYaDb3sRdfIDjN1c',
+    background: mediaUrl('videos/Footer_background_video.mp4'),
     fallback: '/Footer_background_video.mp4'
   },
 
   // Product showcase videos
   products: {
-    gi_structure: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/product%20showcase%20videos/Gi_structure.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9wcm9kdWN0IHNob3djYXNlIHZpZGVvcy9HaV9zdHJ1Y3R1cmUubXA0IiwiaWF0IjoxNzU1MzI3NTEzLCJleHAiOjE5MTMwMDc1MTN9.853FV88120SwPOaonZwQFwLyRlYGlC8fBHJcm9-haZA',
-    microtek_inverter: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/product%20showcase%20videos/Microtek_solar_inverter_video.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9wcm9kdWN0IHNob3djYXNlIHZpZGVvcy9NaWNyb3Rla19zb2xhcl9pbnZlcnRlcl92aWRlby5tcDQiLCJpYXQiOjE3NTUzMjc1MzQsImV4cCI6MTkxMzAwNzUzNH0.nPmgiFI6kxf3cfqp64FsQ0QX0kb4Bk9deWxTNBq8_nA',
-    novasys_panels: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/product%20showcase%20videos/Novasys_panels_video.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9wcm9kdWN0IHNob3djYXNlIHZpZGVvcy9Ob3Zhc3lzX3BhbmVsc192aWRlby5tcDQiLCJpYXQiOjE3NTUzMjc1NjIsImV4cCI6MTkxMzAwNzU2Mn0.OgSkjzwadvaX6P2J0_FAeIs8HH47VT2eX7_dcjuR43Q',
+    gi_structure: mediaUrl('videos/Gi_structure.mp4'),
+    microtek_inverter: mediaUrl('videos/Microtek_solar_inverter_video.mp4'),
+    novasys_panels: mediaUrl('videos/Novasys_panels_video.mp4'),
     solar_battery: '/solar_product_video/Solar_battery.mp4', // Fallback for now
   },
 
   // Services showcase videos
   services: {
-    residential: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/services%20showcase%20videos/resedential_solar.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9zZXJ2aWNlcyBzaG93Y2FzZSB2aWRlb3MvcmVzZWRlbnRpYWxfc29sYXIubXA0IiwiaWF0IjoxNzU1MzI3NjE0LCJleHAiOjE5MTMwMDc2MTR9.VnrSVz5xjlfSyWOif8wd0qz0RgJi57lDKul7ijaaa04',
-    commercial: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/services%20showcase%20videos/commercial_solar.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9zZXJ2aWNlcyBzaG93Y2FzZSB2aWRlb3MvY29tbWVyY2lhbF9zb2xhci5tcDQiLCJpYXQiOjE3NTUzMjc1OTEsImV4cCI6MTkxMzAwNzU5MX0.gTsYmB3xz0gVDfjfdb1leYUQuKsbUs8jIZjaIzD90eA',
-    industrial: 'https://nvwqkpwakpujlmgowmdb.supabase.co/storage/v1/object/sign/Autosys%20Sunergy/Autosys%20web%20videos/Home_page/services%20showcase%20videos/Industrial_solar.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8yYzg4ODU4YS0wMzk4LTQ2NWQtYTY1Yy03ZWE2YTgzMWUwODciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBdXRvc3lzIFN1bmVyZ3kvQXV0b3N5cyB3ZWIgdmlkZW9zL0hvbWVfcGFnZS9zZXJ2aWNlcyBzaG93Y2FzZSB2aWRlb3MvSW5kdXN0cmlhbF9zb2xhci5tcDQiLCJpYXQiOjE3NTUzMjc4MzIsImV4cCI6MTkxMzAwNzgzMn0.Ot-EdNk1QsLCe5wGNh15qGNP5zbW72TN5mwRMcwju9s',
+    residential: mediaUrl('videos/resedential_solar.mp4'),
+    commercial: mediaUrl('videos/commercial_solar.mp4'),
+    industrial: mediaUrl('videos/Industrial_solar.mp4'),
   },
 
   // AI Support Avatar

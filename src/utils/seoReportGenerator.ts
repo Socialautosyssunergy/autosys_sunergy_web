@@ -231,7 +231,7 @@ export class SEOReportGenerator {
           "streetAddress": "Industrial Area",
           "addressLocality": "Indore",
           "addressRegion": "Madhya Pradesh",
-          "postalCode": "452001",
+          "postalCode": "452015",
           "addressCountry": "IN"
         },
         "contactPoint": {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { getOptimizedImageUrl, getResponsiveImageProps } from '@/utils/supabaseMedia';
+import { getOptimizedImageUrl, getResponsiveImageProps } from '@/utils/mediaUtils';
 
 interface OptimizedImageProps {
   src: string;

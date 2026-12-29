@@ -8,7 +8,7 @@ import { getThemeClasses, getThemeHover, TRANSITION_CLASSES } from '@/utils/them
 import { useHomepageAnimations } from '@/hooks/useHomepageAnimations';
 import { useAnalytics, useScrollTracking } from '@/hooks/useAnalytics';
 import { Star, CheckCircle, Users, Award, Shield, Zap, ArrowRight, Phone, Mail, MapPin, Globe, Home, Building, Factory, Play, Calculator } from 'lucide-react';
-import { supabaseMedia } from '@/utils/supabaseMedia';
+import { supabaseMedia } from '@/utils/mediaUtils';
 import { MEDIA_CONFIG } from '@/data/mediaConfig';
 
 // ============================================================================
@@ -379,13 +379,13 @@ export default function HomePageClient() {
           <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-3 service-video-grid" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
             {[
               {
-                type: "Residential",
-                tag: "For Homes",
+                type: "O&M / AMC",
+                tag: "Maintenance",
                 image: "Solar_services_sample_image.jpg",
                 video: MEDIA_CONFIG.services.residential,
                 gradient: "from-blue-500/20 to-blue-600/20",
                 borderGradient: "from-blue-500 to-blue-600",
-                stats: "2000+ Homes",
+                stats: "Plant Care",
                 icon: <Home className="w-5 h-5" />
               },
               {
@@ -395,7 +395,7 @@ export default function HomePageClient() {
                 video: MEDIA_CONFIG.services.commercial,
                 gradient: "from-blue-600/20 to-blue-700/20",
                 borderGradient: "from-blue-600 to-blue-700",
-                stats: "500+ Businesses",
+                stats: "Rooftop EPC",
                 icon: <Building className="w-5 h-5" />
               },
               {
@@ -405,7 +405,7 @@ export default function HomePageClient() {
                 video: MEDIA_CONFIG.services.industrial,
                 gradient: "from-blue-700/20 to-blue-800/20",
                 borderGradient: "from-blue-700 to-blue-800",
-                stats: "50+ industries",
+                stats: "Industrial EPC",
                 icon: <Factory className="w-5 h-5" />
               }
             ].map((service, index) => (

@@ -1,105 +1,66 @@
+import type { Metadata } from "next";
 import HomePageClient from "@/components/home/HomePageClient";
-import Script from "next/script";
-import { generatePageMetadata, generateStructuredData } from "@/utils/seoOptimizer";
+import { SITE, whatsappLink } from "@/config/site";
 
-export const metadata = generatePageMetadata("home");
+export const metadata: Metadata = {
+  title: "Industrial & Commercial Solar EPC Company in Madhya Pradesh | Autosys Sunergy",
+  description:
+    "Autosys Sunergy Pvt. Ltd. designs and installs industrial and commercial solar plants in Indore and across Madhya Pradesh — factories, warehouses, hospitals and schools. EPC, O&M and solar distribution. Call +91 88188 80540.",
+  alternates: { canonical: SITE.url },
+};
 
-const faqJsonLd = JSON.stringify({
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.legalName,
+  url: SITE.url,
+  telephone: SITE.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "A-1/C, Pologround Road, Pologround Industrial Area",
+    addressLocality: "Indore",
+    addressRegion: "Madhya Pradesh",
+    postalCode: SITE.postalCode,
+    addressCountry: "IN",
+  },
+  areaServed: "Madhya Pradesh",
+  knowsAbout: ["Industrial solar EPC", "Commercial rooftop solar", "Solar O&M", "Solar panel and inverter distribution"],
+};
+
+const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    {
-      "@type": "Question",
-      name: "What services do you offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We offer a wide range of solar energy solutions including residential and commercial solar panel installation, battery storage solutions, and maintenance services."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "How much does it cost to install solar panels?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The cost of solar panel installation varies depending on the size of your system, your energy needs, and available incentives. We provide a free consultation to give you a detailed quote."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "What are the benefits of switching to solar energy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Switching to solar energy can significantly reduce your electricity bills, decrease your carbon footprint, and increase the value of your property. Plus, there are often government incentives and tax credits available."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "How long does the installation process take?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A typical residential solar installation takes 1-3 days. The entire process from consultation to activation can take a few weeks, depending on local permits and utility company timelines."
-      }
-    }
-  ]
-});
-
-const serviceJsonLd = generateStructuredData("Service", {
-  name: "Solar Installation Services",
-  description: "Complete solar installation services in Madhya Pradesh including residential, commercial and industrial solar solutions",
-  services: [
-    {
-      "@type": "Service",
-      name: "Residential Solar Installation",
-      description: "Complete rooftop solar solutions for homes",
-      provider: { "@type": "Organization", name: "Autosys Sunergy" }
-    },
-    {
-      "@type": "Service",
-      name: "Commercial Solar Systems",
-      description: "Solar power solutions for businesses and institutions",
-      provider: { "@type": "Organization", name: "Autosys Sunergy" }
-    },
-    {
-      "@type": "Service",
-      name: "Industrial Solar Plants",
-      description: "Large-scale solar installations for industrial facilities",
-      provider: { "@type": "Organization", name: "Autosys Sunergy" }
-    }
-  ]
-});
-
-const aggregateRatingJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Autosys Sunergy",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "2000"
-  }
-});
+    { "@type": "Question", name: "What does Autosys Sunergy do?", acceptedAnswer: { "@type": "Answer", text: "Autosys Sunergy Pvt. Ltd. is a commercial and industrial solar EPC company in Indore, Madhya Pradesh. We design, install and maintain solar plants for factories, warehouses, hospitals, schools and other businesses, and distribute solar panels and inverters." } },
+    { "@type": "Question", name: "How is a factory solar plant sized and priced?", acceptedAnswer: { "@type": "Answer", text: "Plant size depends on your monthly electricity bill, sanctioned load and available roof or ground area. Share your latest bill and roof details on WhatsApp at +91 88188 80540 and we will prepare a site-specific proposal with generation and payback estimates." } },
+    { "@type": "Question", name: "Do you handle net metering and DISCOM paperwork?", acceptedAnswer: { "@type": "Answer", text: "Yes. We handle the MPPKVVCL net-metering application and liaison as part of the EPC scope for projects in Madhya Pradesh." } },
+    { "@type": "Question", name: "I need solar for my home. Whom should I contact?", acceptedAnswer: { "@type": "Answer", text: "Home rooftop solar and PM Surya Ghar subsidy work is handled by our sister company Autosys Indore at autosyssolar.com." } },
+  ],
+};
 
 export default function HomePage() {
   return (
     <>
-        <Script
-          id="homepage-faq-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: faqJsonLd }}
-        />
-        <Script
-          id="homepage-service-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: serviceJsonLd }}
-        />
-        <Script
-          id="homepage-aggregate-rating-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: aggregateRatingJsonLd }}
-        />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <section aria-label="Industrial and commercial solar EPC in Madhya Pradesh" className="sr-only">
+        <h1>Industrial &amp; Commercial Solar EPC Company in Madhya Pradesh</h1>
+        <p>Autosys Sunergy Pvt. Ltd., based at Pologround Industrial Area, Indore, designs, installs and maintains solar power plants for factories, warehouses, hospitals, schools and commercial buildings across Madhya Pradesh.</p>
+        <h2>What we do</h2>
+        <ul>
+          <li>Industrial solar EPC — rooftop and ground-mounted plants for manufacturing units</li>
+          <li>Commercial rooftop solar — warehouses, hospitals, schools, showrooms and offices</li>
+          <li>Solar O&amp;M and AMC — cleaning, monitoring and maintenance</li>
+          <li>Trading and distribution — solar panels, inverters and structures for partners</li>
+        </ul>
+        <h2>Start with your electricity bill</h2>
+        <p>Share your monthly bill, facility type and roof area, and we will size the plant and share a proposal. Call {SITE.phoneDisplay} or message us on WhatsApp.</p>
+        <p>
+          <a href={whatsappLink("Hello Autosys Sunergy, I want a solar plant for my factory/business. My monthly electricity bill is around Rs ____ and roof area is ____ sq ft.")}>WhatsApp enquiry</a>
+          {" · "}<a href="/services">Industrial solar services</a>{" · "}<a href="/projects">Projects</a>{" · "}<a href="/contact">Contact</a>
+        </p>
+        <p>{SITE.sisterCompany.line} <a href={SITE.sisterCompany.url}>{SITE.sisterCompany.name}</a></p>
+      </section>
       <HomePageClient />
     </>
   );

@@ -21,7 +21,7 @@ export interface ContactFormData {
   phone: string;
   company?: string;
   form_type: 'general' | 'homepage' | 'contact' | 'product_inquiry' | 'service_inquiry';
-  user_type?: 'residential' | 'commercial' | 'industrial';
+  user_type?: 'trading' | 'commercial' | 'industrial';
   subject: string;
   message: string;
   location?: string;
@@ -47,8 +47,8 @@ interface ContactFormProps {
 
 export default function ContactForm({
   formType = 'general',
-  title = 'Get Your Free Solar Quote',
-  subtitle = 'Connect with our solar experts for personalized consultation',
+  title = 'Industrial Solar Enquiry',
+  subtitle = 'Share facility type, monthly bill and roof area — we will size your plant. WhatsApp: +91 88188 80540',
   showUserTypeSelection = true,
   isCompact = false,
   onSuccess,
@@ -64,7 +64,7 @@ export default function ContactForm({
     phone: '',
     company: '',
     form_type: formType,
-    user_type: 'residential',
+    user_type: 'industrial',
     subject: '',
     message: '',
     location: '',
@@ -92,7 +92,7 @@ export default function ContactForm({
   };
 
   const userTypeOptions = [
-    { value: 'residential', label: 'Residential', icon: Home, desc: 'Home & Personal Use' },
+    { value: 'trading', label: 'Trading / Dealer', icon: Home, desc: 'Panels, Inverters & Bulk Supply' },
     { value: 'commercial', label: 'Commercial', icon: Building2, desc: 'Business & Office' },
     { value: 'industrial', label: 'Industrial', icon: Factory, desc: 'Manufacturing & Large Scale' }
   ];
@@ -185,7 +185,7 @@ export default function ContactForm({
     const commonClasses = `w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`;
     
     switch (formData.user_type) {
-      case 'residential':
+      case 'trading':
         return (
           <div>
             <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
@@ -295,7 +295,7 @@ export default function ContactForm({
               phone: '',
               company: '',
               form_type: formType,
-              user_type: 'residential',
+              user_type: 'industrial',
               subject: '',
               message: '',
               location: '',

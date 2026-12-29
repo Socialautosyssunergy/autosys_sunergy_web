@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, memo } from 'react';
 import VideoReview from '@/components/ui/SimpleVideoReview';
-import { getVideoReviews, VideoReviewData } from '@/utils/supabaseMedia';
+import { getVideoReviews, VideoReviewData } from '@/utils/mediaUtils';
 
 interface VideoReviewSectionProps {
   isDay: boolean;
