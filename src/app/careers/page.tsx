@@ -47,7 +47,7 @@ export default function CareersPage() {
       location: 'Indore, MP',
       type: 'Full-time',
       experience: '2-4 years',
-      salary: '₹3.5-5.5 LPA',
+      salary: 'Salary to be discussed',
       description: 'Design and oversee solar panel installations for commercial and industrial projects.',
       requirements: [
         'B.Tech/Diploma in Electrical/Electronics Engineering',
@@ -69,7 +69,7 @@ export default function CareersPage() {
       location: 'Indore, MP',
       type: 'Full-time',
       experience: '1-3 years',
-      salary: '₹2.5-4 LPA + Incentives',
+      salary: 'Salary to be discussed',
       description: 'Drive sales growth by promoting solar energy solutions to commercial and industrial clients.',
       requirements: [
         'Graduate in any field',
@@ -91,7 +91,7 @@ export default function CareersPage() {
       location: 'Indore, MP',
       type: 'Full-time',
       experience: '3-6 years',
-      salary: '₹5-8 LPA',
+      salary: 'Salary to be discussed',
       description: 'Lead end-to-end project execution for large-scale solar installations.',
       requirements: [
         'B.Tech/MBA with project management experience',
@@ -113,7 +113,7 @@ export default function CareersPage() {
       location: 'Indore, MP',
       type: 'Full-time',
       experience: '1-2 years',
-      salary: '₹2-3 LPA',
+      salary: 'Salary to be discussed',
       description: 'Perform routine maintenance and troubleshooting of solar energy systems.',
       requirements: [
         'ITI/Diploma in Electrical',
@@ -134,7 +134,7 @@ export default function CareersPage() {
     {
       icon: <Heart className="w-6 h-6" />,
       title: 'Health & Wellness',
-      description: 'Comprehensive health insurance and wellness programs'
+      description: 'Benefits as per company policy — confirmed at offer stage'
     },
     {
       icon: <GraduationCap className="w-6 h-6" />,
@@ -149,7 +149,7 @@ export default function CareersPage() {
     {
       icon: <Award className="w-6 h-6" />,
       title: 'Recognition',
-      description: 'Regular recognition programs and performance incentives'
+      description: 'Performance recognition as per company policy'
     }
   ];
 
@@ -362,7 +362,7 @@ export default function CareersPage() {
               <GraduationCap className="w-10 h-10 mb-4 text-white/90" />
               <h3 className="text-xl font-bold mb-3">Continuous Learning</h3>
               <p className="text-white/90 leading-relaxed text-sm">
-                Unlimited access to training programs, certifications, and conferences. We invest ₹50,000+ annually in each employee&apos;s growth.
+                Training and certification support as per role and company policy.
               </p>
             </div>
 

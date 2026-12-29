@@ -33,7 +33,7 @@ export const solarPanelsProducts: Product[] = [
       'Reduced hotspot risk',
       'Anti-reflective coating'
     ],
-    price: '₹12,500 - ₹14,000',
+    price: 'Price on request',
     moq: '20 panels',
     warranty: '25 years performance, 12 years product',
     efficiency: '21.5%',
@@ -44,8 +44,6 @@ export const solarPanelsProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Zap,
-    rating: 4.8,
-    reviews: 156,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -76,7 +74,6 @@ export const solarPanelsProducts: Product[] = [
       ]
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Novasys 550W Solar Panel Installation & Performance Demo',
       videoDescription: 'Complete guide on installing and testing the Novasys 550W monocrystalline solar panel. See real-world performance data and professional installation tips.',
       productImages: [
@@ -145,7 +142,7 @@ export const solarPanelsProducts: Product[] = [
       'Wide temperature range operation',
       'Anti-PID treatment'
     ],
-    price: '₹9,500 - ₹11,000',
+    price: 'Price on request',
     moq: '25 panels',
     warranty: '25 years performance, 10 years product',
     efficiency: '18.5%',
@@ -156,8 +153,6 @@ export const solarPanelsProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Zap,
-    rating: 4.5,
-    reviews: 89,
     isPopular: false,
     isFeatured: false,
     inStock: true,
@@ -247,7 +242,7 @@ export const solarPanelsProducts: Product[] = [
       'Reduced degradation',
       'Fire resistance Class A'
     ],
-    price: '₹16,000 - ₹18,500',
+    price: 'Price on request',
     moq: '15 panels',
     warranty: '30 years performance, 15 years product',
     efficiency: '22.1%',
@@ -258,8 +253,6 @@ export const solarPanelsProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Zap,
-    rating: 4.9,
-    reviews: 67,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -334,7 +327,7 @@ export const solarPanelsProducts: Product[] = [
       'No frame breakage risk',
       'Marine grade materials'
     ],
-    price: '₹5,500 - ₹6,500',
+    price: 'Price on request',
     moq: '10 panels',
     warranty: '10 years performance, 5 years product',
     efficiency: '19.8%',
@@ -345,8 +338,6 @@ export const solarPanelsProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Zap,
-    rating: 4.4,
-    reviews: 34,
     isPopular: false,
     isFeatured: false,
     inStock: true,

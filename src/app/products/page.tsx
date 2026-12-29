@@ -335,19 +335,12 @@ const ProductsPage = () => {
 
             {/* Rating and Stock Status - Desktop Only */}
             <div className="flex items-center justify-between mb-3">
+              {product.rating ? (
               <div className="flex items-center gap-1">
                 <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                <span className={`text-xs font-medium ${
-                  isDay ? 'text-slate-700' : 'text-slate-300'
-                }`}>
-                  {product.rating}
-                </span>
-                <span className={`text-xs ${
-                  isDay ? 'text-slate-500' : 'text-slate-400'
-                }`}>
-                  ({product.reviews})
-                </span>
-              </div>
+                <span className={`text-xs font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.rating}</span>
+                <span className={`text-xs ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>({product.reviews})</span>
+              </div>) : <span className="text-xs text-slate-500">Price on request</span>}
               <div className="flex items-center space-x-1">
                 {product.inStock ? (
                   <CheckCircle className="w-3 h-3 text-green-500" />
@@ -480,10 +473,11 @@ const ProductsPage = () => {
             {/* Bottom Row */}
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
+                {product.rating ? (
                 <div className="flex items-center space-x-2">
                   {renderStars(product.rating)}
                   <span className="text-sm text-gray-500">({product.reviews})</span>
-                </div>
+                </div>) : <span className="text-sm text-gray-500">Price on request</span>}
                 <div className="flex items-center space-x-1">
                   {product.inStock ? (
                     <CheckCircle className="w-4 h-4 text-green-500" />
@@ -675,8 +669,7 @@ const ProductsPage = () => {
               >
                 <option value="featured">Featured</option>
                 <option value="popular">Popular</option>
-                <option value="rating-desc">Highest Rated</option>
-                <option value="name-asc">Name A-Z</option>
+                                <option value="name-asc">Name A-Z</option>
                 <option value="name-desc">Name Z-A</option>
               </select>
 

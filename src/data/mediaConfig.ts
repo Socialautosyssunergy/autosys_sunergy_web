@@ -8,12 +8,12 @@ export const MEDIA_CONFIG = {
   // Main homepage videos
   hero: {
     main: mediaUrl('videos/Hero_section_video.mp4'),
-    fallback: '/Hero_section_video_1.mov'
+    fallback: '/videos/Hero_section_video.mp4'
   },
 
   footer: {
     background: mediaUrl('videos/Footer_background_video.mp4'),
-    fallback: '/Footer_background_video.mp4'
+    fallback: '/videos/Footer_background_video.mp4'
   },
 
   // Product showcase videos
@@ -21,7 +21,7 @@ export const MEDIA_CONFIG = {
     gi_structure: mediaUrl('videos/Gi_structure.mp4'),
     microtek_inverter: mediaUrl('videos/Microtek_solar_inverter_video.mp4'),
     novasys_panels: mediaUrl('videos/Novasys_panels_video.mp4'),
-    solar_battery: '/solar_product_video/Solar_battery.mp4', // Fallback for now
+    solar_battery: '/videos/demo-project.mp4', // demo until real media in Sanity/R2
   },
 
   // Services showcase videos

@@ -117,7 +117,9 @@ export default function OptimizedVideo({
       )}
       
       <video
+        key={currentSrc}
         ref={videoRef}
+        src={currentSrc}
         className={`${className} ${isLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
         style={style}
         autoPlay={autoPlay}
@@ -125,16 +127,12 @@ export default function OptimizedVideo({
         loop={loop}
         controls={controls}
         playsInline={playsInline}
-        preload={preload}
+        preload={autoPlay ? 'auto' : preload}
         poster={poster}
         id={id}
         crossOrigin="anonymous"
         {...props}
       >
-        <source src={currentSrc} type="video/mp4" />
-        {fallbackSrc && currentSrc !== fallbackSrc && (
-          <source src={fallbackSrc} type="video/mp4" />
-        )}
         Your browser does not support the video tag.
       </video>
     </div>

@@ -33,7 +33,7 @@ export const mountingProducts: Product[] = [
       'Integrated grounding',
       'Adjustable tilt angles'
     ],
-    price: '₹8,500 - ₹10,500',
+    price: 'Price on request',
     moq: '2 kits',
     warranty: '25 years structural warranty',
     image: '/Solar_product_sample_image.jpg',
@@ -42,8 +42,6 @@ export const mountingProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Wrench,
-    rating: 4.6,
-    reviews: 89,
     isPopular: true,
     isFeatured: false,
     inStock: true,
@@ -57,7 +55,6 @@ export const mountingProducts: Product[] = [
       certifications: '/docs/ksolare-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Rooftop Mounting Kit Installation Guide',
       videoDescription: 'Complete installation process for Ksolare rooftop mounting system',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -95,7 +92,7 @@ export const mountingProducts: Product[] = [
       'Superior corrosion resistance',
       'Wind-optimized design'
     ],
-    price: '₹2,50,000 - ₹3,20,000',
+    price: 'Price on request',
     moq: '1 MW capacity',
     warranty: '25 years structural warranty',
     image: '/Solar_product_sample_image.jpg',
@@ -104,8 +101,6 @@ export const mountingProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Wrench,
-    rating: 4.8,
-    reviews: 34,
     isPopular: false,
     isFeatured: true,
     inStock: true,
@@ -119,7 +114,6 @@ export const mountingProducts: Product[] = [
       certifications: '/docs/mahindra-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Ground Mounting System Installation',
       videoDescription: 'Professional installation of Mahindra Susten ground mounting structures',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -160,7 +154,7 @@ export const accessoriesProducts: Product[] = [
       'Low smoke emission',
       'Easy stripping and termination'
     ],
-    price: '₹45 - ₹55 per meter',
+    price: 'Price on request',
     moq: '100 meters',
     warranty: '25 years performance',
     image: '/Solar_product_sample_image.jpg',
@@ -169,8 +163,6 @@ export const accessoriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Cable,
-    rating: 4.7,
-    reviews: 156,
     isPopular: true,
     isFeatured: false,
     inStock: true,
@@ -184,7 +176,6 @@ export const accessoriesProducts: Product[] = [
       certifications: '/docs/polycab-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'DC Solar Cable Installation Guide',
       videoDescription: 'Proper installation techniques for Polycab DC solar cables',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -222,7 +213,7 @@ export const accessoriesProducts: Product[] = [
       'Easy disconnect tool',
       'Industry standard compatibility'
     ],
-    price: '₹85 - ₹125 per pair',
+    price: 'Price on request',
     moq: '50 pairs',
     warranty: '25 years performance',
     image: '/Solar_product_sample_image.jpg',
@@ -231,8 +222,6 @@ export const accessoriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Cable,
-    rating: 4.9,
-    reviews: 267,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -246,7 +235,6 @@ export const accessoriesProducts: Product[] = [
       certifications: '/docs/staubli-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'MC4 Connector Installation Tutorial',
       videoDescription: 'Step-by-step guide to properly install Stäubli MC4 connectors',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -284,7 +272,7 @@ export const accessoriesProducts: Product[] = [
       'Remote monitoring capability',
       'Easy maintenance'
     ],
-    price: '₹3,500 - ₹4,200',
+    price: 'Price on request',
     moq: '5 units',
     warranty: '5 years replacement',
     image: '/Solar_product_sample_image.jpg',
@@ -293,8 +281,6 @@ export const accessoriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Shield,
-    rating: 4.8,
-    reviews: 78,
     isPopular: false,
     isFeatured: false,
     inStock: true,
@@ -308,7 +294,6 @@ export const accessoriesProducts: Product[] = [
       certifications: '/docs/phoenix-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'DC Surge Protector Installation Guide',
       videoDescription: 'Professional installation of Phoenix Contact surge protection devices',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -346,7 +331,7 @@ export const accessoriesProducts: Product[] = [
       'Historical data analysis',
       'Revenue-grade accuracy'
     ],
-    price: '₹15,000 - ₹18,500',
+    price: 'Price on request',
     moq: '1 unit',
     warranty: '5 years comprehensive',
     image: '/Solar_product_sample_image.jpg',
@@ -355,8 +340,6 @@ export const accessoriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Cable,
-    rating: 4.6,
-    reviews: 124,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -370,7 +353,6 @@ export const accessoriesProducts: Product[] = [
       certifications: '/docs/solaredge-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Solar Monitoring System Setup Guide',
       videoDescription: 'Complete setup and configuration of SolarEdge monitoring system',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],

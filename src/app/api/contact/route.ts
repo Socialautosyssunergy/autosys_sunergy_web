@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { submitContactForm, getClientIP } from '@/utils/enquiryUtils';
+import { submitContactForm, getClientIP, WHATSAPP_FALLBACK } from '@/utils/enquiryUtils';
 import { 
-  sendNotificationEmail, 
   sendCustomerReplyEmail, 
   validateContactData,
   type ContactFormData 
 } from '@/utils/emailService';
 import { 
-  sendResendTeamNotification,
   sendResendCustomerReply 
 } from '@/utils/resendService';
 import { rateLimit } from '@/utils/rateLimit';
@@ -97,7 +95,7 @@ export async function POST(request: NextRequest) {
     try {
       submissionResult = await submitContactForm(contactData);
       
-      console.log(`✅ Contact form saved to database: ${submissionResult.id} from ${ip}`);
+      console.log(`✅ Contact enquiry received: ${submissionResult.id} from ${ip}, team notified: ${submissionResult.email_sent}`);
       
     } catch (dbError) {
       console.error('❌ Database submission failed:', dbError);
@@ -107,32 +105,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // STEP 2: Send notification emails to team
-    // Try Resend first (primary provider), fallback to Zoho if Resend fails
-    let emailResult: { success: boolean; error?: string; provider?: string; messageId?: string } = { 
-      success: false, 
-      error: 'Not attempted', 
-      provider: 'none' 
-    };
-    
-    try {
-      console.log('📧 Attempting to send team notification via Resend...');
-      emailResult = await sendResendTeamNotification(contactData);
-      
-      // If Resend fails or is not configured, fallback to Zoho
-      if (!emailResult.success) {
-        console.log('⚠️ Resend failed or not configured, falling back to Zoho SMTP...');
-        emailResult = await sendNotificationEmail('contact', contactData);
-      }
-      
-      if (emailResult.success) {
-        console.log(`✅ Team notification email sent via ${emailResult.provider || 'unknown'}: ${emailResult.messageId || 'no-id'}`);
-      } else {
-        console.warn('⚠️ Team notification email failed on both providers:', emailResult.error);
-      }
-    } catch (emailError) {
-      console.error('❌ Team email error:', emailError);
-      emailResult.error = emailError instanceof Error ? emailError.message : 'Unknown email error';
+    // STEP 2: Team notification already sent ONCE inside submitContactForm.
+    // If it failed, say so honestly — never show success on a lost lead.
+    const emailResult = { success: !!submissionResult.email_sent, provider: submissionResult.email_sent ? 'email' : 'failed' };
+    if (!emailResult.success) {
+      console.error('❌ Team notification failed on all providers:', submissionResult.email_error);
+      return NextResponse.json(
+        { success: false, error: WHATSAPP_FALLBACK.message, fallback: WHATSAPP_FALLBACK },
+        { status: 502 }
+      );
     }
 
     // STEP 3: Send customer reply email if email provided (non-blocking)
@@ -175,7 +156,7 @@ export async function POST(request: NextRequest) {
       submission_id: submissionResult.id,
       timestamp: submissionResult.created_at,
       details: {
-        form_saved: true,
+        form_saved: false, // email-only, no database
         team_notified: emailResult.success,
         customer_email_sent: customerEmailResult.success,
         email_provider: emailResult.success ? emailResult.provider : 'failed',

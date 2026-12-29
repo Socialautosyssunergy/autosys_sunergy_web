@@ -35,7 +35,7 @@ export const invertersProducts: Product[] = [
       'Wide input voltage range',
       'Advanced monitoring capabilities'
     ],
-    price: '₹45,000 - ₹52,000',
+    price: 'Price on request',
     moq: '5 units',
     warranty: '5 years standard, extendable to 20 years',
     efficiency: '97.3%',
@@ -46,8 +46,6 @@ export const invertersProducts: Product[] = [
       '/Solar_product_sample_image.jpg'
     ],
     icon: Cpu,
-    rating: 4.7,
-    reviews: 124,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -119,7 +117,7 @@ export const invertersProducts: Product[] = [
       'Generator backup support',
       'Time-of-use optimization'
     ],
-    price: '₹85,000 - ₹95,000',
+    price: 'Price on request',
     moq: '3 units',
     warranty: '5 years comprehensive',
     efficiency: '97.5%',
@@ -130,8 +128,6 @@ export const invertersProducts: Product[] = [
       '/Solar_product_sample_image.jpg'
     ],
     icon: Cpu,
-    rating: 4.8,
-    reviews: 89,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -206,7 +202,7 @@ export const invertersProducts: Product[] = [
       'Shade tolerance',
       'Rapid shutdown compliance'
     ],
-    price: '₹8,500 - ₹9,500',
+    price: 'Price on request',
     moq: '10 units',
     warranty: '25 years limited warranty',
     efficiency: '96.5%',
@@ -217,8 +213,6 @@ export const invertersProducts: Product[] = [
       '/Solar_product_sample_image.jpg'
     ],
     icon: Cpu,
-    rating: 4.9,
-    reviews: 156,
     isPopular: false,
     isFeatured: true,
     inStock: true,
@@ -289,7 +283,7 @@ export const invertersProducts: Product[] = [
       'Robust outdoor design',
       'Easy maintenance access'
     ],
-    price: '₹3,50,000 - ₹4,00,000',
+    price: 'Price on request',
     moq: '1 unit',
     warranty: '5 years standard, extendable',
     efficiency: '98.2%',
@@ -300,8 +294,6 @@ export const invertersProducts: Product[] = [
       '/Solar_product_sample_image.jpg'
     ],
     icon: Cpu,
-    rating: 4.6,
-    reviews: 23,
     isPopular: false,
     isFeatured: false,
     inStock: true,
@@ -332,7 +324,6 @@ export const invertersProducts: Product[] = [
       ]
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Microtek 50kW Central Inverter - Commercial Grade Power',
       videoDescription: 'Discover the features of our heavy-duty 50kW central inverter designed for commercial and utility-scale solar installations.',
       productImages: [

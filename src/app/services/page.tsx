@@ -69,216 +69,13 @@ export default function ServicesPage() {
   const themeClasses = getThemeClasses(theme);
   const hoverEffects = getThemeHover(theme);
 
-  // User type specific data with multiple video testimonials
+  // Demo videos until real project videos are uploaded via Sanity.
+  // No fake customer testimonials.
   const userTypeVideos = {
-    'small-business': [
-      {
-        id: 1,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Restaurant Cuts Power Bills by 90%",
-        customer: "Hotel Raj Palace",
-        location: "Bhopal",
-        system: "15kW Commercial",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["₹25,000 Monthly Savings", "1.8 Year Payback", "Green Certification"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Manufacturing Unit Goes Solar",
-        customer: "Precision Tools Ltd",
-        location: "Indore",
-        system: "25kW Industrial",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Reduced Operating Cost", "Carbon Neutral", "Tax Advantages"]
-      },
-      {
-        id: 3,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Retail Chain Success Story",
-        customer: "Fashion Hub Stores",
-        location: "Gwalior",
-        system: "12kW Multi-site",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Multiple Locations", "Centralized Monitoring", "Brand Image"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Medical Clinic Solar Success",
-        customer: "HealthCare Center",
-        location: "Ujjain",
-        system: "8kW Medical",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Reliable Power", "Patient Comfort", "Cost Savings"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Gym & Fitness Solar Story",
-        customer: "FitZone Gym",
-        location: "Sagar",
-        system: "10kW Commercial",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["High Power Usage", "Member Benefits", "Green Branding"]
-      }
-    ],
-    company: [
-      {
-        id: 1,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Corporate HQ Achieves Net Zero",
-        customer: "TechCorp Solutions",
-        location: "Bhopal",
-        system: "100kW Corporate",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["CSR Goals Met", "Employee Satisfaction", "Cost Optimization"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Banking Sector Goes Green",
-        customer: "Regional Bank",
-        location: "Indore",
-        system: "75kW Multi-branch",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Multiple Branches", "Brand Leadership", "Regulatory Compliance"]
-      },
-      {
-        id: 3,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Educational Institution Success",
-        customer: "Modern University",
-        location: "Gwalior",
-        system: "150kW Campus",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Campus Wide", "Student Engagement", "Research Opportunities"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "IT Company Solar Transformation",
-        customer: "DevTech Solutions",
-        location: "Ujjain",
-        system: "80kW Tech Park",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Tech Infrastructure", "24/7 Operations", "Innovation Leader"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Pharmaceutical Company Success",
-        customer: "MediCorp Pharma",
-        location: "Sagar",
-        system: "120kW Medical",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Critical Operations", "Quality Standards", "Sustainability Goals"]
-      }
-    ],
-    industrial: [
-      {
-        id: 1,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Textile Mill Mega Installation",
-        customer: "Industrial Textiles Ltd",
-        location: "Indore",
-        system: "500kW Industrial",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Megawatt Scale", "24/7 Operation", "Grid Integration"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Chemical Plant Solar Success",
-        customer: "ChemTech Industries",
-        location: "Bhopal",
-        system: "750kW Process",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Process Integration", "Safety Compliance", "Efficiency Gains"]
-      },
-      {
-        id: 3,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Steel Plant Solar Farm",
-        customer: "MetalWorks Corporation",
-        location: "Jabalpur",
-        system: "1MW Captive",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Captive Power", "Heavy Industry", "Cost Reduction"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Auto Manufacturing Solar",
-        customer: "AutoTech Industries",
-        location: "Gwalior",
-        system: "600kW Assembly",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Manufacturing Line", "Automation Ready", "Export Quality"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Food Processing Solar Success",
-        customer: "FoodTech Processing",
-        location: "Ujjain",
-        system: "300kW Food Grade",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Food Safety", "Cold Chain", "Process Efficiency"]
-      }
-    ],
-    agriculture: [
-      {
-        id: 1,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Farmer Transforms with Solar Pumps",
-        customer: "Krishak Cooperative",
-        location: "Rural Bhopal",
-        system: "10kW Solar Pumping",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Zero Pumping Cost", "90% Subsidy", "Increased Yield"]
-      },
-      {
-        id: 2,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Dairy Farm Solar Success",
-        customer: "Gau Seva Dairy",
-        location: "Rural Indore",
-        system: "25kW Farm Solar",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Dairy Operations", "Cold Storage", "Rural Electrification"]
-      },
-      {
-        id: 3,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Agro Processing Unit",
-        customer: "FarmFresh Processing",
-        location: "Rural Jabalpur",
-        system: "40kW Agro Solar",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Food Processing", "Value Addition", "Community Impact"]
-      },
-      {
-        id: 4,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Poultry Farm Solar Success",
-        customer: "Sunrise Poultry",
-        location: "Rural Gwalior",
-        system: "15kW Farm Solar",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Automated Systems", "Climate Control", "Cost Reduction"]
-      },
-      {
-        id: 5,
-        url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        title: "Organic Farm Solar Story",
-        customer: "Green Fields Organic",
-        location: "Rural Ujjain",
-        system: "20kW Organic",
-        thumbnail: "/api/placeholder/300/200",
-        highlights: ["Organic Certification", "Sustainable Farming", "Premium Pricing"]
-      }
-    ]
+    'small-business': [{ id: 1, url: "/videos/demo-project.mp4", title: "Commercial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
+    company: [{ id: 1, url: "/videos/demo-project.mp4", title: "Commercial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
+    industrial: [{ id: 1, url: "/videos/demo-project.mp4", title: "Industrial Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }],
+    agriculture: [{ id: 1, url: "/videos/demo-project.mp4", title: "Solar Overview (Demo Video)", customer: "Autosys Sunergy", location: "Indore, MP", system: "Industrial / Commercial Solar", thumbnail: "/sample_solar_image.jpg", highlights: ["Demo video — real project video coming soon"] }]
   };
 
   const userTypeStats = {
@@ -1059,7 +856,7 @@ export default function ServicesPage() {
                         <div className="relative w-full h-20 overflow-hidden">
                           {/* YouTube Thumbnail with proper URL */}
                           <img 
-                            src={`https://img.youtube.com/vi/${video.url.split('/').pop()?.split('?')[0] || 'dQw4w9WgXcQ'}/mqdefault.jpg`}
+                            src={video.thumbnail}
                             alt={video.title}
                             className="w-full h-full object-cover"
                             onError={(e) => {
@@ -1122,14 +919,17 @@ export default function ServicesPage() {
                   
                   {/* Video Player */}
                   <div className="aspect-video relative">
-                    <iframe
+                    <video
+                      key={userTypeVideos[activeUserType as keyof typeof userTypeVideos][activeVideoIndex]?.url}
                       src={userTypeVideos[activeUserType as keyof typeof userTypeVideos][activeVideoIndex]?.url}
-                      title="Customer Success Story"
-                      className="w-full h-full"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    ></iframe>
+                      poster="/sample_solar_image.jpg"
+                      className="w-full h-full object-cover"
+                      controls
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                    />
                     
                     {/* Video Navigation */}
                     <div className="absolute top-2 right-2 flex gap-1">

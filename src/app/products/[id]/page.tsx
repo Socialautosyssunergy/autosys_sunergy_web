@@ -419,13 +419,14 @@ export default function ProductDetailPage() {
 
                   {/* Rating and Stats - Balanced */}
                   <div className="flex items-center justify-between">
+                    {product.rating ? (
                     <div className="flex items-center gap-1 md:gap-2">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
                             className={`w-3 h-3 md:w-4 md:h-4 ${
-                              i < Math.floor(product.rating)
+                              i < Math.floor(product.rating ?? 0)
                                 ? 'text-yellow-400 fill-current'
                                 : 'text-gray-300'
                             }`}
@@ -442,7 +443,7 @@ export default function ProductDetailPage() {
                       }`}>
                         ({product.reviews})
                       </span>
-                    </div>
+                    </div>) : <span className="text-sm text-slate-500">Price on request — Novasys / Microtek distribution enquiries welcome</span>}
                     
                     <div className="flex items-center gap-1 md:gap-2">
                       <button
@@ -1457,13 +1458,14 @@ export default function ProductDetailPage() {
                     }`}>
                       {relatedProduct.title}
                     </h3>
+                    {relatedProduct.rating ? (
                     <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
                             className={`w-2 h-2 md:w-4 md:h-4 ${
-                              i < Math.floor(relatedProduct.rating)
+                              i < Math.floor(relatedProduct.rating ?? 0)
                                 ? 'text-yellow-400 fill-current'
                                 : 'text-gray-300'
                             }`}
@@ -1475,7 +1477,7 @@ export default function ProductDetailPage() {
                       }`}>
                         ({relatedProduct.reviews})
                       </span>
-                    </div>
+                    </div>) : null}
                     <div className={`text-[10px] md:text-base font-bold ${
                       isDay ? 'text-amber-600' : 'text-blue-400'
                     }`}>

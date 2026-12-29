@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { submitServiceInquiry, getClientIP } from '@/utils/enquiryUtils';
+import { submitServiceInquiry, getClientIP, WHATSAPP_FALLBACK } from '@/utils/enquiryUtils';
 import { rateLimit } from '@/utils/rateLimit';
 
 // Rate limiting: 3 requests per 10 minutes per IP for service inquiries
@@ -132,9 +132,17 @@ export async function POST(request: NextRequest) {
       referer: request.headers.get('referer') || undefined,
     };
     
-    // Submit to Supabase with email notification
+    // Email-only delivery (no database). Single send inside submit*.
     const submission = await submitServiceInquiry(sanitizedData);
     
+    if (!submission.email_sent) {
+      console.error('❌ Team notification failed on all providers:', submission.email_error);
+      return NextResponse.json(
+        { success: false, error: WHATSAPP_FALLBACK.message, fallback: WHATSAPP_FALLBACK },
+        { status: 502 }
+      );
+    }
+
     // Log successful submission
     console.log(`Service inquiry submitted successfully: ${submission.id} from ${ip}`);
     
@@ -164,7 +172,7 @@ export async function POST(request: NextRequest) {
     });
     
     return NextResponse.json(
-      { error: 'Internal server error. Please try again later or contact us directly.' },
+      { success: false, error: WHATSAPP_FALLBACK.message, fallback: WHATSAPP_FALLBACK },
       { status: 500 }
     );
   }

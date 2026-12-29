@@ -149,7 +149,7 @@ export const filterProducts = (products: Product[], filters: ProductFilter): Pro
   }
 
   if (filters.rating !== undefined) {
-    filtered = filtered.filter(p => p.rating >= filters.rating!);
+    filtered = filtered.filter(p => (p.rating ?? 0) >= filters.rating!);
   }
 
   return filtered;
@@ -167,15 +167,15 @@ export const sortProducts = (products: Product[], sortBy: string): Product[] => 
     case 'name-desc':
       return sorted.sort((a, b) => b.title.localeCompare(a.title));
     case 'rating-desc':
-      return sorted.sort((a, b) => b.rating - a.rating);
+      return sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     case 'rating-asc':
-      return sorted.sort((a, b) => a.rating - b.rating);
+      return sorted.sort((a, b) => (a.rating ?? 0) - (b.rating ?? 0));
     case 'popular':
       return sorted.sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
     case 'featured':
       return sorted.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
     case 'reviews-desc':
-      return sorted.sort((a, b) => b.reviews - a.reviews);
+      return sorted.sort((a, b) => (b.reviews ?? 0) - (a.reviews ?? 0));
     default:
       return sorted;
   }
@@ -205,7 +205,7 @@ export const getRelatedProducts = (product: Product, limit: number = 4): Product
       p.id !== product.id &&
       (p.category === product.category || p.brand === product.brand)
     )
-    .sort((a, b) => b.rating - a.rating)
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     .slice(0, limit);
 };
 
@@ -215,7 +215,8 @@ export const getRelatedProducts = (product: Product, limit: number = 4): Product
 export const getProductStats = () => {
   const categories = productCategories.filter(c => c.totalProducts > 0).length;
   const brands = getBrands().length;
-  const avgRating = allProducts.reduce((sum, p) => sum + p.rating, 0) / allProducts.length;
+  const rated = allProducts.filter(p => p.rating);
+  const avgRating = rated.length ? rated.reduce((sum, p) => sum + (p.rating ?? 0), 0) / rated.length : 0;
 
   return {
     totalProducts: allProducts.length,

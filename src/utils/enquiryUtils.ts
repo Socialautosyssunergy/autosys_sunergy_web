@@ -66,6 +66,7 @@ export interface ProductInquiry {
   ip_address?: string;
   email_sent?: boolean;
   email_sent_at?: string;
+  email_error?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -94,6 +95,7 @@ export interface ServiceInquiry {
   ip_address?: string;
   email_sent?: boolean;
   email_sent_at?: string;
+  email_error?: string;
   created_at?: string;
   updated_at?: string;
 }
@@ -116,22 +118,30 @@ export const getClientIP = (headers: Headers): string => {
 
 // Enquiries are delivered by email (Resend, Zoho fallback). No database:
 // the team records every enquiry in the Autosys Enquiry & Order Tracker.
+// SINGLE send path: routes must use email_sent from here and must NOT
+// send a second team notification themselves (duplicate-send bug fixed).
+export const WHATSAPP_FALLBACK = {
+  phone: '+91 8818880540',
+  whatsapp: 'https://wa.me/918818880540?text=' + encodeURIComponent('Hello Autosys Sunergy, I want to enquire about solar for my facility.'),
+  message: 'Your enquiry could not be delivered. Please WhatsApp us on 8818880540 so we do not miss it.',
+};
 async function notify(kind: 'contact'|'product'|'service', data: never) {
-  let r = await sendResendTeamNotification(data as ContactFormData).catch(() => ({ success: false, error: 'resend error' }));
+  let r: { success: boolean; error?: string; provider?: string } =
+    await sendResendTeamNotification(data as ContactFormData).catch(() => ({ success: false, error: 'resend error' }));
   if (!r.success) r = await sendNotificationEmail(kind, data).catch(() => ({ success: false, error: 'email error' }));
   return r;
 }
 export const submitContactForm = async (formData: ContactFormData & { ip_address?: string; user_agent?: string; referer?: string }) => {
   const r = await notify('contact', formData as never);
-  return { ...formData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success } as unknown as ContactSubmission;
+  return { ...formData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success, email_error: r.success ? undefined : r.error } as unknown as ContactSubmission;
 };
 export const submitProductInquiry = async (inquiryData: ProductInquiryData & { ip_address?: string }) => {
   const r = await notify('product', inquiryData as never);
-  return { ...inquiryData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success } as unknown as ProductInquiry;
+  return { ...inquiryData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success, email_error: r.success ? undefined : r.error } as unknown as ProductInquiry;
 };
 export const submitServiceInquiry = async (inquiryData: ServiceInquiryData & { ip_address?: string }) => {
   const r = await notify('service', inquiryData as never);
-  return { ...inquiryData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success } as unknown as ServiceInquiry;
+  return { ...inquiryData, id: `web-${Date.now()}`, status: 'pending', email_sent: r.success, email_error: r.success ? undefined : r.error } as unknown as ServiceInquiry;
 };
 export const getContactSubmissions = async (_status?: string) => [] as ContactSubmission[];
 export const getProductInquiries = async (_status?: string) => [] as ProductInquiry[];

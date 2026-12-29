@@ -19,8 +19,8 @@ export interface Product {
   image: string;
   images: string[];
   icon: React.ComponentType<{ className?: string }> | null;
-  rating: number;
-  reviews: number;
+  rating?: number; // only when verified reviews exist
+  reviews?: number;
   isPopular?: boolean;
   isFeatured?: boolean;
   inStock: boolean;

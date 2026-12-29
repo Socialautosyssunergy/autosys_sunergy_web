@@ -34,7 +34,7 @@ export const batteriesProducts: Product[] = [
       'Zero maintenance',
       'Wide temperature range'
     ],
-    price: '₹4,50,000 - ₹5,20,000',
+    price: 'Price on request',
     moq: '1 unit',
     warranty: '10 years performance warranty',
     capacity: '10kWh',
@@ -44,8 +44,6 @@ export const batteriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Battery,
-    rating: 4.8,
-    reviews: 67,
     isPopular: true,
     isFeatured: true,
     inStock: true,
@@ -59,7 +57,6 @@ export const batteriesProducts: Product[] = [
       certifications: '/docs/exide-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Lithium Battery Installation Guide',
       videoDescription: 'Complete installation and setup of Exide 10kWh lithium battery system',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -98,7 +95,7 @@ export const batteriesProducts: Product[] = [
       'Low self-discharge',
       'Extended service life'
     ],
-    price: '₹12,500 - ₹14,500',
+    price: 'Price on request',
     moq: '4 units',
     warranty: '5 years replacement warranty',
     capacity: '150Ah',
@@ -108,8 +105,6 @@ export const batteriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Battery,
-    rating: 4.5,
-    reviews: 134,
     isPopular: true,
     isFeatured: false,
     inStock: true,
@@ -123,7 +118,6 @@ export const batteriesProducts: Product[] = [
       certifications: '/docs/luminous-gel-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Gel Battery Installation Guide',
       videoDescription: 'Proper installation and maintenance of Luminous gel batteries',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -162,7 +156,7 @@ export const batteriesProducts: Product[] = [
       'Long service life',
       'Proven technology'
     ],
-    price: '₹16,500 - ₹18,500',
+    price: 'Price on request',
     moq: '2 units',
     warranty: '5 years pro-rata warranty',
     capacity: '220Ah',
@@ -172,8 +166,6 @@ export const batteriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Battery,
-    rating: 4.4,
-    reviews: 198,
     isPopular: false,
     isFeatured: false,
     inStock: true,
@@ -187,7 +179,6 @@ export const batteriesProducts: Product[] = [
       certifications: '/docs/exide-tubular-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Tubular Battery Installation Guide',
       videoDescription: 'Professional installation of Exide tubular battery systems',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
@@ -226,7 +217,7 @@ export const batteriesProducts: Product[] = [
       'Grid services ready',
       'Professional installation'
     ],
-    price: '₹45,00,000 - ₹55,00,000',
+    price: 'Price on request',
     moq: '1 system',
     warranty: '10 years comprehensive',
     capacity: '100kWh',
@@ -236,8 +227,6 @@ export const batteriesProducts: Product[] = [
       '/sample_solar_image.jpg'
     ],
     icon: Battery,
-    rating: 4.7,
-    reviews: 12,
     isPopular: false,
     isFeatured: true,
     inStock: false,
@@ -251,7 +240,6 @@ export const batteriesProducts: Product[] = [
       certifications: '/docs/tata-commercial-certifications.pdf'
     },
     media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       videoTitle: 'Commercial Battery System Installation',
       videoDescription: 'Large-scale installation of Tata Power commercial battery systems',
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg'],
