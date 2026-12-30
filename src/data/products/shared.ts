@@ -8,8 +8,10 @@ import type { Product } from './types';
  *   ratings, certifications or warranty years beyond the official source.
  * - Price on request; rate & stock confirmed on enquiry (WhatsApp
  *   8818880540 / enquiry form) against quantity and city.
- * - Images are labelled demo placeholders until real product photos are
- *   uploaded in Sanity. No scraped manufacturer images.
+ * - Images: official manufacturer product photos (Microtek CMS /
+ *   Novasys & Avaada official datasheets), hosted on this site with
+ *   credit; Sanity upload can replace them. Series-representative
+ *   images are labelled as such in imageCredit.
  */
 export const DEMO_PRODUCT_IMAGE = '/Solar_product_sample_image.jpg';
 export const DEMO_PANEL_IMAGE = '/sample_solar_image.jpg';
@@ -39,6 +41,11 @@ type ProductInput = Pick<
       | 'isPopular'
       | 'isFeatured'
       | 'icon'
+      | 'image'
+      | 'images'
+      | 'imageIsDemo'
+      | 'imageCredit'
+      | 'media'
     >
   >;
 

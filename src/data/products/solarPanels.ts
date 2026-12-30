@@ -60,6 +60,11 @@ const novasysAlphaPlus: Product = catalogueProduct({
   icon: Zap,
   isFeatured: true,
   isPopular: true,
+  image: '/products/novasys/alpha-plus-144-cell.jpg',
+  images: ['/products/novasys/alpha-plus-144-cell.jpg'],
+  imageIsDemo: false,
+  imageCredit: 'Image: Novasys (official datasheet)',
+  media: { productImages: ['/products/novasys/alpha-plus-144-cell.jpg'] },
   technicalDocs: {
     datasheet: NOVASYS_DATASHEET,
     additionalDocs: [
@@ -67,6 +72,12 @@ const novasysAlphaPlus: Product = catalogueProduct({
     ],
   },
 });
+
+const AVAADA_IMAGES: Record<string, { image: string; credit: string }> = {
+  'avaada-enlume-g12-720wp': { image: '/products/avaada/enlume-g12.jpg', credit: 'Image: Avaada (official datasheet)' },
+  'avaada-enlume-g12r-630wp': { image: '/products/avaada/enlume-g12.jpg', credit: 'Image: Avaada Enlume series (official datasheet, representative)' },
+  'avaada-integlow-m10l-610wp': { image: '/products/avaada/integlow-m10l.jpg', credit: 'Image: Avaada (official datasheet)' },
+};
 
 function avaadaModule(input: {
   id: string;
@@ -117,6 +128,11 @@ function avaadaModule(input: {
     icon: Zap,
     isFeatured: input.featured ?? false,
     isPopular: input.featured ?? false,
+    image: AVAADA_IMAGES[input.id].image,
+    images: [AVAADA_IMAGES[input.id].image],
+    imageIsDemo: false,
+    imageCredit: AVAADA_IMAGES[input.id].credit,
+    media: { productImages: [AVAADA_IMAGES[input.id].image] },
     technicalDocs: {
       datasheet: input.datasheet,
       additionalDocs:

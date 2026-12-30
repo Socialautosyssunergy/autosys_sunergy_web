@@ -16,6 +16,19 @@ const MICROTEK_LISTING =
 const SINGLE_PHASE_RANGE =
   'Single-phase GTI range 1 / 2.2 / 3.3 / 4 / 5 kW — efficiency up to 98.4% (range spec, Microtek catalogue)';
 
+const MICROTEK_IMAGES: Record<string, { images: string[]; credit: string }> = {
+  'microtek-solar-grid-tie-1kw-m11': { images: ['/products/microtek/gti-1kw-m11.jpg', '/products/microtek/gti-1kw-m11-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-solar-grid-tie-5kw-m12': { images: ['/products/microtek/gti-5kw-m12.jpg', '/products/microtek/gti-5kw-m12-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-mtk-gti-10kw-d32': { images: ['/products/microtek/gti-10kw-d32.jpg', '/products/microtek/gti-10kw-d32-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-mtk-gti-15kw-d32': { images: ['/products/microtek/gti-15kw-d32.jpg', '/products/microtek/gti-15kw-d32-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-mtk-gti-20kw-d32': { images: ['/products/microtek/gti-20kw-d32.jpg', '/products/microtek/gti-20kw-d32-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-mtk-gti-30kw-d32': { images: ['/products/microtek/gti-30kw-d32.jpg', '/products/microtek/gti-30kw-d32-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-solar-grid-tie-8-8kw-3ph-m32': { images: ['/products/microtek/gti-10kw-d32.jpg', '/products/microtek/gti-10kw-d32-2.jpg'], credit: 'Image: Microtek GTI series (official, representative)' },
+  'microtek-solar-grid-tie-50kw-3ph-m32': { images: ['/products/microtek/gti-50kw-m32.jpg', '/products/microtek/gti-50kw-m32-2.jpg'], credit: 'Image: Microtek (official product photo)' },
+  'microtek-gt-100kw': { images: ['/products/microtek/gti-50kw-m32.jpg', '/products/microtek/gti-50kw-m32-2.jpg'], credit: 'Image: Microtek GT series (official, representative)' },
+  'microtek-gt-250kw': { images: ['/products/microtek/gti-50kw-m32.jpg', '/products/microtek/gti-50kw-m32-2.jpg'], credit: 'Image: Microtek GT series (official, representative)' },
+};
+
 function microtekGti(input: {
   id: string;
   model: string;
@@ -23,6 +36,7 @@ function microtekGti(input: {
   phase: string;
   featured?: boolean;
 }): Product {
+  const img = MICROTEK_IMAGES[input.id];
   const singlePhase = input.phase === 'Single phase';
   return catalogueProduct({
     id: input.id,
@@ -64,6 +78,15 @@ function microtekGti(input: {
     isFeatured: input.featured ?? false,
     isPopular: input.featured ?? false,
     technicalDocs: { datasheet: MICROTEK_LISTING },
+    ...(img
+      ? {
+          image: img.images[0],
+          images: img.images,
+          imageIsDemo: false,
+          imageCredit: img.credit,
+          media: { productImages: img.images },
+        }
+      : {}),
   });
 }
 
