@@ -423,3 +423,55 @@ export async function getProductDetailWithFallback(slug: string): Promise<{
     source: 'static',
   };
 }
+
+// ---------------------------------------------------------------------------
+// Projects — Sanity wins when published, static reputed-client list fallback
+// ---------------------------------------------------------------------------
+import { allProjects, type Project } from '@/data/projects';
+
+const PROJECT_PROJECTION = `{
+  _id, title, "slug": slug.current, clientName, location, city,
+  capacityKw, sector, systemType, description, featured, proofUrl,
+  "imageUrl": image.asset->url, "videoFileUrl": videoFile.asset->url,
+  videoUrl, order, active
+}`;
+
+export const projectsQuery = `
+  *[_type == "project" && active != false && defined(slug.current)
+    && !(_id in path("drafts.**"))]
+  | order(featured desc, coalesce(order, 999) asc, capacityKw desc) ${PROJECT_PROJECTION}
+`;
+
+interface RawSanityProject {
+  _id: string; title?: string; slug: string; clientName?: string;
+  location?: string; city?: string; capacityKw?: number; sector?: string;
+  systemType?: string; description?: string; featured?: boolean;
+  proofUrl?: string; imageUrl?: string; videoFileUrl?: string; videoUrl?: string;
+}
+
+function mapSanityProject(raw: RawSanityProject): Project {
+  return {
+    slug: raw.slug,
+    client: raw.clientName?.trim() || raw.title?.trim() || 'Project',
+    location: raw.location?.trim() || raw.city?.trim() || 'Madhya Pradesh',
+    city: raw.city?.trim() || 'Indore',
+    capacityKw: typeof raw.capacityKw === 'number' ? raw.capacityKw : 0,
+    sector: raw.sector?.trim() || 'Industrial & Commercial',
+    system: raw.systemType?.trim() || 'On-grid solar system',
+    featured: raw.featured === true,
+    proofUrl: raw.proofUrl?.trim() || undefined,
+    demoVideo: raw.videoFileUrl || raw.videoUrl || undefined,
+    demoImage: raw.imageUrl || undefined,
+  };
+}
+
+export async function getProjectsWithFallback(): Promise<{ projects: Project[]; source: CatalogueSource }> {
+  try {
+    const docs = await client.fetch<RawSanityProject[]>(projectsQuery);
+    const projects = (docs ?? []).map(mapSanityProject);
+    if (projects.length > 0) return { projects, source: 'sanity' };
+  } catch (error) {
+    console.error('Sanity projects fetch failed, using static data:', error);
+  }
+  return { projects: allProjects, source: 'static' };
+}
