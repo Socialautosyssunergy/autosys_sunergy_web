@@ -42,8 +42,8 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
           {featured.map(p => (
             <article key={p.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="relative aspect-video bg-slate-900">
-                {p.demoVideo ? <video src={p.demoVideo} poster={p.demoImage} muted loop playsInline preload="metadata" className="h-full w-full object-cover" /> : null}
-                <span className="absolute left-3 top-3 rounded bg-black/70 px-2 py-1 text-xs font-bold text-white">DEMO MEDIA</span>
+                {p.facilityImage ? <img src={p.facilityImage} alt={`${p.client} facility`} className="h-full w-full object-cover" loading="lazy" /> : p.demoVideo ? <video src={p.demoVideo} poster={p.demoImage} muted loop playsInline preload="metadata" className="h-full w-full object-cover" /> : null}
+                <span className="absolute left-3 top-3 rounded bg-black/70 px-2 py-1 text-xs font-bold text-white">{p.facilityImage ? 'CLIENT FACILITY PHOTO' : 'DEMO MEDIA'}</span>
                 <span className="absolute bottom-3 right-3 rounded bg-blue-700 px-2 py-1 text-sm font-bold text-white">{formatCapacity(p.capacityKw)}</span>
               </div>
               <div className="p-5">
@@ -53,6 +53,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
                 <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
                   <Link href={`/projects/${p.slug}`} className="text-blue-700">View project →</Link>
                   {p.proofUrl && <a href={p.proofUrl} target="_blank" rel="noopener noreferrer" className="text-slate-600 underline">Client website</a>}
+                  {p.mediaSource && <a href={p.mediaSourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-500 underline">{p.mediaSource}</a>}
                 </div>
               </div>
             </article>
