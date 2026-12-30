@@ -1,884 +1,788 @@
 'use client';
-import React, { useState, useEffect, useMemo } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeClasses, getThemeHover, TRANSITION_CLASSES } from '@/utils/themeUtils';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { 
-  Search,
-  Star,
+
+import React, { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
   ArrowRight,
-  TrendingUp,
-  Award,
-  Clock,
-  Users,
+  BadgeCheck,
+  ChevronRight,
   Grid3X3,
   List,
-  MapPin,
-  Phone,
-  Play,
-  ChevronDown,
-  ChevronUp,
-  Shield,
-  Zap,
-  Target,
-  Globe,
-  Filter,
-  SortAsc,
+  MessageCircle,
   Package,
-  ShoppingCart,
-  Eye,
-  Heart,
-  Share2,
-  Truck,
-  BadgeCheck,
-  ThumbsUp
+  Phone,
+  Search,
+  SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import Link from 'next/link';
-import {
-  productCategories,
-  sortProducts
-} from '@/data/products';
+import { useTheme } from '@/contexts/ThemeContext';
+import { productCategories } from '@/data/products';
+import type { Product, ProductCategory } from '@/data/products/types';
 import { getProductsWithFallback } from '@/lib/sanityCatalog';
-import { Product, ProductCategory } from '@/data/products/types';
 
-const ProductsPage = () => {
-  const { theme, isDay } = useTheme();
-  const themeClasses = getThemeClasses(theme);
-  const hoverClasses = getThemeHover(theme);
+/**
+ * Product catalogue — authorised-distributor trading supply.
+ *
+ * Catalogue, detail and enquiry all stay on this site (no brand redirect);
+ * every enquiry goes to Autosys Sunergy on WhatsApp / the contact form.
+ * Price is on request; rate and stock are confirmed against quantity + city.
+ */
 
-  // Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled).
-  const whatsappHref = (productTitle?: string) =>
-    `https://wa.me/918818880540?text=${encodeURIComponent(
-      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${productTitle ?? 'Novasys / Avaada panels, Microtek inverters, GI structure'}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
-    )}`;
+const whatsappHref = (productTitle?: string) =>
+  `https://wa.me/918818880540?text=${encodeURIComponent(
+    `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${
+      productTitle ?? 'Novasys / Avaada panels, Microtek inverters, GI structure'
+    }\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
+  )}`;
 
-  // State management
+const CATEGORY_LABELS: Record<string, string> = {
+  'solar-panels': 'Solar Panels',
+  inverters: 'Inverters',
+  mounting: 'GI Structure',
+  batteries: 'Batteries',
+  accessories: 'Accessories',
+  monitoring: 'Monitoring',
+};
+
+type SortKey = 'featured' | 'capacity-desc' | 'capacity-asc' | 'name-asc' | 'name-desc';
+
+/** Numeric capacity for sorting: "5 kW" -> 5000, "720 Wp" -> 720, range -> upper value. */
+function capacityWatts(product: Product): number {
+  const raw = product.capacity ?? product.specifications?.Capacity ?? '';
+  const numbers = raw.match(/[\d.]+/g)?.map(Number) ?? [];
+  if (!numbers.length) return 0;
+  const value = Math.max(...numbers);
+  return /kw/i.test(raw) ? value * 1000 : value;
+}
+
+/** Up to three short, scannable spec chips per card. */
+function specChips(product: Product): string[] {
+  const chips: string[] = [];
+  if (product.capacity) chips.push(product.capacity);
+  const phase = product.specifications?.Phase;
+  if (phase && !/official listing/i.test(phase)) chips.push(phase);
+  const tech =
+    product.specifications?.Technology ?? product.specifications?.['Cell Type'];
+  if (tech) chips.push(tech.length > 34 ? `${tech.slice(0, 34).trim()}…` : tech);
+  if (product.efficiency) chips.push(`Eff. ${product.efficiency}`);
+  if (product.certifications?.length) chips.push(product.certifications[0]);
+  return chips.slice(0, 3);
+}
+
+export default function ProductsPage() {
+  const { isDay } = useTheme();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<ProductCategory[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedBrand, setSelectedBrand] = useState('all');
-  const [sortBy, setSortBy] = useState('featured');
+  const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [showFilters, setShowFilters] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [showQuickView, setShowQuickView] = useState(false);
-  const [expandedSpecs, setExpandedSpecs] = useState<{ [key: string]: boolean }>({});
-  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Async data state
-  const [categories, setCategories] = useState<ProductCategory[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
-  const [stats, setStats] = useState({ totalProducts: 0, categories: 0, brands: 0, avgRating: 0 });
-  const [loading, setLoading] = useState(true);
-
-  // Load data on component mount
   useEffect(() => {
-    const loadData = async () => {
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
       try {
-        setLoading(true);
-        
         // Published Sanity products win; empty/error falls back to the
-        // static catalogue. Categories/brands/stats derive from whichever
-        // list is shown, so filters always match the products on page.
-        const { products: allProductsData } = await getProductsWithFallback();
-
-        const categoriesData = productCategories
-          .map((category) => {
-            const inCategory = allProductsData.filter(
-              (product) => product.category === category.id
-            );
-            return {
-              ...category,
-              mainProducts: inCategory.slice(0, 3),
-              totalProducts: inCategory.length,
-            };
-          })
-          .filter((category) => category.totalProducts > 0);
-        const brandsData = Array.from(
-          new Set(allProductsData.map((product) => product.brand).filter(Boolean))
-        ).sort();
-
-        setCategories(categoriesData as ProductCategory[]);
-        setProducts(allProductsData as Product[]);
-        setBrands(brandsData);
-        setStats({
-          totalProducts: allProductsData.length,
-          categories: categoriesData.length,
-          brands: brandsData.length,
-          avgRating: 0,
-        });
+        // static verified catalogue. Filters derive from the shown list.
+        const { products: all } = await getProductsWithFallback();
+        if (cancelled) return;
+        setProducts(all);
+        setCategories(
+          productCategories
+            .map((category) => {
+              const inCategory = all.filter((p) => p.category === category.id);
+              return {
+                ...category,
+                mainProducts: inCategory.slice(0, 3),
+                totalProducts: inCategory.length,
+              };
+            })
+            .filter((category) => category.totalProducts > 0) as ProductCategory[]
+        );
+        setBrands(
+          Array.from(new Set(all.map((p) => p.brand).filter(Boolean))).sort()
+        );
       } catch (error) {
         console.error('Error loading product data:', error);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-
-    loadData();
   }, []);
 
-  // Handle scroll for header
-  useEffect(() => {
-    // Initialize AOS
-    AOS.init({
-      duration: 800,
-      once: true,
-      offset: 100,
-      easing: 'ease-out-cubic'
-    });
-    
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Get filtered and sorted products
   const filteredProducts = useMemo(() => {
-    let filteredList = [...products];
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = products.filter((product) => {
+      if (selectedCategory !== 'all' && product.category !== selectedCategory)
+        return false;
+      if (selectedBrand !== 'all' && product.brand !== selectedBrand) return false;
+      if (!query) return true;
+      const haystack = [
+        product.title,
+        product.brand,
+        product.model,
+        product.capacity,
+        product.shortDesc,
+        CATEGORY_LABELS[product.category] ?? product.category,
+        ...Object.values(product.specifications ?? {}),
+        ...(product.features ?? []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      return query.split(/\s+/).every((word) => haystack.includes(word));
+    });
 
-    // Apply search filter
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      filteredList = filteredList.filter((product: Product) =>
-        product.title?.toLowerCase().includes(query) ||
-        product.shortDesc?.toLowerCase().includes(query) ||
-        product.description?.toLowerCase().includes(query) ||
-        product.brand?.toLowerCase().includes(query) ||
-        product.features?.some((feature: string) => feature.toLowerCase().includes(query)) ||
-        product.applications?.some((app: string) => app.toLowerCase().includes(query))
-      );
+    const sorted = [...filtered];
+    switch (sortBy) {
+      case 'capacity-desc':
+        sorted.sort((a, b) => capacityWatts(b) - capacityWatts(a));
+        break;
+      case 'capacity-asc':
+        sorted.sort((a, b) => capacityWatts(a) - capacityWatts(b));
+        break;
+      case 'name-asc':
+        sorted.sort((a, b) => a.title.localeCompare(b.title));
+        break;
+      case 'name-desc':
+        sorted.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      default:
+        sorted.sort(
+          (a, b) =>
+            Number(b.isFeatured ?? false) - Number(a.isFeatured ?? false) ||
+            capacityWatts(b) - capacityWatts(a)
+        );
     }
-
-    // Apply category filter
-    if (selectedCategory !== 'all') {
-      filteredList = filteredList.filter((product: Product) => product.category === selectedCategory);
-    }
-
-    // Apply brand filter
-    if (selectedBrand !== 'all') {
-      filteredList = filteredList.filter((product: Product) => product.brand === selectedBrand);
-    }
-
-    // Apply sorting
-    return sortProducts(filteredList, sortBy);
+    return sorted;
   }, [products, searchQuery, selectedCategory, selectedBrand, sortBy]);
 
-  // Helper to shorten long warranty strings for compact display (kept consistent with detail page)
-  const shortenWarranty = (w?: string) => {
-    if (!w) return 'N/A';
-    const t = w.trim();
-    if (!t) return 'N/A';
-    const tokens = t.split(/\s+/);
-    if (/\d/.test(tokens[0]) || tokens[0].includes('-')) return tokens[0];
-    return tokens.slice(0, 2).join(' ');
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || selectedCategory !== 'all' || selectedBrand !== 'all';
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedBrand('all');
   };
 
-  const ProductCard = ({ product }: { product: Product }) => {
-    const IconComponent = product.icon;
-    
-    return (
-      <div className={`group relative overflow-hidden rounded-xl transition-all duration-300 hover:scale-105 ${
-        isDay 
-          ? 'bg-white/90 border border-blue-200 hover:shadow-lg' 
-          : 'bg-white/10 border border-white/20 hover:shadow-xl hover:shadow-blue-500/20'
-      } backdrop-blur-sm cursor-pointer h-full flex flex-col`}>
-        {/* Image - Very Compact Mobile, Full Desktop */}
-        <div className="relative w-full h-20 sm:h-48 md:h-56 lg:aspect-video overflow-hidden rounded-t-xl flex-shrink-0">
-          <img 
-            src={product.image} 
-            alt={product.title}
-            className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300"
-          />
-          <div className={`absolute inset-0 ${
-            isDay 
-              ? 'bg-gradient-to-t from-black/20 to-transparent' 
-              : 'bg-gradient-to-t from-blue-500/20 to-transparent'
-          }`}></div>
-          {(product.imageIsDemo ?? true) && (
-            <span className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] sm:text-[10px] font-medium">Demo media</span>
-          )}
-          
-          {/* Quick action buttons - Hidden on mobile, Desktop only */}
-          <div className="hidden sm:flex absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col space-y-2">
-            <button 
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedProduct(product);
-                setShowQuickView(true);
-              }}
-              className="p-2 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors"
-            >
-              <Eye className="w-4 h-4 text-gray-600" />
-            </button>
-            <button className="p-2 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors">
-              <Heart className="w-4 h-4 text-gray-600" />
-            </button>
-            <button className="p-2 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors">
-              <Share2 className="w-4 h-4 text-gray-600" />
-            </button>
-          </div>
-        </div>
+  /* ---- theme helpers ---- */
+  const page = isDay ? 'bg-slate-50 text-slate-900' : 'bg-slate-950 text-slate-100';
+  const muted = isDay ? 'text-slate-600' : 'text-slate-400';
+  const card = isDay
+    ? 'bg-white border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_32px_-12px_rgba(15,23,42,0.22)] hover:border-blue-300'
+    : 'bg-slate-900 border-slate-800 hover:border-blue-500/60 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.35)]';
+  const imageWell = isDay
+    ? 'bg-gradient-to-b from-slate-50 to-slate-100'
+    : 'bg-gradient-to-b from-slate-800/80 to-slate-900';
+  const chip = isDay
+    ? 'bg-slate-100 text-slate-700'
+    : 'bg-slate-800 text-slate-300';
+  const pill = (active: boolean) =>
+    `shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+      active
+        ? 'bg-blue-700 text-white'
+        : isDay
+          ? 'bg-white text-slate-700 border border-slate-300 hover:border-blue-500 hover:text-blue-700'
+          : 'bg-slate-900 text-slate-300 border border-slate-700 hover:border-blue-400 hover:text-blue-300'
+    }`;
 
-        {/* Content - Mobile: Only Title + Button, Desktop: Full Content */}
-        <div className="p-2 sm:p-3 md:p-4 lg:p-6 flex flex-col flex-grow">
-          {/* Mobile View: Compact Title + Button Only */}
-          <div className="flex sm:hidden flex-col h-full">
-            <h3 className={`font-bold text-xs leading-tight mb-2 ${
-              isDay ? 'text-slate-800' : 'text-white'
-            } line-clamp-1`}>
-              {product.title}
-            </h3>
-            
-            {/* Mobile Brand */}
-            <p className={`text-xs mb-2 ${
-              isDay ? 'text-blue-600' : 'text-blue-400'
-            } font-medium`}>
-              {product.brand}
-            </p>
-            
-            <p className={`text-xs mb-2 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>{product.price}</p>
+  const enquiryButtons = (product: Product, compact = false) => (
+    <div className={`grid grid-cols-1 gap-2 min-[480px]:grid-cols-[1fr_auto] ${compact ? '' : 'mt-4'}`}>
+      <a
+        href={product.dealerCtaLink || whatsappHref(product.title)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-green-700"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0" />
+        {product.dealerCtaText || 'Rate / Stock'}
+      </a>
+      <Link
+        href={`/products/${product.id}`}
+        aria-label={`View details of ${product.title}`}
+        className={`inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors ${
+          isDay
+            ? 'border border-slate-300 text-slate-700 hover:border-blue-600 hover:text-blue-700'
+            : 'border border-slate-700 text-slate-200 hover:border-blue-400 hover:text-blue-300'
+        }`}
+      >
+        Details
+        <ArrowRight className="h-3.5 w-3.5" />
+      </Link>
+    </div>
+  );
 
-            {/* Spacer to push button to bottom */}
-            <div className="flex-grow"></div>
+  const badges = (product: Product) => (
+    <>
+      <span className="absolute left-3 top-3 rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+        {product.brand}
+      </span>
+      {product.isFeatured && (
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+          <BadgeCheck className="h-3 w-3" /> Featured
+        </span>
+      )}
+      {(product.imageIsDemo ?? true) && (
+        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
+          Demo media
+        </span>
+      )}
+    </>
+  );
 
-            <a
-              href={product.dealerCtaLink || whatsappHref(product.title)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-1.5 mb-1.5 rounded-lg text-xs font-semibold text-center bg-green-600 text-white hover:bg-green-700 transition-all duration-300"
-            >
-              {product.dealerCtaText || 'WhatsApp Rate / Stock'}
-            </a>
-            <Link
-              href={`/products/${product.id}`}
-              className={`w-full py-1.5 rounded-lg text-xs font-semibold text-center transition-all duration-300 ${
-                isDay 
-                  ? 'bg-blue-600 text-white hover:bg-blue-700' 
-                  : 'bg-blue-500 text-white hover:bg-blue-600'
-              }`}
-            >
-              View Details
-            </Link>
-          </div>
-
-          {/* Desktop View: Full Content (Hidden on Mobile) */}
-          <div className="hidden sm:block flex-grow">
-            <div className="flex items-center gap-2 mb-2">
-              {IconComponent && <IconComponent className={`w-4 h-4 sm:w-5 sm:h-5 ${
-                isDay ? 'text-blue-600' : 'text-blue-400'
-              }`} />}
-              <h3 className={`font-bold text-sm sm:text-base ${
-                isDay ? 'text-slate-800' : 'text-white'
-              } line-clamp-2`}>
-                {product.title}
-              </h3>
-            </div>
-
-            {/* Brand and Category - Desktop */}
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-blue-600 font-medium">{product.brand}{product.model ? ` · ${product.model}` : ''}</span>
-              <span className="text-xs text-gray-500">{product.category.replace('-', ' ')}</span>
-            </div>
-
-            {/* Description - Desktop Only */}
-            <p className={`text-xs sm:text-sm mb-3 line-clamp-2 ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              {product.shortDesc}
-            </p>
-
-            {/* Key Specs - Desktop Only */}
-            <div className="grid grid-cols-2 gap-2 mb-3 text-xs">
-              {product.capacity && (
-                <div>
-                  <span className="text-gray-500">Capacity:</span>
-                  <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.capacity.split(' ')[0]}</span>
-                </div>
-              )}
-              {product.efficiency && (
-                <div>
-                  <span className="text-gray-500">Power:</span>
-                  <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.efficiency.split(' ')[0]}</span>
-                </div>
-              )}
-              <div>
-                <span className="text-gray-500">Supply:</span>
-                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>Bulk / Dealer</span>
-              </div>
-              <div>
-                <span className="text-gray-500">Rate:</span>
-                <span className={`ml-1 font-medium ${isDay ? 'text-slate-700' : 'text-slate-300'}`}>{product.price === 'Price on request' ? 'On request' : product.price}</span>
-              </div>
-            </div>
-
-            {/* Price / stock - confirmed on enquiry, nothing published */}
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium text-slate-500">{product.price}</span>
-              <span className="text-xs text-slate-500">Stock: confirm on enquiry</span>
-            </div>
-
-            {/* Spacer to push buttons to bottom */}
-            <div className="flex-grow"></div>
-
-            {/* Action Buttons - Desktop Only */}
-            <div className="flex flex-col gap-2 mt-auto">
-              <a
-                href={product.dealerCtaLink || whatsappHref(product.title)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
-                  isDay
-                    ? 'bg-gradient-to-r from-green-600 to-green-700 text-white hover:from-green-700 hover:to-green-800 shadow-md hover:shadow-green-500/25'
-                    : 'bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 shadow-md hover:shadow-green-400/25'
-                }`}>
-                {product.dealerCtaText || 'WhatsApp Rate / Stock'}
-              </a>
-              <Link 
-                href={`/products/${product.id}`}
-                className={`w-full py-2.5 sm:py-3 rounded-xl font-semibold text-center text-sm transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
-                  isDay 
-                    ? 'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 hover:from-slate-200 hover:to-slate-300 border border-slate-300 hover:border-slate-400 shadow-md hover:shadow-slate-300/25' 
-                    : 'bg-gradient-to-r from-slate-700 to-slate-800 text-slate-200 hover:from-slate-600 hover:to-slate-700 border border-slate-600 hover:border-slate-500 shadow-md hover:shadow-slate-500/25'
-                }`}>
-                View Details
-              </Link>
-            </div>
-          </div>
-        </div>
+  const cardBody = (product: Product) => (
+    <>
+      <p className={`text-[11px] font-semibold uppercase tracking-wider ${muted}`}>
+        {CATEGORY_LABELS[product.category] ?? product.category}
+        {product.model ? ` · ${product.model}` : ''}
+      </p>
+      <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-[15px] font-semibold leading-snug">
+        <Link href={`/products/${product.id}`} className="hover:text-blue-700">
+          {product.title}
+        </Link>
+      </h3>
+      <div className="mt-2.5 flex flex-wrap gap-1.5">
+        {specChips(product).map((spec) => (
+          <span key={spec} className={`rounded-md px-2 py-1 text-[11px] font-medium ${chip}`}>
+            {spec}
+          </span>
+        ))}
       </div>
-    );
-  };
-
-  const ProductListItem = ({ product }: { product: Product }) => {
-    const IconComponent = product.icon;
-    
-    return (
-      <div className={`${themeClasses.card} rounded-xl p-6 ${TRANSITION_CLASSES.normal} ${hoverClasses.glow}`}>
-        <div className="flex space-x-6">
-          {/* Product Image */}
-          <div className="relative w-32 h-32 flex-shrink-0">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="w-full h-full object-cover rounded-lg"
-            />
-            {(product.imageIsDemo ?? true) && (
-              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-medium">Demo media</span>
-            )}
-          </div>
-
-          {/* Product Info */}
-          <div className="flex-1">
-            <div className="flex items-start justify-between mb-2">
-              <div>
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-sm text-blue-600 font-medium">{product.brand}{product.model ? ` · ${product.model}` : ''}</span>
-                  <span className="text-xs text-gray-400">•</span>
-                  <span className="text-xs text-gray-500">{product.category.replace('-', ' ')}</span>
-                </div>
-                <h3 className={`text-lg font-semibold ${themeClasses.textPrimary} mb-2`}>
-                  {product.title}
-                </h3>
-                <p className={`text-sm ${themeClasses.textSecondary} mb-3`}>
-                  {product.shortDesc}
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 min-w-[140px]">
-                <a
-                  href={product.dealerCtaLink || whatsappHref(product.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold text-center transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
-                    'bg-gradient-to-r from-green-600 to-green-700 text-white hover:from-green-700 hover:to-green-800 shadow-md hover:shadow-green-500/25'
-                  }`}
-                >
-                  {product.dealerCtaText || 'WhatsApp Rate / Stock'}
-                </a>
-                <Link 
-                  href={`/products/${product.id}`}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center ${
-                    'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 hover:from-slate-200 hover:to-slate-300 border border-slate-300 hover:border-slate-400 shadow-md hover:shadow-slate-300/25'
-                  }`}
-                >
-                  View Details
-                </Link>
-              </div>
-            </div>
-
-            {/* Specifications Grid */}
-            <div className="grid grid-cols-4 gap-4 mb-4">
-              {product.capacity && (
-                <div>
-                  <span className="text-xs text-gray-500">Power</span>
-                  <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{product.capacity.split(' ')[0]}</div>
-                </div>
-              )}
-              {product.efficiency && (
-                <div>
-                  <span className="text-xs text-gray-500">Efficiency</span>
-                  <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{product.efficiency.split(' ')[0]}</div>
-                </div>
-              )}
-              <div>
-                <span className="text-xs text-gray-500">Supply</span>
-                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>Bulk / Dealer</div>
-              </div>
-              <div>
-                <span className="text-xs text-gray-500">Rate</span>
-                <div className={`font-medium text-sm ${themeClasses.textPrimary}`}>{product.price === 'Price on request' ? 'On request' : product.price}</div>
-              </div>
-            </div>
-
-            {/* Features */}
-            <div className="mb-4">
-              <div className="flex flex-wrap gap-2">
-                {product.features.slice(0, 4).map((feature, index) => (
-                  <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md">
-                    {feature}
-                  </span>
-                ))}
-                {product.features.length > 4 && (
-                  <span className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md">
-                    +{product.features.length - 4} more
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Bottom Row */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-500">{product.price}</span>
-                <span className="text-xs text-gray-500">Stock: confirm on enquiry</span>
-              </div>
-              <div className="flex gap-2">
-                <Link 
-                  href={`/products/${product.id}`}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg text-center ${
-                    'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 hover:from-slate-200 hover:to-slate-300 border border-slate-300 hover:border-slate-400 shadow-md hover:shadow-slate-300/25'
-                  }`}
-                >
-                  View Details
-                </Link>
-                <a
-                  href={product.dealerCtaLink || whatsappHref(product.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`px-4 py-2.5 rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center justify-center ${
-                    'bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-700 hover:from-emerald-200 hover:to-emerald-300 border border-emerald-300 hover:border-emerald-400 shadow-md hover:shadow-emerald-300/25'
-                  }`}
-                  title="WhatsApp rate and stock enquiry for this product"
-                >
-                  <ShoppingCart className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div
+        className={`mt-3.5 flex items-baseline justify-between gap-2 border-t pt-3 ${
+          isDay ? 'border-slate-100' : 'border-slate-800'
+        }`}
+      >
+        <span className={`text-[15px] font-bold ${isDay ? 'text-blue-700' : 'text-blue-400'}`}>
+          {product.price}
+        </span>
+        <span className={`text-[11px] ${muted}`}>Stock on enquiry</span>
       </div>
-    );
-  };
+    </>
+  );
+
+  const ProductCard = ({ product }: { product: Product }) => (
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 ${card}`}
+    >
+      <Link
+        href={`/products/${product.id}`}
+        className={`relative block aspect-[4/3] overflow-hidden ${imageWell}`}
+        aria-label={product.title}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.image}
+          alt={product.title}
+          loading="lazy"
+          className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04] sm:p-6"
+        />
+        {badges(product)}
+      </Link>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        {cardBody(product)}
+        <div className="mt-auto">{enquiryButtons(product)}</div>
+      </div>
+    </article>
+  );
+
+  const ProductRow = ({ product }: { product: Product }) => (
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl border transition-all duration-200 sm:flex-row ${card}`}
+    >
+      <Link
+        href={`/products/${product.id}`}
+        className={`relative block aspect-[4/3] shrink-0 overflow-hidden sm:aspect-auto sm:w-64 lg:w-72 ${imageWell}`}
+        aria-label={product.title}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.image}
+          alt={product.title}
+          loading="lazy"
+          className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04]"
+        />
+        {badges(product)}
+      </Link>
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        {cardBody(product)}
+        <p className={`mt-2 line-clamp-2 text-sm ${muted}`}>{product.shortDesc}</p>
+        <div className="mt-auto pt-4 sm:max-w-sm">{enquiryButtons(product, true)}</div>
+      </div>
+    </article>
+  );
 
   return (
-    <div className={`min-h-screen transition-all duration-500 ${
-      isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-    }`}>
+    <div className={`min-h-screen transition-colors duration-300 ${page}`}>
       <Header isScrolled={isScrolled} nonSticky={true} />
-      
-      {/* Hero Section - Ultra Compact Mobile */}
-      <section className="pt-4 pb-6 sm:pt-8 sm:pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-6 sm:mb-12" data-aos="fade-up">
-            <div className={`inline-block px-3 py-1 sm:px-6 sm:py-2 rounded-full text-xs sm:text-sm font-semibold mb-3 sm:mb-6 ${
-              isDay 
-                ? 'bg-blue-100 text-blue-800 border border-blue-200' 
-                : 'bg-blue-900/50 text-blue-300 border border-blue-400/30'
-            }`} data-aos="zoom-in" data-aos-delay="100">
-              AUTHORISED DISTRIBUTOR — TRADING &amp; DEALER SUPPLY, MADHYA PRADESH
+
+      {/* ---------- Catalogue header ---------- */}
+      <section className={isDay ? 'bg-white' : 'bg-slate-900'}>
+        <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
+          <nav
+            aria-label="Breadcrumb"
+            className={`flex items-center gap-1 text-[13px] ${muted}`}
+          >
+            <Link href="/" className="hover:text-blue-700">Home</Link>
+            <ChevronRight className="h-3.5 w-3.5" />
+            <span className="font-medium">Products</span>
+          </nav>
+
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-5">
+            <div className="max-w-2xl">
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-700">
+                Authorised Distributor · Madhya Pradesh
+              </p>
+              <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Solar Product Catalogue
+              </h1>
+              <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>
+                Novasys &amp; Avaada panels, Microtek grid-tied inverters and GI
+                structure — bulk supply for dealers, installers and EPC companies.
+                Price on request: share product, quantity and city, and rate &amp;
+                stock are confirmed on your enquiry.
+              </p>
             </div>
-            
-            <h1 className={`text-2xl sm:text-4xl md:text-6xl font-black mb-3 sm:mb-6 ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`} data-aos="fade-up" data-aos-delay="200">
-              Bulk Solar Supply for
-              <span className={`block bg-gradient-to-r ${
-                isDay
-                  ? 'from-blue-600 via-blue-500 to-blue-500'
-                  : 'from-blue-400 to-cyan-400'
-              } bg-clip-text text-transparent`}>
-                Dealers &amp; Installers
-              </span>
-            </h1>
-            
-            <p className={`text-sm sm:text-xl max-w-3xl mx-auto ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`} data-aos="fade-up" data-aos-delay="300">
-              Autosys Sunergy is an authorised distributor for Novasys and Avaada solar panels and
-              Microtek grid-tied inverters, plus GI structure — bulk supply for solar dealers,
-              installers and EPC companies in Madhya Pradesh. The full catalogue and enquiry stay
-              here on our site. Price on request: share the product, quantity and city, and rate
-              and stock are confirmed on your enquiry.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5 sm:mt-8">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               <a
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-green-600 text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
               >
-                WhatsApp Rate / Stock — 88188 80540
+                <MessageCircle className="h-4 w-4" /> WhatsApp Rate / Stock
               </a>
               <Link
                 href="/contact"
-                className={`px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold border-2 transition-colors inline-flex items-center justify-center text-sm sm:text-base ${
-                  isDay ? 'border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white' : 'border-blue-400 text-blue-300 hover:bg-blue-500 hover:text-white'
+                className={`inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${
+                  isDay
+                    ? 'border border-slate-300 hover:border-blue-600 hover:text-blue-700'
+                    : 'border border-slate-700 hover:border-blue-400 hover:text-blue-300'
                 }`}
               >
                 Bulk / Dealer Enquiry
               </Link>
             </div>
-            <p className={`text-xs sm:text-sm mt-4 ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-              This page is for trading / bulk supply only. Looking for a home or commercial rooftop
-              installation instead? See our{' '}
-              <Link href="/services" className="underline font-medium">Services</Link>{' '}
-              or <Link href="/contact" className="underline font-medium">contact us</Link>.
-            </p>
           </div>
 
-          {/* Quick Stats - Compact Mobile */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-12" data-aos="fade-up" data-aos-delay="400">
+          <dl
+            className={`mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm ${
+              isDay ? 'border-slate-100' : 'border-slate-800'
+            }`}
+          >
             {[
-              { label: 'Product Lines', value: `${stats.totalProducts}`, icon: Package },
-              { label: 'Authorised Brands', value: `${stats.brands}`, icon: Award },
-              { label: 'Categories', value: `${stats.categories}`, icon: Grid3X3 },
-              { label: 'Pricing', value: 'On Request', icon: Star }
-            ].map((stat, index) => (
-              <div key={index} className={`text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl backdrop-blur-sm border ${
-                isDay 
-                  ? 'bg-white/60 border-blue-200' 
-                  : 'bg-white/10 border-white/20'
-              }`} data-aos="zoom-in" data-aos-delay={`${500 + index * 100}`}>
-                <stat.icon className={`w-5 h-5 sm:w-8 sm:h-8 mx-auto mb-1 sm:mb-3 ${
-                  isDay ? 'text-blue-600' : 'text-blue-400'
-                }`} />
-                <div className={`text-lg sm:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  {stat.value}
-                </div>
-                <div className={`text-xs sm:text-sm ${
-                  isDay ? 'text-slate-600' : 'text-slate-300'
-                }`}>
-                  {stat.label}
-                </div>
+              [`${products.length || '—'}`, 'product lines'],
+              [`${brands.length || '—'}`, 'authorised brands'],
+              [`${categories.length || '—'}`, 'categories'],
+              ['On request', 'pricing'],
+            ].map(([value, label]) => (
+              <div key={label} className="flex items-baseline gap-1.5">
+                <dt className="sr-only">{label}</dt>
+                <dd className="text-base font-bold">{value}</dd>
+                <dd className={muted}>{label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Product Categories - Ultra Compact Mobile Navigation */}
-      <div className="sticky top-0 z-40 bg-blue-600 border-b border-blue-700 shadow-lg">
-        <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
-          <div className="flex items-center h-8 sm:h-12">
-            {/* Categories Scroll - Ultra Compact Mobile */}
-            <div className="flex-1 overflow-x-auto scrollbar-hide">
-              <div className="flex space-x-0.5 sm:space-x-1 min-w-max">
+      {/* ---------- Toolbar: search / filters / sort ---------- */}
+      <div
+        className={`sticky top-0 z-40 border-y backdrop-blur ${
+          isDay
+            ? 'border-slate-200 bg-slate-50/95'
+            : 'border-slate-800 bg-slate-950/95'
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
+            <label className="relative min-w-0 flex-1 sm:max-w-sm">
+              <span className="sr-only">Search products</span>
+              <Search
+                className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 ${muted}`}
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search model, brand, capacity…"
+                className={`w-full rounded-lg border py-2.5 pl-9 pr-8 text-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 ${
+                  isDay
+                    ? 'border-slate-300 bg-white placeholder:text-slate-400'
+                    : 'border-slate-700 bg-slate-900 placeholder:text-slate-500'
+                }`}
+              />
+              {searchQuery && (
                 <button
-                  onClick={() => setSelectedCategory('all')}
-                  className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-sm sm:rounded-md font-medium whitespace-nowrap transition-all duration-200 ${
-                    selectedCategory === 'all'
-                      ? 'bg-white text-blue-600 shadow-md'
-                      : 'text-white hover:bg-blue-500 hover:shadow-md'
-                  }`}
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-0.5 ${muted}`}
                 >
-                  <div className="flex items-center space-x-0.5 sm:space-x-1.5">
-                    <Package className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
-                    <span className="text-xs sm:text-sm">All</span>
-                    <span className="text-xs bg-blue-800 text-white px-1 py-0.5 sm:px-1.5 rounded-full">
-                      {products.length}
-                    </span>
-                  </div>
+                  <X className="h-4 w-4" />
                 </button>
-                
-                {categories.map((category) => {
-                  const IconComponent = category.icon;
-                  return (
-                    <button
-                      key={category.id}
-                      onClick={() => setSelectedCategory(category.id)}
-                      className={`px-2 py-1 sm:px-3 sm:py-1.5 rounded-sm sm:rounded-md font-medium whitespace-nowrap transition-all duration-200 ${
-                        selectedCategory === category.id
-                          ? 'bg-white text-blue-600 shadow-md'
-                          : 'text-white hover:bg-blue-500 hover:shadow-md'
-                      }`}
-                    >
-                      <div className="flex items-center space-x-0.5 sm:space-x-1.5">
-                        {IconComponent && <IconComponent className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />}
-                        <span className="text-xs sm:text-sm">{category.label}</span>
-                        <span className="text-xs bg-blue-800 text-white px-1 py-0.5 sm:px-1.5 rounded-full">
-                          {category.totalProducts}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+              )}
+            </label>
 
-            {/* Search and Filters - Removed for Mobile, Hidden for Desktop */}
-            <div className="hidden lg:flex items-center space-x-2 ml-4">
-              {/* Search */}
-              <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 text-blue-300 w-3.5 h-3.5" />
-                <input
-                  type="text"
-                  placeholder="Search Novasys, Avaada, Microtek, GI..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-48 pl-8 pr-3 py-1.5 text-sm bg-blue-700 text-white placeholder-blue-300 border border-blue-500 rounded-md focus:ring-2 focus:ring-white focus:border-transparent"
-                />
-              </div>
-
-              {/* Brand Filter */}
-              <select
-                value={selectedBrand}
-                onChange={(e) => setSelectedBrand(e.target.value)}
-                className="px-2.5 py-1.5 text-sm bg-blue-700 text-white border border-blue-500 rounded-md focus:ring-2 focus:ring-white"
-              >
-                <option value="all">All Brands</option>
-                {brands.map((brand) => (
-                  <option key={brand} value={brand}>{brand}</option>
-                ))}
-              </select>
-
-              {/* Sort */}
+            <label className="relative shrink-0">
+              <span className="sr-only">Sort products</span>
+              <SlidersHorizontal
+                className={`pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 ${muted}`}
+              />
               <select
                 value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="px-2.5 py-1.5 text-sm bg-blue-700 text-white border border-blue-500 rounded-md focus:ring-2 focus:ring-white"
-              >
-                <option value="featured">Featured</option>
-                                <option value="name-asc">Name A-Z</option>
-                <option value="name-desc">Name Z-A</option>
-              </select>
-
-              {/* View Mode */}
-              <div className="flex bg-blue-700 rounded-md overflow-hidden border border-blue-500">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-1.5 transition-colors ${
-                    viewMode === 'grid' 
-                      ? 'bg-white text-blue-600' 
-                      : 'text-white hover:bg-blue-500'
-                  }`}
-                >
-                  <Grid3X3 className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-1.5 transition-colors ${
-                    viewMode === 'list' 
-                      ? 'bg-white text-blue-600' 
-                      : 'text-white hover:bg-blue-500'
-                  }`}
-                >
-                  <List className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Mobile View Mode Toggle Only */}
-            <div className="flex lg:hidden items-center ml-1">
-              <div className="flex bg-blue-700 rounded-sm overflow-hidden border border-blue-500">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-1 transition-colors ${
-                    viewMode === 'grid' 
-                      ? 'bg-white text-blue-600' 
-                      : 'text-white hover:bg-blue-500'
-                  }`}
-                >
-                  <Grid3X3 className="w-3 h-3" />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-1 transition-colors ${
-                    viewMode === 'list' 
-                      ? 'bg-white text-blue-600' 
-                      : 'text-white hover:bg-blue-500'
-                  }`}
-                >
-                  <List className="w-3 h-3" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Brand filter — visible on mobile and desktop */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-2 pt-1">
-            <span className="text-[11px] sm:text-xs font-semibold text-blue-100 whitespace-nowrap">Brand:</span>
-            {['all', ...brands].map((brand) => (
-              <button
-                key={brand}
-                onClick={() => setSelectedBrand(brand)}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 ${
-                  selectedBrand === brand
-                    ? 'bg-white text-blue-700 shadow-md'
-                    : 'bg-blue-700 text-blue-50 hover:bg-blue-500 border border-blue-500'
+                onChange={(e) => setSortBy(e.target.value as SortKey)}
+                className={`appearance-none rounded-lg border py-2.5 pl-8 pr-3 text-sm font-medium outline-none focus:border-blue-600 ${
+                  isDay
+                    ? 'border-slate-300 bg-white'
+                    : 'border-slate-700 bg-slate-900'
                 }`}
               >
-                {brand === 'all' ? 'All Brands' : brand}
-                {brand !== 'all' && (
-                  <span className="ml-1 opacity-80">
-                    ({products.filter((p) => p.brand === brand).length})
-                  </span>
-                )}
-              </button>
-            ))}
+                <option value="featured">Featured</option>
+                <option value="capacity-desc">Capacity: High → Low</option>
+                <option value="capacity-asc">Capacity: Low → High</option>
+                <option value="name-asc">Name A–Z</option>
+                <option value="name-desc">Name Z–A</option>
+              </select>
+            </label>
+
+            <div
+              className={`ml-auto hidden shrink-0 overflow-hidden rounded-lg border sm:flex ${
+                isDay ? 'border-slate-300' : 'border-slate-700'
+              }`}
+              role="group"
+              aria-label="View mode"
+            >
+              {(
+                [
+                  ['grid', Grid3X3, 'Grid view'],
+                  ['list', List, 'List view'],
+                ] as const
+              ).map(([mode, Icon, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setViewMode(mode)}
+                  aria-label={label}
+                  aria-pressed={viewMode === mode}
+                  className={`p-2.5 transition-colors ${
+                    viewMode === mode
+                      ? 'bg-blue-700 text-white'
+                      : isDay
+                        ? 'bg-white text-slate-500 hover:text-blue-700'
+                        : 'bg-slate-900 text-slate-400 hover:text-blue-300'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Results Summary */}
-          <div className="pb-2">
-            {/* <p className="text-blue-100 text-sm">
-              Showing {filteredProducts.length} of {allProducts.length} products
-              {selectedCategory !== 'all' && (
-                <span> in {productCategories.find(c => c.id === selectedCategory)?.label}</span>
-              )}
-              {searchQuery && (
-                <span> for "{searchQuery}"</span>
-              )}
-            </p> */}
+          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:px-0">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={pill(selectedCategory === 'all')}
+            >
+              All Products ({products.length})
+            </button>
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setSelectedCategory(category.id)}
+                className={pill(selectedCategory === category.id)}
+              >
+                {category.label} ({category.totalProducts})
+              </button>
+            ))}
+            <span
+              aria-hidden
+              className={`mx-1 hidden w-px shrink-0 sm:block ${
+                isDay ? 'bg-slate-300' : 'bg-slate-700'
+              }`}
+            />
+            {brands.map((brand) => (
+              <button
+                key={brand}
+                type="button"
+                onClick={() =>
+                  setSelectedBrand(selectedBrand === brand ? 'all' : brand)
+                }
+                aria-pressed={selectedBrand === brand}
+                className={pill(selectedBrand === brand)}
+              >
+                {brand}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Products Grid/List - Compact Mobile */}
-      <section className="pb-20 pt-3 sm:pt-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {filteredProducts.length === 0 ? (
-            <div className="text-center py-16">
-              <Package className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className={`text-xl font-semibold ${themeClasses.textPrimary} mb-2`}>No products found</h3>
-              <p className={`${themeClasses.textSecondary}`}>
-                Try adjusting your search criteria or browse all categories
-              </p>
-            </div>
-          ) : (
-            <div className={
-              viewMode === 'grid' 
-                ? "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-6"
-                : "space-y-2 sm:space-y-6"
-            }>
-              {filteredProducts.map((product) => (
-                viewMode === 'grid' ? (
-                  <ProductCard key={product.id} product={product} />
-                ) : (
-                  <ProductListItem key={product.id} product={product} />
-                )
-              ))}
-            </div>
+      {/* ---------- Catalogue grid ---------- */}
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className={`text-sm ${muted}`} aria-live="polite">
+            {loading ? (
+              'Loading catalogue…'
+            ) : (
+              <>
+                Showing{' '}
+                <strong className={isDay ? 'text-slate-900' : 'text-white'}>
+                  {filteredProducts.length}
+                </strong>{' '}
+                of {products.length} products
+                {selectedBrand !== 'all' && <> · {selectedBrand}</>}
+                {selectedCategory !== 'all' && (
+                  <> · {CATEGORY_LABELS[selectedCategory] ?? selectedCategory}</>
+                )}
+              </>
+            )}
+          </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="shrink-0 text-sm font-semibold text-blue-700 hover:underline"
+            >
+              Clear filters
+            </button>
           )}
         </div>
-      </section>
 
-      {/* Who this is for / how ordering works / FAQ */}
-      <section className="py-8 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6 sm:mb-10">
-            <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2`}>Who This Supply Is For</h2>
-            <p className={`text-sm sm:text-lg ${themeClasses.textSecondary}`}>
-              Trading enquiries from businesses buying for resale or project execution in Madhya Pradesh.
+        {loading ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className={`animate-pulse overflow-hidden rounded-2xl border ${
+                  isDay ? 'border-slate-200 bg-white' : 'border-slate-800 bg-slate-900'
+                }`}
+              >
+                <div className={`aspect-[4/3] ${isDay ? 'bg-slate-100' : 'bg-slate-800'}`} />
+                <div className="space-y-2.5 p-4">
+                  <div className={`h-3 w-1/3 rounded ${isDay ? 'bg-slate-200' : 'bg-slate-800'}`} />
+                  <div className={`h-4 w-full rounded ${isDay ? 'bg-slate-200' : 'bg-slate-800'}`} />
+                  <div className={`h-4 w-2/3 rounded ${isDay ? 'bg-slate-200' : 'bg-slate-800'}`} />
+                  <div className={`h-10 w-full rounded-lg ${isDay ? 'bg-slate-200' : 'bg-slate-800'}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div
+            className={`rounded-2xl border border-dashed px-6 py-16 text-center ${
+              isDay ? 'border-slate-300 bg-white' : 'border-slate-700 bg-slate-900'
+            }`}
+          >
+            <Package className={`mx-auto h-12 w-12 ${muted}`} />
+            <h2 className="mt-4 text-lg font-semibold">No products match your filters</h2>
+            <p className={`mx-auto mt-1 max-w-sm text-sm ${muted}`}>
+              Try a different model, brand or capacity — or ask us on WhatsApp,
+              the full range may not be listed here.
             </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+              >
+                Clear filters
+              </button>
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700"
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
           </div>
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
+        ) : viewMode === 'grid' ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {filteredProducts.map((product) => (
+              <ProductRow key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+
+        <p className={`mt-6 text-center text-[13px] ${muted}`}>
+          Trading / bulk supply only. Need a home or commercial rooftop
+          installation? See our{' '}
+          <Link href="/services" className="font-semibold text-blue-700 hover:underline">
+            Services
+          </Link>{' '}
+          or{' '}
+          <Link href="/contact" className="font-semibold text-blue-700 hover:underline">
+            contact us
+          </Link>
+          .
+        </p>
+      </main>
+
+      {/* ---------- Who / how / FAQ ---------- */}
+      <section className={isDay ? 'bg-white' : 'bg-slate-900'}>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            Who This Supply Is For
+          </h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {[
-              { title: 'Solar Dealers', text: 'Stock Novasys and Avaada panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.' },
-              { title: 'Installers', text: 'Source panels, inverters and structure for your ongoing rooftop and ground-mount jobs without holding every line yourself. Share the requirement, get rate and stock confirmed.' },
-              { title: 'EPC Companies', text: 'Bulk material supply for commercial and industrial projects. Share the bill of quantities and delivery city so availability can be checked before you commit.' },
-            ].map((item) => (
-              <div key={item.title} className={`${themeClasses.card} rounded-xl p-5 sm:p-6`}>
-                <h3 className={`font-semibold text-base sm:text-lg ${themeClasses.textPrimary} mb-2`}>{item.title}</h3>
-                <p className={`text-sm ${themeClasses.textSecondary}`}>{item.text}</p>
+              [
+                'Solar Dealers',
+                'Stock Novasys and Avaada panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.',
+              ],
+              [
+                'Installers',
+                'Source panels, inverters and structure for your ongoing rooftop and ground-mount jobs without holding every line yourself. Share the requirement, get rate and stock confirmed.',
+              ],
+              [
+                'EPC Companies',
+                'Bulk material supply for commercial and industrial projects. Share the bill of quantities and delivery city so availability can be checked before you commit.',
+              ],
+            ].map(([title, text]) => (
+              <div
+                key={title}
+                className={`rounded-2xl border p-5 sm:p-6 ${
+                  isDay ? 'border-slate-200' : 'border-slate-800'
+                }`}
+              >
+                <h3 className="font-semibold">{title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{text}</p>
               </div>
             ))}
           </div>
 
-          <div className="text-center mb-6 sm:mb-10">
-            <h2 className={`text-xl sm:text-3xl font-bold ${themeClasses.textPrimary} mb-2`}>How Ordering Works</h2>
-            <p className={`text-sm sm:text-lg ${themeClasses.textSecondary}`}>Price on request — no published rate list, every quote is against a real requirement.</p>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
+          <h2 className="mt-12 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            How Ordering Works
+          </h2>
+          <p className={`mt-2 text-[15px] ${muted}`}>
+            Price on request — no published rate list, every quote is against a
+            real requirement.
+          </p>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {[
-              { step: '1. Send Your Enquiry', text: 'WhatsApp or use the contact form with the product, quantity, your city, and whether you are a dealer, installer or EPC company.' },
-              { step: '2. Rate & Stock Confirmed', text: 'We confirm the current rate and stock position for that quantity and city on your enquiry — nothing is assumed from this page.' },
-              { step: '3. Dispatch', text: 'Once the quote is accepted, dispatch is arranged as confirmed with you. Delivery terms for your city are confirmed on the enquiry itself.' },
-            ].map((item) => (
-              <div key={item.step} className={`${themeClasses.card} rounded-xl p-5 sm:p-6`}>
-                <h3 className={`font-semibold text-base sm:text-lg ${themeClasses.textPrimary} mb-2`}>{item.step}</h3>
-                <p className={`text-sm ${themeClasses.textSecondary}`}>{item.text}</p>
-              </div>
+              [
+                'Send Your Enquiry',
+                'WhatsApp or use the contact form with the product, quantity, your city, and whether you are a dealer, installer or EPC company.',
+              ],
+              [
+                'Rate & Stock Confirmed',
+                'We confirm the current rate and stock position for that quantity and city on your enquiry — nothing is assumed from this page.',
+              ],
+              [
+                'Dispatch',
+                'Once the quote is accepted, dispatch is arranged as confirmed with you. Delivery terms for your city are confirmed on the enquiry itself.',
+              ],
+            ].map(([title, text], index) => (
+              <li
+                key={title}
+                className={`rounded-2xl border p-5 sm:p-6 ${
+                  isDay ? 'border-slate-200' : 'border-slate-800'
+                }`}
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <h3 className="mt-3 font-semibold">{title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
 
-          <div className="max-w-3xl mx-auto">
-            <h2 className={`text-xl sm:text-3xl font-bold text-center ${themeClasses.textPrimary} mb-6`}>Dealer Enquiry FAQs</h2>
-            <div className="space-y-3">
+          <div className="mx-auto mt-12 max-w-3xl">
+            <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Dealer Enquiry FAQs
+            </h2>
+            <div className="mt-6 space-y-3">
               {[
-                { q: 'How is bulk pricing decided?', a: 'Pricing is on request and depends on the product, quantity and delivery city. Share those three details on WhatsApp or the contact form and the current rate is confirmed on your enquiry.' },
-                { q: 'Is stock available right now?', a: 'Stock position changes with orders, so it is not published here. Ask on WhatsApp with the product and quantity and availability is confirmed on your enquiry before you commit.' },
-                { q: 'Which areas do you supply to?', a: 'This trading supply is aimed at dealers, installers and EPC companies in Madhya Pradesh. Delivery feasibility and terms for your specific city are confirmed on enquiry.' },
-                { q: 'I need a rooftop system for my home or business, not bulk material. Where do I go?', a: 'This page is only for trading / bulk supply. For installation, see our Services page or contact us and the requirement will be routed correctly.' },
-              ].map((item) => (
-                <details key={item.q} className={`${themeClasses.card} rounded-xl p-4 sm:p-5`}>
-                  <summary className={`font-semibold text-sm sm:text-base cursor-pointer ${themeClasses.textPrimary}`}>{item.q}</summary>
-                  <p className={`text-sm mt-2 ${themeClasses.textSecondary}`}>{item.a}</p>
+                [
+                  'How is bulk pricing decided?',
+                  'Pricing is on request and depends on the product, quantity and delivery city. Share those three details on WhatsApp or the contact form and the current rate is confirmed on your enquiry.',
+                ],
+                [
+                  'Is stock available right now?',
+                  'Stock position changes with orders, so it is not published here. Ask on WhatsApp with the product and quantity and availability is confirmed on your enquiry before you commit.',
+                ],
+                [
+                  'Which areas do you supply to?',
+                  'This trading supply is aimed at dealers, installers and EPC companies in Madhya Pradesh. Delivery feasibility and terms for your specific city are confirmed on enquiry.',
+                ],
+                [
+                  'I need a rooftop system for my home or business, not bulk material. Where do I go?',
+                  'This page is only for trading / bulk supply. For installation, see our Services page or contact us and the requirement will be routed correctly.',
+                ],
+              ].map(([question, answer]) => (
+                <details
+                  key={question}
+                  className={`group rounded-xl border px-5 py-4 ${
+                    isDay ? 'border-slate-200' : 'border-slate-800'
+                  }`}
+                >
+                  <summary className="cursor-pointer list-none font-semibold marker:hidden">
+                    {question}
+                  </summary>
+                  <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{answer}</p>
                 </details>
               ))}
             </div>
-            <p className={`text-sm text-center mt-6 ${themeClasses.textSecondary}`}>
-              Also see our <Link href="/services" className="underline font-medium">Services</Link> for
-              installation work, or send a <Link href="/contact" className="underline font-medium">bulk / dealer enquiry</Link>.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* CTA Section - Compact Mobile */}
-      <section className="py-8 sm:py-16 bg-blue-600">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl sm:text-3xl font-bold text-white mb-2 sm:mb-4">
+      {/* ---------- CTA ---------- */}
+      <section className="bg-blue-800">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
+          <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
             Need a Bulk Rate?
           </h2>
-          <p className="text-sm sm:text-xl text-blue-100 mb-4 sm:mb-8">
-            Send the product, quantity and city — rate and stock are confirmed on your enquiry.
-            Call or WhatsApp +91 88188 80540.
+          <p className="mx-auto mt-3 max-w-xl text-[15px] text-blue-100">
+            Send the product, quantity and city — rate and stock are confirmed on
+            your enquiry. Call or WhatsApp +91 88188 80540.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href={whatsappHref()}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-blue-600 px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50"
             >
-              <Phone className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-              WhatsApp Rate / Stock
+              <Phone className="h-4 w-4" /> WhatsApp Rate / Stock
             </a>
             <Link
               href="/contact"
-              className="border-2 border-white text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-800"
             >
               Bulk / Dealer Enquiry
             </Link>
             <Link
               href="/services"
-              className="border-2 border-white/60 text-white px-6 py-2.5 sm:px-8 sm:py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm sm:text-base"
+              className="inline-flex items-center justify-center rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-800"
             >
               Installation Services
             </Link>
@@ -889,6 +793,4 @@ const ProductsPage = () => {
       <Footer />
     </div>
   );
-};
-
-export default ProductsPage;
+}
