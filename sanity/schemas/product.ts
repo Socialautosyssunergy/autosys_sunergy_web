@@ -28,7 +28,7 @@ export default defineType({
       name: 'brand',
       title: 'Brand',
       type: 'string',
-      description: 'Jaise Novasys, Microtek. Bina brand ke product ho to khaali chhod sakte hain.',
+      description: 'Jaise Novasys, Avaada, Microtek. Brand filter isi se banta hai — spelling har product mein ek jaisi rakhein.',
     }),
     defineField({
       name: 'category',
@@ -88,7 +88,7 @@ export default defineType({
       title: 'Image',
       type: 'image',
       options: {hotspot: true},
-      description: 'Real product photo lagayein. Photo na ho to khaali chhodein — website demo image dikhayegi.',
+      description: 'Official brand product photo yahan upload karein (brand media kit / authorised distributor material se). Photo na ho to khaali chhodein — website labelled demo image dikhayegi.',
       fields: [
         defineField({
           name: 'alt',
@@ -97,6 +97,19 @@ export default defineType({
           validation: (Rule) => Rule.required(),
         }),
       ],
+    }),
+    defineField({
+      name: 'imageCredit',
+      title: 'Image Source Credit (chhota credit)',
+      type: 'string',
+      description: 'Official brand photo lagayein to credit likhein, jaise "Image: Microtek (official)". Photo ke neeche chhota dikhega.',
+    }),
+    defineField({
+      name: 'datasheetUrl',
+      title: 'Official Source / Datasheet Link (sirf credit)',
+      type: 'url',
+      description: 'Brand ki official datasheet/listing ka link. Website par sirf chhota source credit dikhega — user brand website par redirect NAHI hoga, enquiry Autosys ko hi aayegi.',
+      validation: (Rule) => Rule.uri({scheme: ['https']}),
     }),
     defineField({
       name: 'videoFile',

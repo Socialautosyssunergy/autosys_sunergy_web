@@ -45,6 +45,8 @@ export const giStructureProducts: Product[] = [
     applications: ['Solar dealer supply', 'Installer projects', 'EPC company projects'],
     compatibleWith: [],
     technicalDocs: {},
+    imageIsDemo: true,
+    imageCredit: 'Demo image — real structure photo to be uploaded in Sanity',
     media: {
       productImages: ['/Solar_product_sample_image.jpg', '/sample_solar_image.jpg']
     }

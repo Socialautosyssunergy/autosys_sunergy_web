@@ -113,7 +113,7 @@ const INTENTS: Intent[] = [
       "rate list", "stock", "moq", "डीलर", "थोक", "सप्लाई",
     ],
     reply: () => ({
-      text: "Hum dealers aur installers ko Novasys solar panels, Microtek inverters aur GI mounting structure supply karte hain. Rate aur stock quantity aur city par depend karta hai — price on request hai. Aap product, quantity aur city bataiye, ya seedha WhatsApp par rate/stock poochiye.",
+      text: "Hum authorised distributor ke roop mein dealers aur installers ko Novasys aur Avaada solar panels, Microtek grid-tied inverters aur GI mounting structure supply karte hain. Catalogue aur enquiry isi website par hai. Rate aur stock quantity aur city par depend karta hai — price on request hai. Aap product, quantity aur city bataiye, ya seedha WhatsApp par rate/stock poochiye.",
       actions: [
         {
           label: "WhatsApp par rate/stock poochiye",
@@ -128,11 +128,11 @@ const INTENTS: Intent[] = [
   {
     id: "products",
     keywords: [
-      "product", "panel", "novasys", "microtek", "inverter", "gi structure", "mounting structure", "battery",
+      "product", "panel", "novasys", "avaada", "microtek", "inverter", "gi structure", "mounting structure", "battery",
       "प्रोडक्ट", "पैनल", "इन्वर्टर",
     ],
     reply: () => ({
-      text: "Hamari trading range teen lines mein hai: Novasys solar panels, Microtek solar inverters aur GI mounting structure. Har product ki price on request hai kyunki rate quantity ke hisaab se banta hai. Products page par details dekhein, ya WhatsApp par product + quantity + city bhejein.",
+      text: "Hamari authorised distributor range hai: Novasys aur Avaada solar panels, Microtek grid-tied inverters aur GI mounting structure. Har product ki price on request hai kyunki rate quantity ke hisaab se banta hai. Products page par details dekhein, ya WhatsApp par product + quantity + city bhejein.",
       actions: [PRODUCTS_ACTION, WA_ACTION],
       quickReplies: ["Dealer / bulk supply", "Industrial solar enquiry", "Contact"],
     }),

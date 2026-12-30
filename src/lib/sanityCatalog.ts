@@ -64,6 +64,8 @@ const PRODUCT_PROJECTION = `{
   price,
   dealerCtaText,
   dealerCtaLink,
+  imageCredit,
+  datasheetUrl,
   order,
   active
 }`;
@@ -119,6 +121,8 @@ interface RawSanityProduct {
   price?: number;
   dealerCtaText?: string;
   dealerCtaLink?: string;
+  imageCredit?: string;
+  datasheetUrl?: string;
   order?: number;
   active?: boolean;
 }
@@ -271,7 +275,14 @@ export function mapSanityProduct(raw: RawSanityProduct): Product {
     leadTime: 'Confirm on enquiry',
     certifications: [],
     applications: [],
-    technicalDocs: {},
+    // Official source stays a small credit link only — never a redirect CTA.
+    technicalDocs: raw.datasheetUrl ? { datasheet: raw.datasheetUrl } : {},
+    imageCredit: image
+      ? raw.imageCredit?.trim() || (raw.brand ? `Image: ${raw.brand} (official)` : undefined)
+      : 'Demo image — official product photo to be uploaded in Sanity',
+    sourceCredit: raw.brand
+      ? `Product data: ${raw.brand} official source (small credit link below)`
+      : undefined,
     media: getYouTubeEmbedUrl(videoUrl)
       ? { youtubeVideoUrl: videoUrl }
       : {},

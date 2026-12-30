@@ -20,7 +20,8 @@ export const companyProfile = {
   
   partnerships: [
     "Authorized Distributor of Novasys Greenergy Panels",
-    "Authorized Distributor of Microtek Solar Inverters"
+    "Authorized Distributor of Microtek Solar Inverters",
+    "Authorized Distributor of Avaada Solar Modules"
   ],
   
   // Focus labels, not invented counts — verified numbers only when client confirms.

@@ -17,9 +17,11 @@ import { giStructureProducts } from './giStructure';
 // STATIC PRODUCT DATA (No Supabase)
 // ============================================================================
 
-// Trading catalogue only: Novasys panels, Microtek inverters and GI
-// structure for dealer / installer / EPC bulk enquiries. Residential
-// installation is handled separately (see /services) and is not sold here.
+// Authorised-distributor catalogue only: Novasys + Avaada panels, Microtek
+// grid-tied inverters and GI structure for dealer / installer / EPC bulk
+// enquiries. Catalogue, detail and enquiry stay on this site — brand sites
+// are never a redirect CTA, only a small source credit per product.
+// Residential installation is handled separately (see /services).
 export const allProducts: Product[] = [
   ...solarPanelsProducts,
   ...invertersProducts,
@@ -30,18 +32,18 @@ export const allProducts: Product[] = [
 export const productCategories: ProductCategory[] = [
   {
     id: 'solar-panels',
-    label: 'Novasys Panels',
+    label: 'Solar Panels',
     icon: Zap,
-    description: 'Novasys solar panels for bulk dealer and installer supply — price on request',
+    description: 'Novasys and Avaada solar panels — authorised distributor supply, price on request',
     features: ['Bulk Supply', 'Price on Request', 'Rate & Stock on Enquiry'],
     mainProducts: solarPanelsProducts.slice(0, 3),
     totalProducts: solarPanelsProducts.length
   },
   {
     id: 'inverters',
-    label: 'Microtek Inverters',
+    label: 'Inverters',
     icon: Cpu,
-    description: 'Microtek inverters for bulk dealer and installer supply — price on request',
+    description: 'Microtek grid-tied inverters — authorised distributor supply, price on request',
     features: ['Bulk Supply', 'Price on Request', 'Rate & Stock on Enquiry'],
     mainProducts: invertersProducts.slice(0, 3),
     totalProducts: invertersProducts.length

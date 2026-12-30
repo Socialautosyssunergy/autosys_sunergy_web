@@ -57,6 +57,10 @@ export interface Product {
   dealerCtaLink?: string;
   videoUrl?: string;
   imageIsDemo?: boolean;
+  /** Small credit shown under the image, e.g. "Image: Microtek (official)". */
+  imageCredit?: string;
+  /** Small source credit for specs/data; never a redirect CTA. */
+  sourceCredit?: string;
 }
 
 export interface ProductCategory {

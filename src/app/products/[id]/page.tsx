@@ -230,6 +230,19 @@ export default function ProductDetailPage() {
                   )}
                 </div>
                 
+                {/* Small source credit only — catalogue, detail and enquiry stay on this site */}
+                <p className={`mt-1.5 text-[10px] md:text-xs ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
+                  {product.imageCredit || ((product.imageIsDemo ?? true) ? 'Demo image — representative only' : `Image: ${product.brand} (official)`)}
+                  {product.technicalDocs?.datasheet && (
+                    <>
+                      {' · '}
+                      <a href={product.technicalDocs.datasheet} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        Source: {product.brand} official datasheet/listing
+                      </a>
+                    </>
+                  )}
+                </p>
+
                 {/* Thumbnail Gallery - Compact Design */}
                 <div className="mt-2 sm:mt-3 md:mt-4 flex-1 flex flex-col justify-start">
                   <div className="grid grid-cols-3 gap-1 sm:gap-1.5 md:gap-2 max-w-sm">
@@ -391,7 +404,7 @@ export default function ProductDetailPage() {
                         <p className={`text-xs md:text-base ${
                           isDay ? 'text-amber-600' : 'text-blue-400'
                         }`}>
-                          {product.brand} · Bulk / dealer supply · {product.price}
+                          {product.brand}{product.model ? ` · ${product.model}` : ''} · Authorised distributor · Bulk / dealer supply · {product.price}
                         </p>
                       </div>
                     </div>
@@ -482,7 +495,7 @@ export default function ProductDetailPage() {
                         {product.technicalDocs.datasheet && (
                           <a
                             href={product.technicalDocs.datasheet}
-                            download="Datasheet"
+                            
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`flex flex-col items-center gap-0.5 md:gap-1 p-1 md:p-2 rounded border transition-all hover:scale-[1.02] ${
@@ -504,7 +517,7 @@ export default function ProductDetailPage() {
                         {product.technicalDocs.manual && (
                           <a
                             href={product.technicalDocs.manual}
-                            download="Manual"
+                            
                             target="_blank"
                             rel="noopener noreferrer"
                             className={`flex flex-col items-center gap-0.5 md:gap-1 p-1 md:p-2 rounded border transition-all hover:scale-[1.02] ${
@@ -566,7 +579,7 @@ export default function ProductDetailPage() {
                         <a href={product.dealerCtaLink || whatsappHref()} target="_blank" rel="noopener noreferrer" className="px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center bg-green-600 text-white hover:bg-green-700">
                           {product.dealerCtaText || 'WhatsApp Rate / Stock'}
                         </a>
-                        <Link href="/contact" className={`px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center ${
+                        <Link href={`/contact?product=${encodeURIComponent(product.title)}`} className={`px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center ${
                           isDay
                             ? 'bg-amber-500 text-white hover:bg-amber-600'
                             : 'bg-blue-500 text-white hover:bg-blue-600'
@@ -1293,7 +1306,7 @@ export default function ProductDetailPage() {
                   
                   {/* CTA Buttons */}
                   <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-                    <Link href="/contact" className={`px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-all duration-300 text-center ${
+                    <Link href={`/contact?product=${encodeURIComponent(product.title)}`} className={`px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-all duration-300 text-center ${
                       isDay 
                         ? 'bg-amber-500 text-white hover:bg-amber-600' 
                         : 'bg-blue-500 text-white hover:bg-blue-600'

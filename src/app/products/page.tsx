@@ -52,7 +52,7 @@ const ProductsPage = () => {
   // Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled).
   const whatsappHref = (productTitle?: string) =>
     `https://wa.me/918818880540?text=${encodeURIComponent(
-      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${productTitle ?? 'Novasys panels / Microtek inverters / GI structure'}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
+      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${productTitle ?? 'Novasys / Avaada panels, Microtek inverters, GI structure'}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
     )}`;
 
   // State management
@@ -282,7 +282,7 @@ const ProductsPage = () => {
 
             {/* Brand and Category - Desktop */}
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-blue-600 font-medium">{product.brand}</span>
+              <span className="text-sm text-blue-600 font-medium">{product.brand}{product.model ? ` · ${product.model}` : ''}</span>
               <span className="text-xs text-gray-500">{product.category.replace('-', ' ')}</span>
             </div>
 
@@ -378,7 +378,7 @@ const ProductsPage = () => {
             <div className="flex items-start justify-between mb-2">
               <div>
                 <div className="flex items-center space-x-2 mb-1">
-                  <span className="text-sm text-blue-600 font-medium">{product.brand}</span>
+                  <span className="text-sm text-blue-600 font-medium">{product.brand}{product.model ? ` · ${product.model}` : ''}</span>
                   <span className="text-xs text-gray-400">•</span>
                   <span className="text-xs text-gray-500">{product.category.replace('-', ' ')}</span>
                 </div>
@@ -500,7 +500,7 @@ const ProductsPage = () => {
                 ? 'bg-blue-100 text-blue-800 border border-blue-200' 
                 : 'bg-blue-900/50 text-blue-300 border border-blue-400/30'
             }`} data-aos="zoom-in" data-aos-delay="100">
-              TRADING &amp; DEALER SUPPLY — MADHYA PRADESH
+              AUTHORISED DISTRIBUTOR — TRADING &amp; DEALER SUPPLY, MADHYA PRADESH
             </div>
             
             <h1 className={`text-2xl sm:text-4xl md:text-6xl font-black mb-3 sm:mb-6 ${
@@ -519,9 +519,11 @@ const ProductsPage = () => {
             <p className={`text-sm sm:text-xl max-w-3xl mx-auto ${
               isDay ? 'text-slate-600' : 'text-slate-300'
             }`} data-aos="fade-up" data-aos-delay="300">
-              Novasys solar panels, Microtek inverters and GI structure — bulk supply for solar
-              dealers, installers and EPC companies in Madhya Pradesh. Price on request: share the
-              product, quantity and city, and rate and stock are confirmed on your enquiry.
+              Autosys Sunergy is an authorised distributor for Novasys and Avaada solar panels and
+              Microtek grid-tied inverters, plus GI structure — bulk supply for solar dealers,
+              installers and EPC companies in Madhya Pradesh. The full catalogue and enquiry stay
+              here on our site. Price on request: share the product, quantity and city, and rate
+              and stock are confirmed on your enquiry.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-5 sm:mt-8">
               <a
@@ -553,7 +555,7 @@ const ProductsPage = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-12" data-aos="fade-up" data-aos-delay="400">
             {[
               { label: 'Product Lines', value: `${stats.totalProducts}`, icon: Package },
-              { label: 'Trading Lines', value: '3', icon: Award },
+              { label: 'Authorised Brands', value: `${stats.brands}`, icon: Award },
               { label: 'Categories', value: `${stats.categories}`, icon: Grid3X3 },
               { label: 'Pricing', value: 'On Request', icon: Star }
             ].map((stat, index) => (
@@ -637,7 +639,7 @@ const ProductsPage = () => {
                 <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 text-blue-300 w-3.5 h-3.5" />
                 <input
                   type="text"
-                  placeholder="Search Novasys, Microtek, GI..."
+                  placeholder="Search Novasys, Avaada, Microtek, GI..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-48 pl-8 pr-3 py-1.5 text-sm bg-blue-700 text-white placeholder-blue-300 border border-blue-500 rounded-md focus:ring-2 focus:ring-white focus:border-transparent"
@@ -719,6 +721,29 @@ const ProductsPage = () => {
             </div>
           </div>
 
+          {/* Brand filter — visible on mobile and desktop */}
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide pb-2 pt-1">
+            <span className="text-[11px] sm:text-xs font-semibold text-blue-100 whitespace-nowrap">Brand:</span>
+            {['all', ...brands].map((brand) => (
+              <button
+                key={brand}
+                onClick={() => setSelectedBrand(brand)}
+                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-200 ${
+                  selectedBrand === brand
+                    ? 'bg-white text-blue-700 shadow-md'
+                    : 'bg-blue-700 text-blue-50 hover:bg-blue-500 border border-blue-500'
+                }`}
+              >
+                {brand === 'all' ? 'All Brands' : brand}
+                {brand !== 'all' && (
+                  <span className="ml-1 opacity-80">
+                    ({products.filter((p) => p.brand === brand).length})
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
           {/* Results Summary */}
           <div className="pb-2">
             {/* <p className="text-blue-100 text-sm">
@@ -774,7 +799,7 @@ const ProductsPage = () => {
           </div>
           <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-14">
             {[
-              { title: 'Solar Dealers', text: 'Stock Novasys panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.' },
+              { title: 'Solar Dealers', text: 'Stock Novasys and Avaada panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.' },
               { title: 'Installers', text: 'Source panels, inverters and structure for your ongoing rooftop and ground-mount jobs without holding every line yourself. Share the requirement, get rate and stock confirmed.' },
               { title: 'EPC Companies', text: 'Bulk material supply for commercial and industrial projects. Share the bill of quantities and delivery city so availability can be checked before you commit.' },
             ].map((item) => (

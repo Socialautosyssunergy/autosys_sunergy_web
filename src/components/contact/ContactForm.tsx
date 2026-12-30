@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Send, 
@@ -70,6 +70,21 @@ export default function ContactForm({
     location: '',
     source: formType === 'homepage' ? 'homepage' : 'contact_form'
   });
+
+  // Product enquiry links (/contact?product=...) prefill the form so the
+  // enquiry reaches Autosys with the catalogue product already named.
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get('product');
+    if (product) {
+      setFormData((prev) => ({
+        ...prev,
+        user_type: 'trading',
+        subject: `Bulk / dealer enquiry: ${product}`,
+        message: `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${product}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`,
+        source: 'product_enquiry',
+      }));
+    }
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);

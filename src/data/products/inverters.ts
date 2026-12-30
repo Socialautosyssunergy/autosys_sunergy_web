@@ -1,338 +1,81 @@
 import { Cpu } from 'lucide-react';
-import { Product } from './types';
+import type { Product } from './types';
+import { catalogueProduct } from './shared';
+
+/**
+ * Microtek grid-tied solar inverters — Autosys Sunergy is an authorised
+ * distributor. Models are exactly those on Microtek's official grid-tied
+ * listing (source link on every product); the only published spec carried
+ * here is the single-phase GTI range efficiency (up to 98.4% across the
+ * 1 / 2.2 / 3.3 / 4 / 5 kW single-phase range). Full specs: official listing.
+ * Price on request — rate & stock on enquiry.
+ */
+const MICROTEK_LISTING =
+  'https://www.microtek.in/product/solar-solutions/grid-tied-solar-solutions/listing';
+
+const SINGLE_PHASE_RANGE =
+  'Single-phase GTI range 1 / 2.2 / 3.3 / 4 / 5 kW — efficiency up to 98.4% (range spec, Microtek catalogue)';
+
+function microtekGti(input: {
+  id: string;
+  model: string;
+  capacity: string;
+  phase: string;
+  featured?: boolean;
+}): Product {
+  const singlePhase = input.phase === 'Single phase';
+  return catalogueProduct({
+    id: input.id,
+    title: `Microtek ${input.model} Grid-Tied Solar Inverter`,
+    shortDesc: `${input.capacity} ${input.phase.toLowerCase()} grid-tied inverter — authorised distributor supply, price on request`,
+    description:
+      `Microtek ${input.model} grid-tied solar inverter (${input.capacity}, ${input.phase.toLowerCase()}), ` +
+      'supplied by Autosys Sunergy as authorised distributor for solar dealers, installers and EPC companies. ' +
+      'Full specifications are on the official Microtek listing linked below. Price on request — share quantity ' +
+      'and city on WhatsApp or the enquiry form and rate and stock are confirmed on your enquiry.',
+    category: 'inverters',
+    subcategory: 'grid-tied-inverter',
+    brand: 'Microtek',
+    model: input.model,
+    capacity: input.capacity,
+    efficiency: singlePhase ? 'Up to 98.4% (range)' : undefined,
+    specifications: {
+      Brand: 'Microtek',
+      Model: input.model,
+      Capacity: input.capacity,
+      Phase: input.phase,
+      Type: 'Grid-tied solar inverter (GTI)',
+      ...(singlePhase ? { 'Range Efficiency': SINGLE_PHASE_RANGE } : {}),
+      Supply: 'Authorised distributor — bulk / dealer enquiry',
+      Pricing: 'Price on request',
+      Availability: 'Confirm on enquiry',
+      Source: 'Official Microtek grid-tied listing (linked below)',
+    },
+    features: [
+      'Authorised distributor supply',
+      ...(singlePhase ? [SINGLE_PHASE_RANGE] : []),
+      'Bulk supply for dealers, installers and EPC companies',
+      'Rate and stock confirmed on enquiry',
+      'Price on request',
+    ],
+    warranty: 'Confirm on enquiry',
+    certifications: [],
+    icon: Cpu,
+    isFeatured: input.featured ?? false,
+    isPopular: input.featured ?? false,
+    technicalDocs: { datasheet: MICROTEK_LISTING },
+  });
+}
 
 export const invertersProducts: Product[] = [
-  {
-    id: 'inv-string-5kw',
-    title: 'Microtek String Inverter 5kW',
-    shortDesc: 'High-efficiency string inverter for residential solar systems',
-    description: 'Reliable and efficient string inverter designed for residential solar installations with advanced monitoring capabilities and built-in safety features.',
-    category: 'inverters',
-    subcategory: 'string-inverter',
-    brand: 'Microtek',
-    model: '',
-    specifications: {
-      'Power Output': '5000W',
-      'Max DC Power': '5500W',
-      'Efficiency': '97.3%',
-      'Input Voltage Range': '125-950V',
-      'Max Input Current': '16A',
-      'MPPT Trackers': '2',
-      'Output Voltage': '230V AC',
-      'Output Frequency': '50Hz',
-      'Dimensions': '506 x 770 x 255mm',
-      'Weight': '25.5 kg',
-      'Protection Rating': 'IP65',
-      'Operating Temperature': '-25°C to +60°C',
-      'Cooling': 'Natural convection',
-      'Display': 'LED indicators'
-    },
-    features: [
-      'Dual MPPT for flexible design',
-      'High efficiency up to 97.3%',
-      'Transformerless technology',
-      'Integrated DC switch',
-      'Wide input voltage range',
-      'Advanced monitoring capabilities'
-    ],
-    price: 'Price on request',
-    moq: 'Confirm on enquiry',
-    warranty: '5 years standard, extendable to 20 years',
-    efficiency: '97.3%',
-    capacity: '5kW',
-    image: '/microtek_solar_inverter_logo.png',
-    images: [
-      '/microtek_solar_inverter_logo.png',
-      '/Solar_product_sample_image.jpg'
-    ],
-    icon: Cpu,
-    isPopular: true,
-    isFeatured: true,
-    inStock: true,
-    leadTime: 'Confirm on enquiry',
-    certifications: ['IEC 62109', 'IS 61683', 'MNRE Approved', 'CE', 'VDE'],
-    applications: ['Residential rooftops', 'Small commercial', 'Off-grid cabins', 'Agricultural pumping'],
-    compatibleWith: ['Monocrystalline panels', 'Polycrystalline panels', 'Bifacial panels'],
-    technicalDocs: {
-      datasheet: '/docs/microtek-5kw-string-datasheet.pdf',
-      manual: '/docs/microtek-installation-manual.pdf',
-      certifications: '/docs/microtek-certifications.pdf',
-      additionalDocs: [
-        {
-          title: 'MPPT Configuration Guide',
-          url: '/docs/microtek-5kw-mppt-config.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Monitoring Setup Guide',
-          url: '/docs/microtek-monitoring-setup.pdf',
-          type: 'pdf'
-        }
-      ]
-    },
-    media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g',
-      videoTitle: 'Microtek 5kW String Inverter Installation & Setup',
-      videoDescription: 'Complete installation guide for the Microtek 5kW string inverter including MPPT configuration and system monitoring setup.',
-      productImages: [
-        '/microtek_solar_inverter_logo.png',
-        '/Solar_product_sample_image.jpg'
-      ],
-      installationImages: [
-        '/about_hero_section_images/About_herosection_image1.png'
-      ]
-    }
-  },
-  {
-    id: 'inv-hybrid-10kw',
-    title: 'Microtek Hybrid Inverter 10kW',
-    shortDesc: 'Advanced hybrid inverter with battery backup capability',
-    description: 'Intelligent hybrid inverter that seamlessly switches between solar, battery, and grid power for maximum energy independence and backup protection.',
-    category: 'inverters',
-    subcategory: 'hybrid-inverter',
-    brand: 'Microtek',
-    model: '',
-    specifications: {
-      'Power Output': '10000W',
-      'Max DC Power': '13000W',
-      'Efficiency': '97.5%',
-      'Battery Voltage': '48V',
-      'Charging Current': '140A',
-      'Input Voltage Range': '150-850V',
-      'MPPT Trackers': '2',
-      'Output Voltage': '230V AC',
-      'Output Frequency': '50Hz',
-      'Dimensions': '580 x 460 x 280mm',
-      'Weight': '45 kg',
-      'Protection Rating': 'IP54',
-      'Operating Temperature': '-10°C to +55°C',
-      'Display': '7" Color Touch Screen',
-      'Communication': 'WiFi, RS485, USB'
-    },
-    features: [
-      'Hybrid solar + battery + grid',
-      'Advanced battery management',
-      'Smart load management',
-      'Remote monitoring via app',
-      'Generator backup support',
-      'Time-of-use optimization'
-    ],
-    price: 'Price on request',
-    moq: 'Confirm on enquiry',
-    warranty: '5 years comprehensive',
-    efficiency: '97.5%',
-    capacity: '10kW',
-    image: '/microtek_solar_inverter_logo.png',
-    images: [
-      '/microtek_solar_inverter_logo.png',
-      '/Solar_product_sample_image.jpg'
-    ],
-    icon: Cpu,
-    isPopular: true,
-    isFeatured: true,
-    inStock: true,
-    leadTime: 'Confirm on enquiry',
-    certifications: ['IEC 62109', 'IS 61683', 'MNRE Approved', 'CE', 'UL'],
-    applications: ['Residential backup', 'Commercial buildings', 'Healthcare facilities', 'Critical loads'],
-    compatibleWith: ['Lithium batteries', 'Lead-acid batteries', 'All panel types'],
-    technicalDocs: {
-      datasheet: '/docs/microtek-10kw-hybrid-datasheet.pdf',
-      manual: '/docs/microtek-hybrid-manual.pdf',
-      certifications: '/docs/microtek-certifications.pdf',
-      additionalDocs: [
-        {
-          title: 'Battery Configuration Guide',
-          url: '/docs/microtek-10kw-battery-config.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Smart Home Integration',
-          url: '/docs/microtek-smart-home.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Load Management Settings',
-          url: '/docs/microtek-load-management.pdf',
-          type: 'pdf'
-        }
-      ]
-    },
-    media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=HIcSWuKMwOw',
-      videoTitle: 'Microtek 10kW Hybrid Inverter - Complete System Overview',
-      videoDescription: 'Learn how the Microtek 10kW hybrid inverter manages solar, battery, and grid power automatically. Includes app setup and configuration.',
-      productImages: [
-        '/microtek_solar_inverter_logo.png',
-        '/Solar_product_sample_image.jpg'
-      ],
-      installationImages: [
-        '/about_hero_section_images/About_herosection_image1.png'
-      ]
-    }
-  },
-  {
-    id: 'inv-micro-300w',
-    title: 'Microtek Microinverter 300W',
-    shortDesc: 'Module-level power optimization with individual panel monitoring',
-    description: 'Advanced microinverter technology that maximizes energy harvest from each solar panel with individual MPPT and real-time monitoring.',
-    category: 'inverters',
-    subcategory: 'microinverter',
-    brand: 'Microtek',
-    model: '',
-    specifications: {
-      'Power Output': '300W',
-      'Peak AC Power': '320W',
-      'Efficiency': '96.5%',
-      'Input Voltage Range': '16-60V',
-      'Max Input Current': '15A',
-      'Output Voltage': '230V AC',
-      'Output Frequency': '50Hz',
-      'Dimensions': '175 x 175 x 30mm',
-      'Weight': '0.65 kg',
-      'Protection Rating': 'IP67',
-      'Operating Temperature': '-40°C to +65°C',
-      'Communication': 'Power Line Communication',
-      'Monitoring': 'Panel-level monitoring'
-    },
-    features: [
-      'Panel-level MPPT optimization',
-      'Individual panel monitoring',
-      'No single point of failure',
-      'Easy system expansion',
-      'Shade tolerance',
-      'Rapid shutdown compliance'
-    ],
-    price: 'Price on request',
-    moq: 'Confirm on enquiry',
-    warranty: '25 years limited warranty',
-    efficiency: '96.5%',
-    capacity: '300W',
-    image: '/microtek_solar_inverter_logo.png',
-    images: [
-      '/microtek_solar_inverter_logo.png',
-      '/Solar_product_sample_image.jpg'
-    ],
-    icon: Cpu,
-    isPopular: false,
-    isFeatured: true,
-    inStock: true,
-    leadTime: 'Confirm on enquiry',
-    certifications: ['IEC 62109', 'UL 1741', 'IEEE 1547', 'CE', 'VDE'],
-    applications: ['Residential rooftops', 'Complex roof layouts', 'Partial shading areas', 'Premium installations'],
-    compatibleWith: ['All panel types', 'Microtek monitoring', 'Battery storage systems'],
-    technicalDocs: {
-      datasheet: '/docs/microtek-microinverter-datasheet.pdf',
-      manual: '/docs/microtek-installation-manual.pdf',
-      certifications: '/docs/microtek-certifications.pdf',
-      additionalDocs: [
-        {
-          title: 'Panel-Level Monitoring Guide',
-          url: '/docs/microtek-panel-monitoring.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Rapid Shutdown Compliance',
-          url: '/docs/microtek-rapid-shutdown.pdf',
-          type: 'pdf'
-        }
-      ]
-    },
-    media: {
-      youtubeVideoUrl: 'https://www.youtube.com/watch?v=6n3pFFPSlW4',
-      videoTitle: 'Microtek 300W Microinverter - Panel Level Power Electronics',
-      videoDescription: 'See how microinverters optimize each panel individually and provide detailed monitoring for maximum system performance.',
-      productImages: [
-        '/microtek_solar_inverter_logo.png',
-        '/Solar_product_sample_image.jpg'
-      ],
-      installationImages: [
-        '/about_hero_section_images/About_herosection_image1.png'
-      ]
-    }
-  },
-  {
-    id: 'inv-central-50kw',
-    title: 'Microtek Central Inverter 50kW',
-    shortDesc: 'High-power central inverter for commercial and utility applications',
-    description: 'Robust central inverter designed for large-scale commercial and utility solar installations with advanced grid management features.',
-    category: 'inverters',
-    subcategory: 'central-inverter',
-    brand: 'Microtek',
-    model: '',
-    specifications: {
-      'Power Output': '50000W',
-      'Max DC Power': '52500W',
-      'Efficiency': '98.2%',
-      'Input Voltage Range': '600-1000V',
-      'Max Input Current': '100A',
-      'MPPT Trackers': '4',
-      'Output Voltage': '400V AC',
-      'Output Frequency': '50Hz',
-      'Dimensions': '800 x 1200 x 400mm',
-      'Weight': '85 kg',
-      'Protection Rating': 'IP54',
-      'Operating Temperature': '-25°C to +60°C',
-      'Cooling': 'Forced air cooling',
-      'Display': 'LCD with communication'
-    },
-    features: [
-      'High efficiency up to 98.2%',
-      'Four independent MPPT trackers',
-      'Advanced grid support functions',
-      'Remote monitoring and control',
-      'Robust outdoor design',
-      'Easy maintenance access'
-    ],
-    price: 'Price on request',
-    moq: 'Confirm on enquiry',
-    warranty: '5 years standard, extendable',
-    efficiency: '98.2%',
-    capacity: '50kW',
-    image: '/microtek_solar_inverter_logo.png',
-    images: [
-      '/microtek_solar_inverter_logo.png',
-      '/Solar_product_sample_image.jpg'
-    ],
-    icon: Cpu,
-    isPopular: false,
-    isFeatured: false,
-    inStock: true,
-    leadTime: 'Confirm on enquiry',
-    certifications: ['IEC 62109', 'IEEE 1547', 'UL 1741', 'CE', 'VDE'],
-    applications: ['Commercial rooftops', 'Utility-scale projects', 'Industrial installations', 'Ground-mounted systems'],
-    compatibleWith: ['High-voltage panels', 'String combiners', 'Monitoring systems'],
-    technicalDocs: {
-      datasheet: '/docs/microtek-50kw-central-datasheet.pdf',
-      manual: '/docs/microtek-installation-manual.pdf',
-      certifications: '/docs/microtek-certifications.pdf',
-      additionalDocs: [
-        {
-          title: 'High Power Installation Guide',
-          url: '/docs/microtek-50kw-installation.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Grid Compliance Documentation',
-          url: '/docs/microtek-grid-compliance.pdf',
-          type: 'pdf'
-        },
-        {
-          title: 'Maintenance Schedule',
-          url: '/docs/microtek-50kw-maintenance.pdf',
-          type: 'pdf'
-        }
-      ]
-    },
-    media: {
-      videoTitle: 'Microtek 50kW Central Inverter - Commercial Grade Power',
-      videoDescription: 'Discover the features of our heavy-duty 50kW central inverter designed for commercial and utility-scale solar installations.',
-      productImages: [
-        '/microtek_solar_inverter_logo.png',
-        '/Solar_product_sample_image.jpg'
-      ],
-      installationImages: [
-        '/about_hero_section_images/About_herosection_image1.png'
-      ]
-    }
-  }
+  microtekGti({ id: 'microtek-solar-grid-tie-1kw-m11', model: 'Solar Grid Tie 1KW-M11', capacity: '1 kW', phase: 'Single phase' }),
+  microtekGti({ id: 'microtek-solar-grid-tie-5kw-m12', model: 'Solar Grid Tie 5KW-M12', capacity: '5 kW', phase: 'Single phase', featured: true }),
+  microtekGti({ id: 'microtek-mtk-gti-10kw-d32', model: 'MTK GTI 10KW D32', capacity: '10 kW', phase: 'As per official listing', featured: true }),
+  microtekGti({ id: 'microtek-mtk-gti-15kw-d32', model: 'MTK GTI 15KW D32', capacity: '15 kW', phase: 'As per official listing' }),
+  microtekGti({ id: 'microtek-mtk-gti-20kw-d32', model: 'MTK GTI 20KW D32', capacity: '20 kW', phase: 'As per official listing' }),
+  microtekGti({ id: 'microtek-mtk-gti-30kw-d32', model: 'MTK GTI 30KW D32', capacity: '30 kW', phase: 'As per official listing' }),
+  microtekGti({ id: 'microtek-solar-grid-tie-8-8kw-3ph-m32', model: 'Solar Grid Tie 8.8KW 3-PH-M32', capacity: '8.8 kW', phase: 'Three phase' }),
+  microtekGti({ id: 'microtek-solar-grid-tie-50kw-3ph-m32', model: 'Solar Grid Tie 50KW 3-PH-M32', capacity: '50 kW', phase: 'Three phase', featured: true }),
+  microtekGti({ id: 'microtek-gt-100kw', model: 'GT 100KW', capacity: '100 kW', phase: 'As per official listing' }),
+  microtekGti({ id: 'microtek-gt-250kw', model: 'GT 250KW', capacity: '250 kW', phase: 'As per official listing' }),
 ];
