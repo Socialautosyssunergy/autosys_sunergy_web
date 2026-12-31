@@ -16,10 +16,29 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical: `https://www.autosyssunergy.com/products/${product.id}` },
-    openGraph: { title, description, type: 'website' },
+    openGraph: { title, description, url: `https://www.autosyssunergy.com/products/${product.id}`, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
   };
 }
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+export default async function Layout(
+  { children, params }: { children: React.ReactNode; params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const product = getProductById(id);
+  if (!product) return children;
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.autosyssunergy.com' },
+      { '@type': 'ListItem', position: 2, name: 'Solar Panels, Inverters & Distribution', item: 'https://www.autosyssunergy.com/products' },
+      { '@type': 'ListItem', position: 3, name: product.title, item: `https://www.autosyssunergy.com/products/${product.id}` },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {children}
+    </>
+  );
 }

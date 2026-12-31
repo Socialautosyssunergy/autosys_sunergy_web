@@ -18,10 +18,29 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical: `https://www.autosyssunergy.com/services/${service.id}` },
-    openGraph: { title, description, type: 'website' },
+    openGraph: { title, description, url: `https://www.autosyssunergy.com/services/${service.id}`, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
   };
 }
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+export default async function Layout(
+  { children, params }: { children: React.ReactNode; params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const service = getServiceById(id);
+  if (!service) return children;
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.autosyssunergy.com' },
+      { '@type': 'ListItem', position: 2, name: 'Industrial & Commercial Solar Services', item: 'https://www.autosyssunergy.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: `https://www.autosyssunergy.com/services/${service.id}` },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {children}
+    </>
+  );
 }

@@ -139,7 +139,9 @@ export class SEOOptimizer {
     const baseOrganization = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': 'https://www.autosyssunergy.com/#organization',
       name: 'Autosys Sunergy',
+      legalName: 'Autosys Sunergy Pvt. Ltd.',
       url: this.baseUrl,
       logo: `${this.baseUrl}/Autosys_sunergy_logo_v2.jpg`,
       sameAs: [

@@ -13,12 +13,15 @@ export const metadata: Metadata = {
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  // Same @id as the root-layout LocalBusiness so Google reads one entity,
+  // not two competing organisations for Autosys Sunergy.
+  "@id": "https://www.autosyssunergy.com/#organization",
   name: SITE.legalName,
   url: SITE.url,
   telephone: SITE.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "A-1/C, Pologround Road, Pologround Industrial Area",
+    streetAddress: "A-1/C, Pologround Industrial Area",
     addressLocality: "Indore",
     addressRegion: "Madhya Pradesh",
     postalCode: SITE.postalCode,

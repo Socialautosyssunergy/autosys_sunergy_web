@@ -7,7 +7,7 @@ export const SITE = {
   phoneDisplay: "+91 88188 80540",
   phone: "+918818880540",
   whatsapp: "918818880540",
-  address: "A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015",
+  address: "A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015",
   postalCode: "452015",
   sisterCompany: {
     name: "Autosys Indore",

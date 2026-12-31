@@ -38,8 +38,15 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     name: `${project.client} — ${formatCapacity(project.capacityKw)} on-grid solar`,
     location: { '@type': 'Place', name: project.location },
     ...(project.proofUrl ? { sameAs: project.proofUrl } : {}) };
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.autosyssunergy.com' },
+      { '@type': 'ListItem', position: 2, name: 'Industrial & Commercial Solar Projects', item: 'https://www.autosyssunergy.com/projects' },
+      { '@type': 'ListItem', position: 3, name: `${project.client} ${formatCapacity(project.capacityKw)} Solar Project`, item: `https://www.autosyssunergy.com/projects/${project.slug}` },
+    ] };
   return (<div className="min-h-screen bg-slate-50">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     <Header isScrolled={false} />
     <main className="mx-auto max-w-5xl px-6 pb-20 pt-28">
       <Link href="/projects" className="text-sm font-semibold text-blue-700">← All solar projects</Link>
