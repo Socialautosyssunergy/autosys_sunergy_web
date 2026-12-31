@@ -26,11 +26,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPosts: MetadataRoute.Sitemap = [];
   try {
     const posts = await client.fetch(blogPostsQuery);
-    blogPosts = posts.map((post: BlogPost) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post._updatedAt || post.publishDate || new Date()),
-      changeFrequency: 'monthly' as const, priority: 0.6,
-    }));
+    // Junk/placeholder Sanity posts (e.g. slug "title") stay out of the
+    // sitemap until deleted in Sanity; they must not be submitted to GSC.
+    const junkSlugs = new Set(['title', 'test', 'untitled', 'hello-world']);
+    blogPosts = posts
+      .filter((post: BlogPost) => post.slug && !junkSlugs.has(post.slug.toLowerCase()))
+      .map((post: BlogPost) => ({
+        url: `${baseUrl}/blog/${post.slug}`,
+        lastModified: new Date(post._updatedAt || post.publishDate || new Date()),
+        changeFrequency: 'monthly' as const, priority: 0.6,
+      }));
   } catch { blogPosts = []; }
   const projectPages = allProjects.map((p) => ({
     url: `${baseUrl}/projects/${p.slug}`, lastModified: new Date(),
