@@ -206,7 +206,7 @@ const Footer = () => {
                   whileHover={{ scale: 1.02 }}
                 >
                   <MapPinIcon className="w-3 h-3 flex-shrink-0" />
-                  <span className="text-center truncate">Indore, Madhya Pradesh, India</span>
+                  <span className="text-center">A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015</span>
                 </motion.div>
                 
                 <motion.a
@@ -367,7 +367,7 @@ const Footer = () => {
                   whileHover={{ x: 3 }}
                 >
                   <MapPinIcon className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                  <span>Indore, Madhya Pradesh, India</span>
+                  <span>A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015</span>
                 </motion.div>
                 
                 <motion.a

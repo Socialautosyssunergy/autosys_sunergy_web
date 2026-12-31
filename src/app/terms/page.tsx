@@ -45,7 +45,7 @@ export default function TermsPage() {
             <p className={`text-sm mt-4 ${
               isDay ? 'text-slate-500' : 'text-slate-400'
             }`}>
-              Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015
+              Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015
             </p>
           </div>
         </div>

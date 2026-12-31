@@ -295,7 +295,7 @@ export const generateResendTeamNotificationTemplate = (data: ContactFormData): {
                             <td style="background-color: #1F2937; color: #ffffff; padding: 20px 30px; text-align: center;">
                                 <p style="margin: 0 0 10px 0; font-size: 14px;"><strong>🚀 Next Steps:</strong> Contact customer within 24 hours | Prepare customized solar proposal</p>
                                 <p style="margin: 0; font-size: 14px;"><strong>Autosys Sunergy Solar Solutions</strong></p>
-                                <p style="margin: 5px 0; font-size: 14px;">📍 A-1/C, Pologround Road, Indore, Madhya Pradesh</p>
+                                <p style="margin: 5px 0; font-size: 14px;">📍 A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015</p>
                                 <p style="margin: 5px 0; font-size: 14px;">📞 +91 8818880540 | 📧 sales@autosyssunergy.com</p>
                                 <p style="margin: 10px 0 0 0; font-size: 12px; opacity: 0.8;">This is an automated notification from your website contact form.</p>
                             </td>
@@ -346,7 +346,7 @@ NEXT STEPS:
 💰 Provide detailed quotation
 
 Autosys Sunergy Solar Solutions
-A-1/C, Pologround Road, Indore, MP
+A-1/C, Pologround Industrial Area, Indore, MP 452015
 Phone: +91 8818880540 | Email: sales@autosyssunergy.com
   `;
 
@@ -406,7 +406,7 @@ export const generateResendCustomerReplyTemplate = (data: ContactFormData): { su
                                     <h3 style="margin: 0 0 15px 0; color: #1F2937; font-size: 16px;">📞 Need Immediate Assistance?</h3>
                                     <p style="margin: 5px 0; color: #1F2937;"><strong>Call us directly:</strong> <a href="tel:+918818880540" style="color: #059669; text-decoration: none;">+91 8818880540</a></p>
                                     <p style="margin: 5px 0; color: #1F2937;"><strong>Email:</strong> <a href="mailto:sales@autosyssunergy.com" style="color: #059669; text-decoration: none;">sales@autosyssunergy.com</a></p>
-                                    <p style="margin: 5px 0; color: #1F2937;"><strong>Address:</strong> A-1/C, Pologround Road, Indore, Madhya Pradesh</p>
+                                    <p style="margin: 5px 0; color: #1F2937;"><strong>Address:</strong> A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015</p>
                                 </div>
 
                                 <!-- Benefits Grid -->
@@ -500,7 +500,7 @@ We've successfully received your inquiry and our team is already working on prep
 
 Call us directly: +91 8818880540
 Email: sales@autosyssunergy.com
-Address: A-1/C, Pologround Road, Indore, Madhya Pradesh
+Address: A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015
 
 🏆 WHY CHOOSE AUTOSYS SUNERGY?
 
@@ -521,7 +521,7 @@ Autosys Sunergy Solar Solutions Team
 
 📞 +91 8818880540 | 📧 sales@autosyssunergy.com
 🌐 www.autosyssunergy.com
-📍 A-1/C, Pologround Road, Indore, MP
+📍 A-1/C, Pologround Industrial Area, Indore, MP 452015
 
 Follow us for solar tips and updates on social media!
   `;

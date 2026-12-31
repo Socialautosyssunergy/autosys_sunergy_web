@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     const { _type, slug } = body;
 
     if (_type === 'post' && slug?.current) {
-      const postUrl = `https://autosynsunergy.com/blog/${slug.current}`;
+      const postUrl = `https://www.autosyssunergy.com/blog/${slug.current}`;
       const action = body._deleted ? 'URL_DELETED' : 'URL_UPDATED';
 
       console.log(`Processing ${action} for blog post:`, postUrl);
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
       // Notify Google about the change
       try {
-        const indexingResponse = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'https://autosynsunergy.com'}/api/google-indexing`, {
+        const indexingResponse = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.autosyssunergy.com'}/api/google-indexing`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
 
 // Function to submit sitemap to search engines
 async function submitSitemapToSearchEngines() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://autosynsunergy.com';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.autosyssunergy.com';
   const sitemapUrl = `${siteUrl}/sitemap.xml`;
 
   const searchEngines = [

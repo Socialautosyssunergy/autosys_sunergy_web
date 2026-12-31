@@ -3,7 +3,7 @@ export const companyProfile = {
   tagline: "Industrial & Commercial Solar EPC",
   founded: "2007",
   location: "Indore, Madhya Pradesh, India",
-  address: "A-1/C, Pologround Road, Pologround Industrial Area, Indore, Madhya Pradesh 452015",
+  address: "A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015",
   
   contact: {
     phone: "+91 8818880540",

@@ -1174,9 +1174,9 @@ export default function HomePageClient() {
                     { 
                       icon: <MapPin className="w-5 h-5" />, 
                       title: 'Visit Our Office', 
-                      value: 'A-1/C, Pologround Road, Indore', 
+                      value: 'A-1/C, Pologround Industrial Area, Indore 452015', 
                       desc: 'Pologround Industrial Area, Indore 452015',
-                      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Road+Indore+452015',
+                      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Industrial+Area+Indore+452015',
                       color: 'text-purple-600'
                     }
                   ].map((contact, index) => (

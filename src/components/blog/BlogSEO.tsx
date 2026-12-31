@@ -41,14 +41,14 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       image: post.author.image ? urlFor(post.author.image).width(400).height(400).url() : undefined,
       worksFor: {
         '@type': 'Organization',
-        name: 'AutoSys Sunergy',
+        name: 'Autosys Sunergy Pvt. Ltd.',
         url: 'https://www.autosyssunergy.com',
         description: 'Leading solar energy solutions provider in Madhya Pradesh, India'
       }
     },
     publisher: {
       '@type': 'Organization',
-      name: 'AutoSys Sunergy',
+      name: 'Autosys Sunergy Pvt. Ltd.',
       url: 'https://www.autosyssunergy.com',
       description: 'Premier solar energy installation and consulting company',
       logo: {
@@ -56,13 +56,7 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
         url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
         width: 300,
         height: 150
-      },
-      sameAs: [
-        'https://www.facebook.com/autosynsunergy',
-        'https://www.linkedin.com/company/autosynsunergy',
-        'https://twitter.com/autosynsunergy',
-        'https://www.instagram.com/autosynsunergy'
-      ]
+      }
     },
     datePublished: new Date(post.publishDate).toISOString(),
     dateModified: new Date(post.lastModified || post.publishDate).toISOString(),
@@ -98,30 +92,24 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': 'https://www.autosyssunergy.com/#organization',
-    name: 'AutoSys Sunergy',
+    name: 'Autosys Sunergy Pvt. Ltd.',
     url: 'https://www.autosyssunergy.com',
     logo: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
     description: 'Leading provider of solar energy solutions in Madhya Pradesh, India',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Your Street Address',
+      streetAddress: 'A-1/C, Pologround Industrial Area',
       addressLocality: 'Indore',
       addressRegion: 'Madhya Pradesh',
-      postalCode: 'Your Postal Code',
+      postalCode: '452015',
       addressCountry: 'IN'
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+91-your-phone-number',
+      telephone: '+918818880540',
       contactType: 'Customer Service',
       availableLanguage: ['English', 'Hindi']
-    },
-    sameAs: [
-      'https://www.facebook.com/autosynsunergy',
-      'https://www.linkedin.com/company/autosynsunergy',
-      'https://twitter.com/autosynsunergy',
-      'https://www.instagram.com/autosynsunergy'
-    ]
+    }
   };
 
   // Generate breadcrumb structured data

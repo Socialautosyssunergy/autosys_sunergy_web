@@ -52,9 +52,9 @@ export default function ContactPage() {
     {
       icon: MapPin,
       title: 'Visit Us',
-      value: 'A-1/C, Pologround Road, Indore 452015',
+      value: 'A-1/C, Pologround Industrial Area, Indore 452015',
       desc: 'Pologround Industrial Area — tap for map',
-      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Road+Indore+452015',
+      action: 'https://www.google.com/maps/search/?api=1&query=Autosys+Sunergy+A-1%2FC+Pologround+Industrial+Area+Indore+452015',
       color: isDay ? 'text-purple-600' : 'text-purple-400'
     }
   ];
