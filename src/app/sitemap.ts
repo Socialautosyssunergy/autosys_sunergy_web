@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { client } from '@/lib/sanity';
 import { allServices } from '@/data/services';
 import { allProjects } from '@/data/projects';
+import { allProducts } from '@/data/products';
 
 interface BlogPost { slug: string; _updatedAt?: string; publishDate?: string; }
 const blogPostsQuery = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] { "slug": slug.current, publishDate, _updatedAt } | order(publishDate desc)`;
@@ -35,5 +36,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}/projects/${p.slug}`, lastModified: new Date(),
     changeFrequency: 'monthly' as const, priority: p.featured ? 0.8 : 0.6,
   }));
-  return [...staticPages, ...servicePages, ...projectPages, ...blogPosts];
+  const productPages = allProducts.map((p) => ({
+    url: `${baseUrl}/products/${p.id}`, lastModified: new Date(),
+    changeFrequency: 'monthly' as const, priority: p.isFeatured ? 0.7 : 0.6,
+  }));
+  return [...staticPages, ...servicePages, ...projectPages, ...productPages, ...blogPosts];
 }
