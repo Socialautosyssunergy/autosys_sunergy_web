@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   if (!post) {
     return {
       title: 'Blog Post Not Found | AutoSys Sunergy',
-      description: 'The requested blog post was not found.'
+      description: 'The requested blog post was not found.',
+      robots: { index: false, follow: false },
     };
   }
 

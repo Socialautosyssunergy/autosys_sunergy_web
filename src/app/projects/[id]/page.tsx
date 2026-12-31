@@ -16,11 +16,16 @@ async function find(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const { project } = await find(id);
-  if (!project) return { title: 'Project | Autosys Sunergy' };
+  if (!project) return { title: 'Project Not Found | Autosys Sunergy', robots: { index: false, follow: false } };
+  const title = `${project.client} ${formatCapacity(project.capacityKw)} Solar Project, ${project.city}`;
+  const description = `${formatCapacity(project.capacityKw)} on-grid solar system for ${project.client} (${project.sector}) in ${project.location} by Autosys Sunergy, industrial solar EPC in Madhya Pradesh. Enquiry: +91 8818880540.`;
+  const url = `https://www.autosyssunergy.com/projects/${project.slug}`;
   return {
-    title: `${project.client} ${formatCapacity(project.capacityKw)} Solar Project, ${project.city}`,
-    description: `${formatCapacity(project.capacityKw)} on-grid solar system for ${project.client} (${project.sector}) in ${project.location} by Autosys Sunergy, industrial solar EPC in Madhya Pradesh.`,
-    alternates: { canonical: `https://www.autosyssunergy.com/projects/${project.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    // Without OG here the root layout's homepage OG title/url is inherited.
+    openGraph: { title, description, url, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
   };
 }
 

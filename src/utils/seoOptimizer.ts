@@ -156,7 +156,7 @@ export class SEOOptimizer {
       },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'A-1/C, Pologround Road',
+        streetAddress: 'A-1/C, Pologround Industrial Area',
         addressLocality: 'Indore',
         addressRegion: 'Madhya Pradesh',
         postalCode: '452015',
