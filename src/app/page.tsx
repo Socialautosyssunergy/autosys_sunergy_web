@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import HomePageClient from "@/components/home/HomePageClient";
 import { SITE, whatsappLink } from "@/config/site";
 
@@ -42,6 +43,8 @@ const faqJsonLd = {
 };
 
 export default function HomePage() {
+  // Hero poster is the LCP paint while the 4.9MB hero video loads.
+  preload("/videos/hero-sunergy-team-poster.jpg", { as: "image", fetchPriority: "high" });
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />

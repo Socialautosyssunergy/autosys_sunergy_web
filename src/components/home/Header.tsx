@@ -92,7 +92,8 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                 src="/Autosys_sunergy_logo_v2.jpg" 
                 alt="Autosys Sunergy Logo" 
                 fill={true}
-                priority={true} 
+                priority={true}
+                sizes="48px"
                 imgClassName="object-contain p-0.5"
               />
             </div>

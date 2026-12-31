@@ -69,7 +69,7 @@ export default function ServicesPage() {
   const ServiceCard = ({ service }: { service: Service }) => (
     <article className={`group flex flex-col overflow-hidden rounded-2xl border ${t.card} shadow-sm transition hover:shadow-lg`}>
       <Link href={`/services/${service.id}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
-        <img src={service.image} alt={service.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+        <img src={service.image} alt={service.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
         {(service.imageIsDemo ?? true) && (
           <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">Demo image</span>
         )}

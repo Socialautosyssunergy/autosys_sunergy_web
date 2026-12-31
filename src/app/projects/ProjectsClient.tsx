@@ -42,7 +42,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
           {featured.map(p => (
             <article key={p.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="relative aspect-video bg-slate-900">
-                {p.facilityImage ? <img src={p.facilityImage} alt={`${p.client} facility`} className="h-full w-full object-cover" loading="lazy" /> : p.demoVideo ? <video src={p.demoVideo} poster={p.demoImage} muted loop playsInline preload="metadata" className="h-full w-full object-cover" /> : null}
+                {p.facilityImage ? <img src={p.facilityImage} alt={`${p.client} facility`} className="h-full w-full object-cover" loading="lazy" decoding="async" /> : p.demoVideo ? <video src={p.demoVideo} poster={p.demoImage} muted loop playsInline preload="metadata" className="h-full w-full object-cover" /> : null}
                 <span className="absolute left-3 top-3 rounded bg-black/70 px-2 py-1 text-xs font-bold text-white">{p.facilityImage ? 'CLIENT FACILITY PHOTO' : 'DEMO MEDIA'}</span>
                 <span className="absolute bottom-3 right-3 rounded bg-blue-700 px-2 py-1 text-sm font-bold text-white">{formatCapacity(p.capacityKw)}</span>
               </div>

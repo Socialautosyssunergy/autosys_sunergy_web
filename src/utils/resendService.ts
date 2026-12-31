@@ -556,6 +556,13 @@ export const sendResendTeamNotification = async (
       text: template.text,
     });
 
+    // Resend SDK returns { data, error } and does NOT throw on API errors
+    // (bad key, unverified domain, onboarding@resend.dev recipient limit).
+    // Ignoring .error reported false success and blocked the Zoho fallback.
+    if (emailData.error) {
+      console.error('❌ Resend team notification rejected:', emailData.error);
+      return { success: false, error: emailData.error.message || 'Resend rejected the email', provider: 'resend' };
+    }
     const messageId = emailData.data?.id || 'unknown';
     console.log('✅ Resend team notification sent successfully:', messageId);
     
@@ -610,6 +617,10 @@ export const sendResendCustomerReply = async (
       text: template.text,
     });
 
+    if (emailData.error) {
+      console.error('❌ Resend customer reply rejected:', emailData.error);
+      return { success: false, error: emailData.error.message || 'Resend rejected the email', provider: 'resend' };
+    }
     const messageId = emailData.data?.id || 'unknown';
     console.log(`✅ Resend customer reply sent to ${customerEmail}:`, messageId);
     

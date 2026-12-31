@@ -133,7 +133,7 @@ export default function ContactForm({
         ...formData,
         subject: formData.subject || `${formData.user_type} Solar Inquiry from ${formData.name}`,
         form_type: formType,
-        source: `${formType}_form`,
+        source: formData.source === 'product_enquiry' ? 'product_enquiry' : `${formType}_form`,
         metadata: {
           timestamp: new Date().toISOString(),
           userAgent: navigator.userAgent,
@@ -350,7 +350,17 @@ export default function ContactForm({
             className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-center space-x-2"
           >
             <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
-            <span className="text-sm text-red-700">{error}</span>
+            <span className="text-sm text-red-700 whitespace-pre-line">
+              {error}{' '}
+              <a
+                href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20to%20enquire%20about%20solar%20for%20my%20facility."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline"
+              >
+                WhatsApp +91 88188 80540
+              </a>
+            </span>
           </motion.div>
         )}
       </AnimatePresence>

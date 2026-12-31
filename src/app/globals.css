@@ -3,8 +3,8 @@
 @import "../styles/footer.css";
 @import "../styles/premiumAnimations.css";
 @import "../styles/mobileScalingImproved.css";
-@import "../styles/serviceMobile.css";
-@import "../styles/serviceMobileOptimized.css";
+/* serviceMobile.css + serviceMobileOptimized.css removed from global bundle:
+   their classes are unused after the services redesign (~74KB raw CSS on every page). Files kept in src/styles for reference. */
 @import "../styles/bottomNavigation.css";
 
 /* Mobile Utilities */

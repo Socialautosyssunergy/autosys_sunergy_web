@@ -54,18 +54,19 @@ const Hero: React.FC = () => {
   ];
 
   return (
-    <section className="relative h-screen overflow-hidden hero-section">
-      {/* Full-screen Video Background */}
-      <div className="absolute inset-0">
+    <section className="relative h-[100svh] min-h-[560px] overflow-hidden hero-section">
+      {/* Full-screen Video Background — approved AI hero loop */}
+      <div className="absolute inset-0 bg-slate-900">
         <OptimizedVideo
           src={MEDIA_CONFIG.hero.main}
           fallbackSrc={MEDIA_CONFIG.hero.fallback}
-          poster="/sample_solar_image.jpg"
+          poster={MEDIA_CONFIG.hero.poster}
           autoPlay={true}
           muted={true}
           loop={true}
           playsInline={true}
           preload="metadata"
+          eager={true}
           className="w-full h-full object-cover hero-video"
           style={{
             width: '100%',
@@ -73,18 +74,19 @@ const Hero: React.FC = () => {
             objectFit: 'cover'
           }}
         />
-        
-        <span className="absolute left-3 top-20 z-20 rounded bg-amber-500 px-2 py-1 text-xs font-bold text-white">DEMO MEDIA</span>
-        {/* Blended Gradient Overlay for text visibility */}
+
+        {/* Overlay for headline readability over bright sunrise frames,
+            stronger on mobile where text covers more of the frame */}
         <div className={`absolute inset-0 ${
-          theme === 'day' 
-            ? 'bg-gradient-to-t from-black/70 via-black/30 to-transparent' 
-            : 'bg-gradient-to-t from-black/80 via-black/50 to-black/20'
+          theme === 'day'
+            ? 'bg-gradient-to-t from-black/80 via-black/45 to-black/25'
+            : 'bg-gradient-to-t from-black/85 via-black/55 to-black/35'
         }`}></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35),transparent_65%)]"></div>
       </div>
 
       {/* Hero Content - Add a main content area for mobile */}
-      <div className="absolute inset-0 flex flex-col justify-center items-center z-10 px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 flex flex-col justify-center items-center z-10 px-4 sm:px-6 lg:px-8 pt-20 pb-28 sm:pb-32 lg:pb-40">
         {/* Main Hero Text - Add prominent hero text for mobile */}
         <div className="text-center mb-8 sm:mb-12 lg:mb-16 max-w-4xl">
           <motion.div
@@ -130,7 +132,7 @@ const Hero: React.FC = () => {
                 Industrial Services
               </motion.a>
             </div>
-            <p className="mt-4 text-xs sm:text-sm text-white/85 drop-shadow">
+            <p className="mt-4 text-xs sm:text-sm text-white/95 drop-shadow-md">
               For home rooftop solar and PM Surya Ghar subsidy, visit our sister company{' '}
               <a href="https://www.autosyssolar.com" target="_blank" rel="noopener noreferrer" className="font-semibold underline">Autosys Indore</a>.
             </p>

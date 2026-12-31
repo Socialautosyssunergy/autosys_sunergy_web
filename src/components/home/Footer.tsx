@@ -37,20 +37,17 @@ const Footer = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const controls = useAnimation();
 
-  // Auto-play video with error handling
+  // Background video is below the fold: do not download/play it until
+  // the footer is near the viewport (preload="none" + play on view).
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      const playVideo = async () => {
-        try {
-          await video.play();
-        } catch (error) {
-          console.log('Video autoplay failed:', error);
-        }
-      };
-      playVideo();
+    if (!video) return;
+    if (isInView) {
+      video.play().catch(() => { /* autoplay blocked; gradient bg remains */ });
+    } else {
+      video.pause();
     }
-  }, []);
+  }, [isInView]);
 
   // Animate stats when in view
   useEffect(() => {
@@ -135,10 +132,11 @@ const Footer = () => {
       <div className="absolute inset-0 z-0">
         <video
           ref={videoRef}
-          autoPlay
           muted
           loop
           playsInline
+          preload="none"
+          aria-hidden="true"
           className="w-full h-full object-cover opacity-60"
         >
           <source src={MEDIA_CONFIG.footer.background} type="video/mp4" />
@@ -186,10 +184,11 @@ const Footer = () => {
               <div className="text-center mb-2">
                 <div className="flex justify-center mb-4">
                   <div className="h-24 w-24 relative bg-white rounded-xl p-2 shadow-lg">
-                    <OptimizedImageComponent 
-                      src="/Autosys_sunergy_logo_v2.jpg" 
+                    <OptimizedImageComponent
+                      src="/Autosys_sunergy_logo_v2.jpg"
                       alt={companyProfile.name}
                       fill={true}
+                      sizes="96px"
                       imgClassName="object-contain"
                     />
                   </div>
@@ -348,10 +347,11 @@ const Footer = () => {
             <motion.div variants={itemVariants} className="lg:col-span-1">
               <div className="mb-6">
                 <div className="h-28 w-28 relative bg-white rounded-xl p-2 shadow-lg">
-                  <OptimizedImageComponent 
-                    src="/Autosys_sunergy_logo_v2.jpg" 
+                  <OptimizedImageComponent
+                    src="/Autosys_sunergy_logo_v2.jpg"
                     alt={companyProfile.name}
                     fill={true}
+                    sizes="112px"
                     imgClassName="object-contain"
                   />
                 </div>

@@ -16,7 +16,10 @@ import { MEDIA_CONFIG } from '@/data/mediaConfig';
 // ============================================================================
 import Header from '@/components/home/Header';
 import Hero from '@/components/home/Hero';
-import PageLoader from '@/components/ui/PageLoader';
+// AOS is only used on the homepage (data-aos) — keep its JS/CSS out of
+// every other route instead of loading it in the root layout.
+import 'aos/dist/aos.css';
+const AOSInit = dynamic(() => import('@/components/ui/AOSInit'), { ssr: false });
 import OptimizedImage from '@/components/ui/OptimizedImage';
 import OptimizedVideo from '@/components/ui/OptimizedVideo';
 
@@ -113,7 +116,9 @@ export default function HomePageClient() {
 
   return (
     <>
-      <PageLoader />
+      {/* Artificial ~2s PageLoader splash removed: it covered the hero
+          (LCP) with a fake progress bar on every homepage load. */}
+      <AOSInit />
       <div className={`min-h-screen transition-all duration-500 overflow-x-hidden ${
         isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
       }`}>
@@ -152,7 +157,7 @@ export default function HomePageClient() {
                     alt="DEMO image — industrial rooftop solar (placeholder)"
                     fill={true}
                     className="object-cover"
-                    priority={true}
+                    sizes="(max-width: 768px) 80vw, 480px"
                     useSupabase={true}
                   />
                   
@@ -448,7 +453,6 @@ export default function HomePageClient() {
                         fill={true}
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        priority={index < 2}
                         useSupabase={true}
                       />
                     )}

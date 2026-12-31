@@ -342,6 +342,8 @@ export default function ProductDetailPage() {
                             : product.title
                         }
                         loading={index === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : 'auto'}
+                        decoding="async"
                         className="h-full w-full object-contain p-5 sm:p-8"
                       />
                     </div>
@@ -424,7 +426,7 @@ export default function ProductDetailPage() {
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt="" loading="lazy" className="h-full w-full object-contain p-1.5" />
+                      <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain p-1.5" />
                     </button>
                   ))}
                 </div>
@@ -714,6 +716,7 @@ export default function ProductDetailPage() {
                         src={related.image}
                         alt={related.title}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04]"
                       />
                     ) : (

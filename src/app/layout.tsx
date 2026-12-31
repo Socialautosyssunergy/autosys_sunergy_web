@@ -3,8 +3,7 @@ import { Suspense } from 'react';
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import AIAvatar from "@/components/ai/AIAvatar";
-import AOSInit from "@/components/ui/AOSInit";
+import LazyAIAvatar from "@/components/ai/LazyAIAvatar";
 import BottomNavigation from "@/components/ui/BottomNavigation";
 import ViewportManager from "@/components/ui/ViewportManager";
 import WebVitals from "@/components/ui/WebVitals";
@@ -18,7 +17,6 @@ import {
   enhanceMetadataWithMidgrow
 } from "@/utils/midgrowSEO";
 import "./globals.css";
-import "aos/dist/aos.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +30,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: 'swap',
+  // Mono is only used for code snippets; do not preload it on every page.
+  preload: false,
   fallback: ['monospace'],
 });
 
@@ -114,10 +114,9 @@ export default function RootLayout({
           }}
         />
 
-        {/* Preconnect to external domains for better performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
+        {/* next/font self-hosts Geist, so fonts.googleapis/gstatic
+            preconnects were unused connections on every page. */}
+
         {/* Critical CSS for above-the-fold content */}
         <style dangerouslySetInnerHTML={{
           __html: `
@@ -181,9 +180,8 @@ export default function RootLayout({
         <ViewportManager />
         <WebVitals />
         <ThemeProvider>
-          <AOSInit />
           {children}
-          <AIAvatar />
+          <LazyAIAvatar />
           <BottomNavigation />
         </ThemeProvider>
 

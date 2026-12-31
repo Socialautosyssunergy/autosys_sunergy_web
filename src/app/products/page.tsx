@@ -292,6 +292,7 @@ export default function ProductsPage() {
           src={product.image}
           alt={product.title}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04] sm:p-6"
         />
         {badges(product)}
@@ -317,6 +318,7 @@ export default function ProductsPage() {
           src={product.image}
           alt={product.title}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04]"
         />
         {badges(product)}
