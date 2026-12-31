@@ -1,3 +1,11 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.' };
+// Per-page canonical + OG: without these the root layout's homepage
+// canonical/OG url is inherited, which tells Google this page is a
+// duplicate of the homepage and suppresses its indexing.
+export const metadata: Metadata = {
+  title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore',
+  description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.',
+  alternates: { canonical: 'https://www.autosyssunergy.com/about' },
+  openGraph: { title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', url: 'https://www.autosyssunergy.com/about', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+};
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }

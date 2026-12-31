@@ -1,3 +1,11 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.' };
+// Per-page canonical + OG: without these the root layout's homepage
+// canonical/OG url is inherited, which tells Google this page is a
+// duplicate of the homepage and suppresses its indexing.
+export const metadata: Metadata = {
+  title: 'Why Businesses Choose Autosys Sunergy',
+  description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.',
+  alternates: { canonical: 'https://www.autosyssunergy.com/unique' },
+  openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+};
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }
