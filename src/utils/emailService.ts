@@ -513,10 +513,10 @@ export const generateCustomerReplyTemplate = (data: ContactFormData): EmailTempl
                 </div>
 
                 <p style="text-align: center; color: #6B7280; font-size: 14px; margin-top: 20px;">
-                    Follow us for solar tips and updates:<br>
-                    <a href="#" style="color: #3B82F6; margin: 0 10px;">Facebook</a> |
-                    <a href="#" style="color: #3B82F6; margin: 0 10px;">Instagram</a> |
-                    <a href="#" style="color: #3B82F6; margin: 0 10px;">LinkedIn</a>
+                    Industrial solar guides and project updates:<br>
+                    <a href="https://www.autosyssunergy.com/blog" style="color: #3B82F6; margin: 0 10px;">Blog</a> |
+                    <a href="https://www.autosyssunergy.com/projects" style="color: #3B82F6; margin: 0 10px;">Projects</a> |
+                    <a href="https://wa.me/918818880540" style="color: #3B82F6; margin: 0 10px;">WhatsApp +91 88188 80540</a>
                 </p>
             </div>
             

@@ -160,19 +160,18 @@ const nextConfig: NextConfig = {
         destination: '/services',
         permanent: true,
       },
-    ];
-  },
-
-  // Rewrites for clean URLs
-  async rewrites() {
-    return [
+      // Former rewrites served /services and /products content under
+      // unlimited city/state URLs (duplicate/doorway risk, crawl waste).
+      // Permanent redirects keep any existing link equity, no traffic loss.
       {
         source: '/solar-installation-:city',
-        destination: '/services?city=:city&type=installation',
+        destination: '/services',
+        permanent: true,
       },
       {
         source: '/solar-panels-:state',
-        destination: '/products?state=:state',
+        destination: '/products',
+        permanent: true,
       },
     ];
   },
