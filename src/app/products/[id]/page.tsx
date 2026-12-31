@@ -1,1576 +1,792 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeClasses, getThemeHover, TRANSITION_CLASSES } from '@/utils/themeUtils';
-import { Product } from '@/data/products/types';
-import { 
-  ArrowLeft,
-  Home, 
-  Building2, 
-  Factory, 
-  Wrench, 
-  Shield, 
-  Zap,
-  Star,
-  CheckCircle,
-  Clock,
-  Award,
-  TrendingUp,
-  Users,
-  Phone,
-  Calendar,
-  Download,
-  Share2,
-  Heart,
-  MapPin,
-  ChevronRight,
-  PlayCircle,
-  FileText,
-  Calculator,
-  Lightbulb,
-  BarChart3,
-  Target,
-  ThumbsUp,
-  ArrowRight,
-  ShoppingCart,
-  Package,
+
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useParams, notFound } from 'next/navigation';
+import {
   BadgeCheck,
-  Play,
-  FileDown,
-  ExternalLink,
-  Youtube,
-  Monitor,
-  Smartphone
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  FileText,
+  MessageCircle,
+  Package,
+  ShieldCheck,
 } from 'lucide-react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
+import { useTheme } from '@/contexts/ThemeContext';
+import type { Product } from '@/data/products/types';
 import { getProductDetailWithFallback, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
-import { notFound } from 'next/navigation';
+
+/**
+ * Product detail — authorised-distributor trading supply.
+ *
+ * Mobile-first: swipe gallery, scannable spec chips, price on request with
+ * rate & stock confirmed on enquiry, and a sticky WhatsApp / enquiry bar on
+ * mobile. Catalogue, detail and enquiry all stay on this site (no brand
+ * redirect); the official source appears only as a small credit link.
+ * Nothing is invented: no ratings, stock levels or prices beyond the data.
+ */
+
+const CATEGORY_LABELS: Record<string, string> = {
+  'solar-panels': 'Solar Panels',
+  inverters: 'Inverters',
+  mounting: 'GI Structure',
+  batteries: 'Batteries',
+  accessories: 'Accessories',
+  monitoring: 'Monitoring',
+};
+
+/** Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled). */
+const whatsappHref = (productTitle: string) =>
+  `https://wa.me/918818880540?text=${encodeURIComponent(
+    `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${productTitle}\nQuantity: \nCity: \nI am a: Dealer / Installer / EPC company`
+  )}`;
+
+const PLACEHOLDER_RE =
+  /^(confirm(ed)? on enquiry|to be (confirmed|uploaded|added|announced)|tbd|n\/?a|placeholder|lorem ipsum.*|—|-)$/i;
+
+/** True only for present, non-placeholder text. */
+function isRealText(value?: string | null): value is string {
+  return !!value && value.trim().length > 0 && !PLACEHOLDER_RE.test(value.trim());
+}
+
+function uniqueReal(values?: (string | undefined | null)[]): string[] {
+  const seen = new Set<string>();
+  return (values ?? []).filter((value): value is string => {
+    if (!isRealText(value)) return false;
+    const key = value.trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 export default function ProductDetailPage() {
   const params = useParams();
-  const router = useRouter();
+  const { isDay } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('overview');
-  const [selectedImage, setSelectedImage] = useState(0);
-  const [isLiked, setIsLiked] = useState(false);
-  const [quantity, setQuantity] = useState(1);
-  const [showImageModal, setShowImageModal] = useState(false);
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
-  
-  const { theme, isDay, isNight } = useTheme();
-  const themeClasses = getThemeClasses(theme);
-  const hoverEffects = getThemeHover(theme);
+  const [activeImage, setActiveImage] = useState(0);
+  const galleryRef = useRef<HTMLDivElement>(null);
 
-  const productId = params?.id as string;
+  const productId = params?.id as string | undefined;
 
   useEffect(() => {
-    const fetchProductData = async () => {
-      try {
-        setIsLoading(true);
-        // Sanity first, static catalogue as fallback (see sanityCatalog.ts).
-        const detail = await getProductDetailWithFallback(productId);
-
-        if (!detail) {
-          notFound();
-          return;
-        }
-
-        setProduct(detail.product);
-        setRelatedProducts(detail.related);
-      } catch (error) {
-        console.error('Error fetching product:', error);
-        notFound();
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    if (productId) {
-      fetchProductData();
-    }
-  }, [productId]);
-
-  // Helper to extract YouTube video ID from URL
-  const getYouTubeVideoId = (url: string): string | null => {
-    if (!url) return null;
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : null;
-  };
-
-  // Helper to shorten long warranty strings for compact display (e.g. "25-Year Performance Warranty" -> "25-Year")
-  const shortenWarranty = (w?: string) => {
-    if (!w) return 'N/A';
-    const t = w.trim();
-    if (!t) return 'N/A';
-    const tokens = t.split(/\s+/);
-    // if first token contains digits or a hyphen (e.g. "25-Year" or "25"), prefer it
-    if (/\d/.test(tokens[0]) || tokens[0].includes('-')) return tokens[0];
-    // otherwise, return first two tokens to keep it short but meaningful
-    return tokens.slice(0, 2).join(' ');
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 800);
-    
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const onScroll = () => setIsScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (!productId) {
+      notFound();
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      let detail: Awaited<ReturnType<typeof getProductDetailWithFallback>> = null;
+      try {
+        // Sanity first, static catalogue as fallback (see sanityCatalog.ts).
+        detail = await getProductDetailWithFallback(productId);
+      } catch (error) {
+        console.error('Error fetching product:', error);
+      }
+      if (cancelled) return;
+      if (!detail) {
+        notFound();
+        return;
+      }
+      setProduct(detail.product);
+      setRelatedProducts(detail.related);
+      setActiveImage(0);
+      setIsLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [productId]);
+
+  /* ---- theme helpers (matched to the catalogue page) ---- */
+  const page = isDay ? 'bg-slate-50 text-slate-900' : 'bg-slate-950 text-slate-100';
+  const muted = isDay ? 'text-slate-600' : 'text-slate-400';
+  const card = isDay
+    ? 'bg-white border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
+    : 'bg-slate-900 border-slate-800';
+  const cardHover = isDay
+    ? 'hover:shadow-[0_12px_32px_-12px_rgba(15,23,42,0.22)] hover:border-blue-300'
+    : 'hover:border-blue-500/60 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.35)]';
+  const imageWell = isDay
+    ? 'bg-gradient-to-b from-slate-50 to-slate-100'
+    : 'bg-gradient-to-b from-slate-800/80 to-slate-900';
+  const chip = isDay ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300';
+  const divider = isDay ? 'border-slate-100' : 'border-slate-800';
+  const outlineButton = isDay
+    ? 'border border-slate-300 text-slate-800 hover:border-blue-600 hover:text-blue-700'
+    : 'border border-slate-700 text-slate-100 hover:border-blue-400 hover:text-blue-300';
+
+  if (isLoading || !product) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-        <div className="text-center">
-          <div className="relative">
-            <div className="w-16 h-16 border-3 border-blue-200 border-t-blue-500 rounded-full animate-spin mx-auto mb-4"></div>
-          </div>
-          <div className="text-white text-lg font-semibold mb-2">Loading Product Details</div>
-          <div className="text-blue-300 text-sm">Preparing Information...</div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!product) {
-    return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-        <div className="text-center">
-          <div className="text-white text-lg font-semibold mb-2">Product Not Found</div>
-          <div className="text-blue-300 text-sm">The requested product could not be found.</div>
-        </div>
-      </div>
-    );
-  }
-
-  // Dealer / bulk rate-and-stock enquiry on WhatsApp (prefilled).
-  const whatsappHref = (qty?: number) =>
-    `https://wa.me/918818880540?text=${encodeURIComponent(
-      `Hello Autosys Sunergy, I want a bulk/dealer rate and stock quote.\nProduct: ${product.title}\nQuantity: ${qty ?? ''}\nCity: \nI am a: Dealer / Installer / EPC company`
-    )}`;
-
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: Home },
-    { id: 'specifications', label: 'Specifications', icon: Star },
-    { id: 'media', label: 'Media', icon: Play },
-    { id: 'documents', label: 'Documents', icon: FileText },
-    { id: 'applications', label: 'Applications', icon: Target },
-    { id: 'quote', label: 'Bulk Enquiry', icon: Calculator }
-  ];
-
-  return (
-    <div className="relative min-h-screen">
-      {/* Background */}
-      <div className="fixed inset-0 z-0">
-        <div className={`absolute inset-0 transition-all duration-1000 ${
-          isDay 
-            ? 'bg-gradient-to-br from-blue-50 via-blue-50 to-white' 
-            : 'bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800'
-        }`} />
-      </div>
-
-      <div className="relative z-10">
-        <Header isScrolled={isScrolled} />
-        
-        {/* Breadcrumb */}
-        <section className="pt-20 pb-6 sm:pb-8 md:pb-12 lg:pb-16">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="flex items-center gap-2 text-xs md:text-sm">
-              <Link href="/" className={`${isDay ? 'text-slate-600 hover:text-blue-600' : 'text-slate-400 hover:text-blue-400'} transition-colors`}>
-                Home
-              </Link>
-              <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
-              <Link href="/products" className={`${isDay ? 'text-slate-600 hover:text-amber-600' : 'text-slate-400 hover:text-blue-400'} transition-colors`}>
-                Trading Products
-              </Link>
-              <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
-              <span className={`${isDay ? 'text-amber-600' : 'text-blue-400'} font-medium`}>
-                {product.title}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Hero Section */}
-        <section className="pb-4 sm:pb-6 md:pb-12 lg:pb-16">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="grid lg:grid-cols-2 gap-4 md:gap-8 lg:gap-12">
-              
-              {/* Image Gallery */}
-              <div className="flex flex-col h-full">
-                {/* Main Image */}
-                <div className="relative aspect-video rounded-lg md:rounded-2xl overflow-hidden flex-shrink-0">
-                  <img 
-                    src={product.images?.[selectedImage] || ''} 
-                    alt={product.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className={`absolute inset-0 ${
-                    isDay 
-                      ? 'bg-gradient-to-t from-amber-500/20 to-transparent' 
-                      : 'bg-gradient-to-t from-blue-500/20 to-transparent'
-                  }`}></div>
-                  
-                  {(product.imageIsDemo ?? true) && (
-                    <span className="absolute bottom-2 left-2 md:bottom-4 md:left-4 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] md:text-xs font-medium">
-                      Demo media — representative image
-                    </span>
-                  )}
-                </div>
-                
-                {/* Small source credit only — catalogue, detail and enquiry stay on this site */}
-                <p className={`mt-1.5 text-[10px] md:text-xs ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                  {product.imageCredit || ((product.imageIsDemo ?? true) ? 'Demo image — representative only' : `Image: ${product.brand} (official)`)}
-                  {product.technicalDocs?.datasheet && (
-                    <>
-                      {' · '}
-                      <a href={product.technicalDocs.datasheet} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                        Source: {product.brand} official datasheet/listing
-                      </a>
-                    </>
-                  )}
-                </p>
-
-                {/* Thumbnail Gallery - Compact Design */}
-                <div className="mt-2 sm:mt-3 md:mt-4 flex-1 flex flex-col justify-start">
-                  <div className="grid grid-cols-3 gap-1 sm:gap-1.5 md:gap-2 max-w-sm">
-                    {(() => {
-                      const displayItems = [];
-                      const maxVisible = 3;
-                      
-                      // First item: always first image
-                      displayItems.push(
-                        <button
-                          key={0}
-                          onClick={() => setSelectedImage(0)}
-                          className={`aspect-video rounded-sm sm:rounded md:rounded-lg overflow-hidden border-2 transition-all ${
-                            selectedImage === 0
-                              ? isDay ? 'border-amber-500' : 'border-blue-500'
-                              : 'border-transparent'
-                          }`}
-                        >
-                          <img 
-                            src={product.images?.[0] || ''} 
-                            alt={`${product.title} 1`}
-                            className="w-full h-full object-cover"
-                          />
-                        </button>  
-                      );
-                      
-                      // Second item: video if available, otherwise second image
-                      if (product.media?.youtubeVideoUrl) {
-                        const videoId = getYouTubeVideoId(product.media.youtubeVideoUrl);
-                        displayItems.push(
-                          <button
-                            key="video"
-                            onClick={() => {
-                              // Set to video preview mode or handle video click
-                              const videoModal = document.createElement('div');
-                              videoModal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-2';
-                              videoModal.innerHTML = `
-                                <div class="relative w-full max-w-4xl">
-                                  <iframe 
-                                    width="100%" 
-                                    height="250" 
-                                    src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
-                                    frameborder="0" 
-                                    allowfullscreen
-                                    class="rounded-lg sm:h-80 md:h-96"
-                                    style="height: 250px; min-height: 250px;"
-                                  ></iframe>
-                                  <button 
-                                    onclick="this.parentElement.parentElement.remove()" 
-                                    class="absolute -top-8 right-0 text-white text-2xl hover:text-red-500 p-2"
-                                    style="right: -8px; top: -40px;"
-                                  >×</button>
-                                </div>
-                              `;
-                              document.body.appendChild(videoModal);
-                              videoModal.addEventListener('click', (e) => {
-                                if (e.target === videoModal) videoModal.remove();
-                              });
-                            }}
-                            className={`relative aspect-video rounded-sm sm:rounded md:rounded-lg overflow-hidden border-2 transition-all ${
-                              'border-transparent hover:border-red-500'
-                            }`}
-                          >
-                            <img 
-                              src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
-                              alt="Product Video"
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
-                              <Play className="w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 text-white" />
-                            </div>
-                          </button>
-                        );
-                      } else if (product.images && product.images.length > 1) {
-                        displayItems.push(
-                          <button
-                            key={1}
-                            onClick={() => setSelectedImage(1)}
-                            className={`aspect-video rounded-sm sm:rounded md:rounded-lg overflow-hidden border-2 transition-all ${
-                              selectedImage === 1
-                                ? isDay ? 'border-amber-500' : 'border-blue-500'
-                                : 'border-transparent'
-                            }`}
-                          >
-                            <img 
-                              src={product.images[1] || ''} 
-                              alt={`${product.title} 2`}
-                              className="w-full h-full object-cover"
-                            />
-                          </button>
-                        );
-                      }
-                      
-                      // Third item: third image or "more" indicator
-                      if (product.images && product.images.length > maxVisible) {
-                        displayItems.push(
-                          <button
-                            key="more"
-                            onClick={() => setShowImageModal(true)}
-                            className={`relative aspect-video rounded-sm sm:rounded md:rounded-lg overflow-hidden border-2 transition-all border-transparent hover:border-blue-500`}
-                          >
-                            <img 
-                              src={product.images[2] || ''} 
-                              alt={`${product.title} 3`}
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50">
-                              <div className="text-center text-white">
-                                <div className="text-sm sm:text-lg font-bold">+{product.images.length - maxVisible}</div>
-                                <div className="text-[10px] sm:text-xs">more</div>
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      } else if (product.images && product.images.length > 2) {
-                        displayItems.push(
-                          <button
-                            key={2}
-                            onClick={() => setSelectedImage(2)}
-                            className={`aspect-video rounded-sm sm:rounded md:rounded-lg overflow-hidden border-2 transition-all ${
-                              selectedImage === 2
-                                ? isDay ? 'border-amber-500' : 'border-blue-500'
-                                : 'border-transparent'
-                            }`}
-                          >
-                            <img 
-                              src={product.images[2] || ''} 
-                              alt={`${product.title} 3`}
-                              className="w-full h-full object-cover"
-                            />
-                          </button>
-                        );
-                      }
-                      
-                      return displayItems;
-                    })()}
-                  </div>
-                </div>
-              </div>
-
-              {/* Product Info - Balanced Height */}
-              <div className="flex flex-col h-full">
-                <div className="flex-1 space-y-1.5 md:space-y-2.5">
-                  <div>
-                    <div className="flex items-center gap-2 mb-1 md:mb-2">
-                      <div className={`p-1.5 md:p-2.5 rounded md:rounded-lg ${
-                        isDay ? 'bg-amber-100' : 'bg-blue-900/50'
-                      }`}>
-                        <Zap className={`w-4 h-4 md:w-6 md:h-6 ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h1 className={`text-sm md:text-xl lg:text-2xl font-bold leading-tight ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          {product.title.replace(/\s*(POPULAR|FEATURED|NEW|HOT|SALE)\s*/gi, '').trim()}
-                        </h1>
-                        <p className={`text-xs md:text-base ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`}>
-                          {product.brand}{product.model ? ` · ${product.model}` : ''} · Authorised distributor · Bulk / dealer supply · {product.price}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className={`text-xs md:text-sm leading-tight ${
-                      isDay ? 'text-slate-600' : 'text-slate-300'
-                    } line-clamp-2`}>
-                      {product.shortDesc || product.description}
-                    </p>
-                  </div>
-
-                  {/* Price / stock - confirmed on enquiry */}
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs md:text-sm font-medium text-slate-500">
-                      {product.price} — bulk / dealer enquiry
-                    </span>
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <button
-                        onClick={() => setIsLiked(!isLiked)}
-                        className={`p-1 md:p-1.5 rounded transition-all ${
-                          isLiked
-                            ? 'bg-red-500 text-white'
-                            : isDay ? 'bg-white/50 text-slate-600 hover:bg-red-50' : 'bg-white/10 text-slate-300 hover:bg-red-900/20'
-                        }`}
-                      >
-                        <Heart className={`w-3 h-3 md:w-4 md:h-4 ${isLiked ? 'fill-current' : ''}`} />
-                      </button>
-                      <button className={`p-1 md:p-1.5 rounded transition-all ${
-                        isDay ? 'bg-white/50 text-slate-600 hover:bg-slate-100' : 'bg-white/10 text-slate-300 hover:bg-white/20'
-                      }`}>
-                        <Share2 className="w-3 h-3 md:w-4 md:h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Key Specs Grid - Balanced */}
-                  <div className="grid grid-cols-4 gap-1 md:gap-2">
-                    {[
-    { label: 'Capacity', value: product.capacity || 'N/A', icon: TrendingUp },
-    { label: 'Efficiency', value: product.efficiency || 'N/A', icon: Zap },
-    { label: 'Warranty', value: product.warranty, icon: Shield },
-    { label: 'Availability', value: 'On enquiry', icon: Clock }
-                    ].map((spec, index) => (
-                      <div key={index} className={`p-0.5 md:p-2 rounded md:rounded-lg border ${
-                        isDay 
-                          ? 'bg-white/50 border-amber-200' 
-                          : 'bg-white/5 border-white/20'
-                      }`}>
-                        <div className="flex flex-col items-center text-center gap-0.5 md:gap-1">
-                          <spec.icon className={`w-2 h-2 md:w-4 md:h-4 ${
-                            isDay ? 'text-amber-600' : 'text-blue-400'
-                          }`} />
-                          <div className="mt-0.5">
-                            <div className={`text-[8px] md:text-[10px] ${
-                              isDay ? 'text-slate-500' : 'text-slate-400'
-                            }`}>
-                              {spec.label}
-                            </div>
-                            <div className={`text-[8px] md:text-xs font-semibold leading-tight ${
-                              isDay ? 'text-slate-800' : 'text-white'
-                            }`}>
-            {spec.label === 'Warranty' ? shortenWarranty(spec.value as string) : spec.value}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Downloadable Documents - Balanced */}
-                  {product.technicalDocs && (product.technicalDocs.datasheet || product.technicalDocs.manual) && (
-                    <div className={`p-1 md:p-2 rounded md:rounded-lg border ${
-                      isDay 
-                        ? 'bg-white/55 border-amber-200' 
-                        : 'bg-white/5 border-white/20'
-                    }`}>
-                      <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
-                        <FileText className={`w-2.5 h-2.5 md:w-4 md:h-4 ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`} />
-                        <div className={`text-[8px] md:text-sm font-semibold ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          Documents
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-4 gap-0.5 md:gap-1.5">
-                        {product.technicalDocs.datasheet && (
-                          <a
-                            href={product.technicalDocs.datasheet}
-                            
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`flex flex-col items-center gap-0.5 md:gap-1 p-1 md:p-2 rounded border transition-all hover:scale-[1.02] ${
-                              isDay 
-                                ? 'bg-white/40 border-amber-300 hover:bg-amber-50 hover:border-amber-400' 
-                                : 'bg-white/5 border-white/30 hover:bg-white/10 hover:border-blue-400'
-                            }`}
-                          >
-                            <Download className={`w-2 h-2 md:w-4 md:h-4 flex-shrink-0 ${
-                              isDay ? 'text-amber-600' : 'text-blue-400'
-                            }`} />
-                            <span className={`text-[7px] md:text-[10px] font-medium text-center leading-tight ${
-                              isDay ? 'text-slate-700' : 'text-slate-300'
-                            }`}>
-                              Datasheet
-                            </span>
-                          </a>
-                        )}
-                        {product.technicalDocs.manual && (
-                          <a
-                            href={product.technicalDocs.manual}
-                            
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`flex flex-col items-center gap-0.5 md:gap-1 p-1 md:p-2 rounded border transition-all hover:scale-[1.02] ${
-                              isDay 
-                                ? 'bg-white/40 border-amber-300 hover:bg-amber-50 hover:border-amber-400' 
-                                : 'bg-white/5 border-white/30 hover:bg-white/10 hover:border-blue-400'
-                            }`}
-                          >
-                            <Download className={`w-2 h-2 md:w-4 md:h-4 flex-shrink-0 ${
-                              isDay ? 'text-amber-600' : 'text-blue-400'
-                            }`} />
-                            <span className={`text-[7px] md:text-[10px] font-medium text-center leading-tight ${
-                              isDay ? 'text-slate-700' : 'text-slate-300'
-                            }`}>
-                              Manual
-                            </span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Stock Status & Quote Request - Balanced */}
-                <div className={`mt-1 md:mt-2 p-1 md:p-3 rounded md:rounded-lg border ${
-                  isDay 
-                    ? 'bg-white/55 border-amber-200' 
-                    : 'bg-white/5 border-white/20'
-                }`}>
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-1 md:gap-3">
-                    {/* Stock Status - confirmed on enquiry, not published */}
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <Package className="w-2.5 h-2.5 md:w-6 md:h-6 text-blue-500" />
-                      <div className="min-w-0">
-                        <div className={`text-[8px] md:text-base font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                          Rate &amp; stock on enquiry
-                        </div>
-                        <div className={`text-[7px] md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                          For dealers, installers &amp; EPC companies
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Quote Request */}
-                    <div className="flex items-center gap-1 md:gap-3 w-full md:w-auto">
-                      <div className="flex-1 md:flex-none min-w-0">
-                        <div className={`text-[8px] md:text-base font-bold ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`}>
-                          Bulk / Dealer Enquiry
-                        </div>
-                        <div className={`text-[7px] md:text-sm ${
-                          isDay ? 'text-slate-500' : 'text-slate-400'
-                        }`}>
-                          Share quantity &amp; city for rate / stock
-                        </div>
-                      </div>
-                      <div className="flex gap-1 md:gap-3">
-                        <a href={product.dealerCtaLink || whatsappHref()} target="_blank" rel="noopener noreferrer" className="px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center bg-green-600 text-white hover:bg-green-700">
-                          {product.dealerCtaText || 'WhatsApp Rate / Stock'}
-                        </a>
-                        <Link href={`/contact?product=${encodeURIComponent(product.title)}`} className={`px-2 md:px-6 py-1 md:py-3 rounded md:rounded-lg text-[8px] md:text-sm font-semibold transition-all duration-300 text-center ${
-                          isDay
-                            ? 'bg-amber-500 text-white hover:bg-amber-600'
-                            : 'bg-blue-500 text-white hover:bg-blue-600'
-                        }`}>
-                          Enquiry Form
-                        </Link>
-                        <a href="tel:+918818880540" className={`px-1.5 md:px-4 py-1 md:py-3 rounded md:rounded-lg font-semibold border transition-all duration-300 flex items-center justify-center ${
-                          isDay 
-                            ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white' 
-                            : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
-                        }`}>
-                          <Phone className="w-2.5 h-2.5 md:w-5 md:h-5" />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Product video file from Sanity — YouTube links already show as a
-            thumbnail above, so only direct video files render here. */}
-        {product.videoUrl && !getYouTubeEmbedUrl(product.videoUrl) && (
-          <section className="pb-4 md:pb-8">
-            <div className="max-w-4xl mx-auto px-6">
-              <div className="relative aspect-video rounded-lg md:rounded-2xl overflow-hidden shadow-xl bg-black">
-                <video
-                  src={product.videoUrl}
-                  poster={product.image}
-                  className="w-full h-full object-cover"
-                  controls
-                  playsInline
-                  preload="metadata"
-                />
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Tab Navigation */}
-        <section className="sticky top-16 z-40 py-1 md:py-4">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className={`p-1 md:p-2 rounded-lg md:rounded-2xl backdrop-blur-sm border ${
-              isDay 
-                ? 'bg-white/80 border-amber-200' 
-                : 'bg-white/10 border-white/20'
-            }`}>
-              <div className="flex overflow-x-auto scrollbar-hide">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center gap-1 md:gap-2 px-2 md:px-6 py-1.5 md:py-3 rounded md:rounded-xl text-[10px] md:text-base font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 ${
-                      activeTab === tab.id
-                        ? isDay
-                          ? 'bg-amber-500 text-white'
-                          : 'bg-blue-500 text-white'
-                        : isDay
-                          ? 'text-slate-600 hover:bg-amber-100'
-                          : 'text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    <tab.icon className="w-3 h-3 md:w-5 md:h-5" />
-                    <span className="hidden sm:inline md:inline">{tab.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Tab Content */}
-        <section className="py-4 md:py-8 lg:py-12">
-          <div className="max-w-7xl mx-auto px-6">
-            
-            {/* Overview Tab */}
-            {activeTab === 'overview' && (
-              <div className="space-y-4 md:space-y-8 lg:space-y-12">
-                <div>
-                  <h2 className={`text-sm md:text-xl lg:text-2xl font-bold mb-2 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Product Overview
-                  </h2>
-                  <p className={`text-xs md:text-base lg:text-lg leading-tight md:leading-relaxed ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    {product.description}
-                  </p>
-                </div>
-
-                {/* Features */}
-                <div>
-                  <h3 className={`text-sm md:text-lg lg:text-xl font-bold mb-2 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Key Features
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-2 md:gap-4">
-                    {product.features?.map((feature, index) => (
-                      <div key={index} className="flex items-center gap-2 md:gap-3">
-                        <CheckCircle className={`w-3 h-3 md:w-5 md:h-5 flex-shrink-0 ${
-                          isDay ? 'text-green-600' : 'text-green-400'
-                        }`} />
-                        <span className={`text-xs md:text-base ${
-                          isDay ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                          {feature}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Certifications */}
-                <div>
-                  <h3 className={`text-sm md:text-lg lg:text-xl font-bold mb-2 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Certifications & Standards
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
-                    {product.certifications?.map((cert, index) => (
-                      <div key={index} className={`p-2 md:p-4 rounded md:rounded-xl backdrop-blur-sm border ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200' 
-                          : 'bg-white/10 border-white/20'
-                      }`}>
-                        <div className="flex flex-col md:flex-row items-center gap-1 md:gap-3">
-                          <BadgeCheck className={`w-4 h-4 md:w-6 md:h-6 ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-base font-medium text-center md:text-left ${
-                            isDay ? 'text-slate-700' : 'text-slate-300'
-                          }`}>
-                            {cert}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Specifications Tab */}
-            {activeTab === 'specifications' && (
-              <div className="space-y-4 md:space-y-8">
-                <h2 className={`text-sm md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Technical Specifications
-                </h2>
-                <div className={`p-3 md:p-6 rounded md:rounded-xl backdrop-blur-sm border ${
-                  isDay 
-                    ? 'bg-white/60 border-amber-200' 
-                    : 'bg-white/10 border-white/20'
-                }`}>
-                  <div className="grid md:grid-cols-2 gap-3 md:gap-6">
-                    {product.specifications && Object.entries(product.specifications).map(([key, value], index) => (
-                      <div key={index} className="flex justify-between py-1.5 md:py-3 border-b border-gray-200/20 last:border-b-0">
-                        <span className={`text-xs md:text-base font-medium ${
-                          isDay ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                          {key}
-                        </span>
-                        <span className={`text-xs md:text-base ${
-                          isDay ? 'text-slate-600' : 'text-slate-400'
-                        }`}>
-                          {value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Media Tab */}
-            {activeTab === 'media' && (
-              <div className="space-y-6 md:space-y-8">
-                <h2 className={`text-lg md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Product Media
-                </h2>
-                <p className={`text-xs md:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                  Demo media — representative images/video. Confirm the exact item, rate and stock on your enquiry.
-                </p>
-                
-                {/* YouTube Video Section */}
-                {product.media?.youtubeVideoUrl && (
-                  <div className="space-y-4">
-                    <h3 className={`text-base md:text-lg font-semibold ${
-                      isDay ? 'text-slate-800' : 'text-white'
-                    }`}>
-                      Product Video
-                    </h3>
-                    
-                    {/* Mobile View - Responsive Video */}
-                    <div className="block md:hidden">
-                      <div className={`p-4 rounded-lg backdrop-blur-sm border ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200' 
-                          : 'bg-white/10 border-white/20'
-                      }`}>
-                        <div className="aspect-video rounded-lg overflow-hidden mb-3">
-                          <iframe
-                            src={`https://www.youtube.com/embed/${getYouTubeVideoId(product.media.youtubeVideoUrl)}?rel=0&modestbranding=1`}
-                            title={product.media.videoTitle || product.title}
-                            className="w-full h-full"
-                            allowFullScreen
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <h4 className={`text-sm font-semibold ${
-                            isDay ? 'text-slate-800' : 'text-white'
-                          }`}>
-                            {product.media.videoTitle || product.title}
-                          </h4>
-                          <p className={`text-xs ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            {product.media.videoDescription || ''}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Desktop View - Enhanced Layout */}
-                    <div className="hidden md:block">
-                      <div className={`p-6 rounded-xl backdrop-blur-sm border ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200' 
-                          : 'bg-white/10 border-white/20'
-                      }`}>
-                        <div className="grid lg:grid-cols-3 gap-6">
-                          <div className="lg:col-span-2">
-                            <div className="aspect-video rounded-lg overflow-hidden">
-                              <iframe
-                                src={`https://www.youtube.com/embed/${getYouTubeVideoId(product.media.youtubeVideoUrl)}?rel=0&modestbranding=1`}
-                                title={product.media.videoTitle || product.title}
-                                className="w-full h-full"
-                                allowFullScreen
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              />
-                            </div>
-                          </div>
-                          <div className="space-y-4">
-                            <div className="flex items-center gap-3">
-                              <Youtube className={`w-6 h-6 ${
-                                isDay ? 'text-red-600' : 'text-red-500'
-                              }`} />
-                              <h4 className={`text-lg font-semibold ${
-                                isDay ? 'text-slate-800' : 'text-white'
-                              }`}>
-                                Video Overview
-                              </h4>
-                            </div>
-                            <h5 className={`text-base font-medium ${
-                              isDay ? 'text-slate-700' : 'text-slate-200'
-                            }`}>
-                              {product.media.videoTitle || product.title}
-                            </h5>
-                            <p className={`text-sm ${
-                              isDay ? 'text-slate-600' : 'text-slate-300'
-                            }`}>
-                              {product.media.videoDescription || ''}
-                            </p>
-                            <div className="flex gap-3 pt-4">
-                              <a
-                                href={product.media.youtubeVideoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
-                                  isDay 
-                                    ? 'bg-red-600 text-white hover:bg-red-700' 
-                                    : 'bg-red-500 text-white hover:bg-red-600'
-                                }`}
-                              >
-                                <ExternalLink className="w-4 h-4" />
-                                Watch on YouTube
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                
-                {/* Product Images Gallery */}
-                <div className="space-y-4">
-                  <h3 className={`text-base md:text-lg font-semibold ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Product Gallery
-                  </h3>
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-                    {product.images?.map((image, index) => (
-                      <div key={index} className={`aspect-square rounded-lg overflow-hidden border ${
-                        isDay ? 'border-amber-200' : 'border-white/20'
-                      }`}>
-                        <img
-                          src={image}
-                          alt={`${product.title} - Image ${index + 1}`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Documents Tab */}
-            {activeTab === 'documents' && (
-              <div className="space-y-6 md:space-y-8">
-                <h2 className={`text-lg md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Technical Documents
-                </h2>
-                
-                {/* Mobile View - Compact Document List */}
-                <div className="block md:hidden space-y-3">
-                  {/* Primary Documents */}
-                  {product.technicalDocs?.datasheet && (
-                    <a
-                      href={product.technicalDocs.datasheet}
-                      className={`flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <FileDown className={`w-5 h-5 ${
-                        isDay ? 'text-red-600' : 'text-red-400'
-                      }`} />
-                      <div className="flex-1">
-                        <h4 className={`text-sm font-semibold ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          Product Datasheet
-                        </h4>
-                        <p className={`text-xs ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          Technical specifications and performance data
-                        </p>
-                      </div>
-                      <ExternalLink className={`w-4 h-4 ${
-                        isDay ? 'text-slate-400' : 'text-slate-500'
-                      }`} />
-                    </a>
-                  )}
-                  
-                  {product.technicalDocs?.manual && (
-                    <a
-                      href={product.technicalDocs.manual}
-                      className={`flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <FileText className={`w-5 h-5 ${
-                        isDay ? 'text-blue-600' : 'text-blue-400'
-                      }`} />
-                      <div className="flex-1">
-                        <h4 className={`text-sm font-semibold ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          Installation Manual
-                        </h4>
-                        <p className={`text-xs ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          Step-by-step installation instructions
-                        </p>
-                      </div>
-                      <ExternalLink className={`w-4 h-4 ${
-                        isDay ? 'text-slate-400' : 'text-slate-500'
-                      }`} />
-                    </a>
-                  )}
-                  
-                  {product.technicalDocs?.certifications && (
-                    <a
-                      href={product.technicalDocs.certifications}
-                      className={`flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <BadgeCheck className={`w-5 h-5 ${
-                        isDay ? 'text-green-600' : 'text-green-400'
-                      }`} />
-                      <div className="flex-1">
-                        <h4 className={`text-sm font-semibold ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          Certifications
-                        </h4>
-                        <p className={`text-xs ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          Quality and safety certifications
-                        </p>
-                      </div>
-                      <ExternalLink className={`w-4 h-4 ${
-                        isDay ? 'text-slate-400' : 'text-slate-500'
-                      }`} />
-                    </a>
-                  )}
-                  
-                  {/* Additional Documents */}
-                  {product.technicalDocs?.additionalDocs?.map((doc, index) => (
-                    <a
-                      key={index}
-                      href={doc.url}
-                      className={`flex items-center gap-3 p-3 rounded-lg backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <FileDown className={`w-5 h-5 ${
-                        isDay ? 'text-purple-600' : 'text-purple-400'
-                      }`} />
-                      <div className="flex-1">
-                        <h4 className={`text-sm font-semibold ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          {doc.title}
-                        </h4>
-                        <p className={`text-xs ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          {doc.type.toUpperCase()} Document
-                        </p>
-                      </div>
-                      <ExternalLink className={`w-4 h-4 ${
-                        isDay ? 'text-slate-400' : 'text-slate-500'
-                      }`} />
-                    </a>
+      <div className={`min-h-screen overflow-x-clip transition-colors duration-300 ${page}`}>
+        <Header isScrolled={isScrolled} nonSticky={true} />
+        <main
+          aria-busy="true"
+          className="mx-auto w-full max-w-7xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8"
+        >
+          <span className="sr-only">Loading product details…</span>
+          <div aria-hidden className="animate-pulse">
+            <div className={`h-4 w-56 max-w-full rounded ${chip}`} />
+            <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-12">
+              <div className={`aspect-[4/3] rounded-2xl border ${card}`} />
+              <div>
+                <div className={`h-4 w-32 rounded ${chip}`} />
+                <div className={`mt-3 h-9 w-full rounded ${chip}`} />
+                <div className={`mt-2 h-9 w-2/3 rounded ${chip}`} />
+                <div className={`mt-4 h-4 w-full rounded ${chip}`} />
+                <div className={`mt-2 h-4 w-5/6 rounded ${chip}`} />
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div key={i} className={`h-9 w-28 rounded-lg ${chip}`} />
                   ))}
                 </div>
-                
-                {/* Desktop View - Grid Layout */}
-                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {/* Primary Documents */}
-                  {product.technicalDocs?.datasheet && (
-                    <a
-                      href={product.technicalDocs.datasheet}
-                      className={`p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 group ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80 hover:shadow-lg' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20 hover:shadow-xl'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <FileDown className={`w-8 h-8 ${
-                          isDay ? 'text-red-600' : 'text-red-400'
-                        } group-hover:scale-110 transition-transform`} />
-                        <ExternalLink className={`w-5 h-5 ${
-                          isDay ? 'text-slate-400' : 'text-slate-500'
-                        } group-hover:scale-110 transition-transform`} />
-                      </div>
-                      <h3 className={`text-base font-semibold mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Product Datasheet
-                      </h3>
-                      <p className={`text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Technical specifications and performance data
-                      </p>
-                    </a>
-                  )}
-                  
-                  {product.technicalDocs?.manual && (
-                    <a
-                      href={product.technicalDocs.manual}
-                      className={`p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 group ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80 hover:shadow-lg' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20 hover:shadow-xl'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <FileText className={`w-8 h-8 ${
-                          isDay ? 'text-blue-600' : 'text-blue-400'
-                        } group-hover:scale-110 transition-transform`} />
-                        <ExternalLink className={`w-5 h-5 ${
-                          isDay ? 'text-slate-400' : 'text-slate-500'
-                        } group-hover:scale-110 transition-transform`} />
-                      </div>
-                      <h3 className={`text-base font-semibold mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Installation Manual
-                      </h3>
-                      <p className={`text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Step-by-step installation instructions
-                      </p>
-                    </a>
-                  )}
-                  
-                  {product.technicalDocs?.certifications && (
-                    <a
-                      href={product.technicalDocs.certifications}
-                      className={`p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 group ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80 hover:shadow-lg' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20 hover:shadow-xl'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <BadgeCheck className={`w-8 h-8 ${
-                          isDay ? 'text-green-600' : 'text-green-400'
-                        } group-hover:scale-110 transition-transform`} />
-                        <ExternalLink className={`w-5 h-5 ${
-                          isDay ? 'text-slate-400' : 'text-slate-500'
-                        } group-hover:scale-110 transition-transform`} />
-                      </div>
-                      <h3 className={`text-base font-semibold mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Certifications
-                      </h3>
-                      <p className={`text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Quality and safety certifications
-                      </p>
-                    </a>
-                  )}
-                  
-                  {/* Additional Documents */}
-                  {product.technicalDocs?.additionalDocs?.map((doc, index) => (
-                    <a
-                      key={index}
-                      href={doc.url}
-                      className={`p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 group ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80 hover:shadow-lg' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20 hover:shadow-xl'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-4">
-                        <FileDown className={`w-8 h-8 ${
-                          isDay ? 'text-purple-600' : 'text-purple-400'
-                        } group-hover:scale-110 transition-transform`} />
-                        <ExternalLink className={`w-5 h-5 ${
-                          isDay ? 'text-slate-400' : 'text-slate-500'
-                        } group-hover:scale-110 transition-transform`} />
-                      </div>
-                      <h3 className={`text-base font-semibold mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        {doc.title}
-                      </h3>
-                      <p className={`text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        {doc.type.toUpperCase()} Document
-                      </p>
-                    </a>
-                  ))}
+                <div className={`mt-6 h-7 w-44 rounded ${chip}`} />
+                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                  <div className={`h-12 rounded-lg ${chip}`} />
+                  <div className={`h-12 rounded-lg ${chip}`} />
                 </div>
-              </div>
-            )}
-
-            {/* Applications Tab */}
-            {activeTab === 'applications' && (
-              <div className="space-y-4 md:space-y-8">
-                <h2 className={`text-sm md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Applications
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
-                  {product.applications?.map((application, index) => (
-                    <div key={index} className={`p-3 md:p-6 rounded md:rounded-xl backdrop-blur-sm border ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200' 
-                        : 'bg-white/10 border-white/20'
-                    }`}>
-                      <div className="flex items-center gap-2 md:gap-4">
-                        <Target className={`w-4 h-4 md:w-6 md:h-6 ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`} />
-                        <span className={`text-xs md:text-base font-medium ${
-                          isDay ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                          {application}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Quote Tab */}
-            {activeTab === 'quote' && (
-              <div className="space-y-6 md:space-y-8">
-                <h2 className={`text-lg md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Bulk / Dealer Enquiry
-                </h2>
-                
-                {/* Quote Request Section */}
-                <div className={`p-4 md:p-6 lg:p-8 rounded-lg md:rounded-xl backdrop-blur-sm border text-center ${
-                  isDay 
-                    ? 'bg-white/60 border-amber-200' 
-                    : 'bg-white/10 border-white/20'
-                }`}>
-                  <div className={`text-xl md:text-2xl lg:text-3xl font-bold mb-3 md:mb-4 ${
-                    isDay ? 'text-amber-600' : 'text-blue-400'
-                  }`}>
-                    Price on Request
-                  </div>
-                  <p className={`text-sm md:text-base lg:text-lg mb-4 md:mb-6 ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    Rate depends on quantity and delivery city, and stock is confirmed against your
-                    requirement. Share the product, quantity and city — and whether you are a dealer,
-                    installer or EPC company — and rate and stock are confirmed on your enquiry.
-                    Dispatch is arranged once the quote is accepted, on the terms confirmed with you.
-                  </p>
-                  
-                  {/* Quantity Input */}
-                  <div className="mb-4 md:mb-6">
-                    <label className={`block text-xs md:text-sm font-medium mb-2 ${
-                      isDay ? 'text-slate-700' : 'text-slate-300'
-                    }`}>
-                      Quantity Required
-                    </label>
-                    <input
-                      type="number"
-                      min="1"
-                      value={quantity}
-                      onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-                      className={`w-28 md:w-32 px-3 md:px-4 py-2 border rounded-lg text-center text-sm md:text-base ${
-                        isDay 
-                          ? 'bg-white border-gray-300 text-slate-800' 
-                          : 'bg-slate-800 border-slate-600 text-white'
-                      }`}
-                      placeholder="Enter quantity"
-                    />
-                    <p className={`text-xs md:text-sm mt-1 ${
-                      isDay ? 'text-slate-500' : 'text-slate-400'
-                    }`}>
-                      Share this quantity with your city on WhatsApp or the enquiry form
-                    </p>
-                  </div>
-                  
-                  {/* Quote Features */}
-                  <div className="grid md:grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-8">
-                    <div className={`p-3 md:p-4 rounded-lg ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Calculator className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-1 md:mb-2 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`text-sm md:text-base font-semibold mb-1 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Rate &amp; Stock Confirm
-                      </h4>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Confirmed against your quantity and city
-                      </p>
-                    </div>
-                    
-                    <div className={`p-3 md:p-4 rounded-lg ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Award className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-1 md:mb-2 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`text-sm md:text-base font-semibold mb-1 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Who It Is For
-                      </h4>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Solar dealers, installers and EPC companies in Madhya Pradesh
-                      </p>
-                    </div>
-                    
-                    <div className={`p-3 md:p-4 rounded-lg ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Shield className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-1 md:mb-2 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`text-sm md:text-base font-semibold mb-1 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Dispatch
-                      </h4>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Arranged after quote acceptance, as confirmed on enquiry
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* CTA Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-                    <Link href={`/contact?product=${encodeURIComponent(product.title)}`} className={`px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-all duration-300 text-center ${
-                      isDay 
-                        ? 'bg-amber-500 text-white hover:bg-amber-600' 
-                        : 'bg-blue-500 text-white hover:bg-blue-600'
-                    }`}>
-                      Bulk / Dealer Enquiry Form
-                    </Link>
-                    <a href={whatsappHref(quantity)} target="_blank" rel="noopener noreferrer" className="px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold transition-all duration-300 flex items-center justify-center bg-green-600 text-white hover:bg-green-700">
-                      WhatsApp Rate / Stock
-                    </a>
-                    <a href="tel:+918818880540" className={`px-6 md:px-8 py-3 md:py-4 rounded-lg md:rounded-xl text-sm md:text-base font-semibold border-2 transition-all duration-300 flex items-center justify-center ${
-                      isDay
-                        ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white'
-                        : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
-                    }`}>
-                      <Phone className="w-4 h-4 md:w-5 md:h-5 mr-2" />
-                      Call 88188 80540
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Downloads Tab */}
-            {activeTab === 'downloads' && (
-              <div className="space-y-6 md:space-y-8">
-                <h2 className={`text-lg md:text-xl lg:text-2xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Technical Documents
-                </h2>
-                <div className="grid md:grid-cols-3 gap-4 md:gap-6">
-                  {product.technicalDocs?.datasheet && (
-                    <a
-                      href={product.technicalDocs.datasheet}
-                      className={`p-4 md:p-6 rounded-lg md:rounded-xl backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <Download className={`w-6 h-6 md:w-8 md:h-8 mb-3 md:mb-4 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h3 className={`text-sm md:text-base font-semibold mb-1 md:mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Datasheet
-                      </h3>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Technical specifications and performance data
-                      </p>
-                    </a>
-                  )}
-                  {product.technicalDocs?.manual && (
-                    <a
-                      href={product.technicalDocs.manual}
-                      className={`p-4 md:p-6 rounded-lg md:rounded-xl backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <FileText className={`w-6 h-6 md:w-8 md:h-8 mb-3 md:mb-4 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h3 className={`text-sm md:text-base font-semibold mb-1 md:mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Installation Manual
-                      </h3>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Step-by-step installation instructions
-                      </p>
-                    </a>
-                  )}
-                  {product.technicalDocs?.certifications && (
-                    <a
-                      href={product.technicalDocs.certifications}
-                      className={`p-4 md:p-6 rounded-lg md:rounded-xl backdrop-blur-sm border transition-all duration-300 ${
-                        isDay 
-                          ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                          : 'bg-white/10 border-white/20 hover:bg-white/20'
-                      }`}
-                    >
-                      <BadgeCheck className={`w-6 h-6 md:w-8 md:h-8 mb-3 md:mb-4 ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h3 className={`text-sm md:text-base font-semibold mb-1 md:mb-2 ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Certifications
-                      </h3>
-                      <p className={`text-xs md:text-sm ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Quality and safety certifications
-                      </p>
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Related Products */}
-        {relatedProducts.length > 0 && (
-          <section className={`py-6 md:py-12 lg:py-16 ${isDay ? 'bg-slate-50' : 'bg-slate-800/50'}`}>
-            <div className="max-w-7xl mx-auto px-6">
-              <h2 className={`text-base md:text-2xl lg:text-3xl font-bold mb-4 md:mb-8 ${
-                isDay ? 'text-slate-800' : 'text-white'
-              }`}>
-                More Trading Lines
-              </h2>
-              <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-6">
-                {relatedProducts.map((relatedProduct) => (
-                  <Link
-                    key={relatedProduct.id}
-                    href={`/products/${relatedProduct.id}`}
-                    className={`p-2 md:p-6 rounded md:rounded-xl backdrop-blur-sm border transition-all duration-300 ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                        : 'bg-white/10 border-white/20 hover:bg-white/20'
-                    }`}
-                  >
-                    <div className="h-16 md:h-32 bg-gray-100 rounded md:rounded-lg mb-1 md:mb-4 overflow-hidden">
-                      <img
-                        src={relatedProduct.images?.[0] || ''}
-                        alt={relatedProduct.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <h3 className={`text-[10px] md:text-base font-semibold mb-1 md:mb-2 line-clamp-2 leading-tight ${
-                      isDay ? 'text-slate-800' : 'text-white'
-                    }`}>
-                      {relatedProduct.title}
-                    </h3>
-                    <div className="text-[10px] md:text-sm text-slate-500 mb-1 md:mb-2">Price on request</div>
-                    <div className={`text-[10px] md:text-base font-bold ${
-                      isDay ? 'text-amber-600' : 'text-blue-400'
-                    }`}>
-                      Bulk / Dealer Enquiry
-                    </div>
-                  </Link>
-                ))}
               </div>
             </div>
-          </section>
-        )}
-
-        {/* CTA Section - compact on mobile */}
-        <section className="py-4 sm:py-6 md:py-12 bg-blue-600">
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6">
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
-              Need a Bulk Rate for This Product?
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg text-blue-100 mb-4 sm:mb-6">
-              Share the quantity and your city — rate and stock are confirmed on your enquiry.
-              For installation instead of bulk supply, see our{' '}
-              <Link href="/services" className="underline font-medium">Services</Link>.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 md:gap-4 justify-center">
-              <a
-                href="tel:+918818880540"
-                className="bg-white text-blue-600 px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center text-sm md:text-base"
-              >
-                <Phone className="w-4 h-4 md:w-5 md:h-5 mr-2" />
-                <span className="hidden sm:inline">Call: </span>
-                <span className="font-medium">+91 8818880540</span>
-              </a>
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-600 text-white px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-green-700 transition-colors inline-flex items-center justify-center text-sm md:text-base"
-              >
-                WhatsApp Rate / Stock
-              </a>
-              <Link
-                href="/contact"
-                className="border-2 border-white text-white px-4 md:px-8 py-2 md:py-3 rounded-md md:rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center text-sm md:text-base"
-              >
-                Bulk / Dealer Enquiry
-              </Link>
-            </div>
+            <div className={`mt-10 h-40 rounded-2xl border ${card}`} />
+            <div className={`mt-6 h-64 rounded-2xl border ${card}`} />
           </div>
-        </section>
-
+        </main>
         <Footer />
       </div>
+    );
+  }
 
-      {/* Image Modal */}
-      {showImageModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-75 p-2 sm:p-4">
-          <div className="relative max-w-6xl w-full bg-white rounded-lg sm:rounded-xl overflow-hidden max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-3 sm:p-4 border-b flex-shrink-0">
-              <h3 className="text-sm sm:text-lg font-semibold text-gray-900">
-                Gallery ({product.images?.length || 0} images)
-              </h3>
-              <button
-                onClick={() => setShowImageModal(false)}
-                className="p-1 sm:p-2 hover:bg-gray-100 rounded-lg transition-colors"
-              >
-                <span className="text-xl sm:text-2xl text-gray-500">×</span>
-              </button>
-            </div>
-            
-            {/* Modal Content */}
-            <div className="p-3 sm:p-4 flex-1 overflow-y-auto">
-              {/* Main Selected Image */}
-              <div className="mb-3 sm:mb-4">
-                <img
-                  src={product.images?.[selectedImage] || ''}
-                  alt={`${product.title} ${selectedImage + 1}`}
-                  className="w-full max-h-64 sm:max-h-96 object-contain rounded-lg"
-                />
-              </div>
-              
-              {/* Thumbnail Grid */}
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-1 sm:gap-2 max-h-24 sm:max-h-32 overflow-y-auto">
-                {product.images?.map((image, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`aspect-video rounded-sm sm:rounded-lg overflow-hidden border-2 transition-all ${
-                      selectedImage === index
-                        ? 'border-blue-500'
-                        : 'border-transparent hover:border-gray-300'
-                    }`}
-                  >
-                    <img
-                      src={image}
-                      alt={`${product.title} ${index + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-              
-              {/* Video Section if available */}
-              {product.media?.youtubeVideoUrl && (
-                <div className="mt-3 sm:mt-4 border-t pt-3 sm:pt-4">
-                  <h4 className="text-sm sm:text-md font-semibold text-gray-900 mb-2">Product Video</h4>
-                  <div className="aspect-video max-w-sm sm:max-w-md">
-                    <iframe
-                      width="100%"
-                      height="100%"
-                      src={`https://www.youtube.com/embed/${getYouTubeVideoId(product.media.youtubeVideoUrl)}`}
-                      frameBorder="0"
-                      allowFullScreen
-                      className="rounded-lg"
-                    ></iframe>
-                  </div>
+  /* ---- derived, data-faithful content ---- */
+  const images = uniqueReal([
+    product.image,
+    ...(product.images ?? []),
+    ...(product.media?.productImages ?? []),
+  ]);
+  const categoryLabel = CATEGORY_LABELS[product.category] ?? product.category;
+  const enquiryHref = `/contact?product=${encodeURIComponent(product.title)}`;
+  const whatsApp = whatsappHref(product.title);
+
+  const keySpecs = [
+    { label: 'Capacity', value: product.capacity },
+    { label: 'Efficiency', value: product.efficiency },
+    { label: 'Brand', value: product.brand },
+    { label: 'Model', value: product.model },
+  ].filter((spec): spec is { label: string; value: string } => isRealText(spec.value));
+
+  const specEntries = Object.entries(product.specifications ?? {}).filter(
+    ([key, value]) =>
+      isRealText(value) && !/^(pricing|availability|source)$/i.test(key.trim())
+  );
+  const specKeys = new Set(specEntries.map(([key]) => key.trim().toLowerCase()));
+  const features = uniqueReal(product.features).filter((feature) => {
+    if (/^(price on request|rate and stock confirmed on enquiry)$/i.test(feature.trim()))
+      return false;
+    // Sanity maps specs into features as "Label: value" — the specs table
+    // already shows those, so don't repeat them as a checklist.
+    const label = feature.split(':')[0]?.trim().toLowerCase();
+    return !(feature.includes(':') && label && specKeys.has(label));
+  });
+
+  const description =
+    isRealText(product.description) &&
+    product.description.trim() !== product.shortDesc?.trim()
+      ? product.description.trim()
+      : null;
+  const applications = uniqueReal(product.applications);
+  const certifications = uniqueReal(product.certifications);
+  const warranty =
+    isRealText(product.warranty) &&
+    !(/confirm on enquiry/i.test(product.warranty) && !/\d/.test(product.warranty))
+      ? product.warranty.trim()
+      : null;
+  const moq = isRealText(product.moq) ? product.moq.trim() : null;
+  const leadTime = isRealText(product.leadTime) ? product.leadTime.trim() : null;
+
+  const rawVideo = product.media?.youtubeVideoUrl || product.videoUrl;
+  const youtubeEmbed = getYouTubeEmbedUrl(rawVideo);
+  const directVideo =
+    !youtubeEmbed &&
+    rawVideo &&
+    /^https?:\/\//i.test(rawVideo) &&
+    /\.(mp4|webm|mov)(\?.*)?$/i.test(rawVideo)
+      ? rawVideo
+      : null;
+  const hasVideo = Boolean(youtubeEmbed || directVideo);
+
+  const datasheet = isRealText(product.technicalDocs?.datasheet)
+    ? product.technicalDocs.datasheet
+    : null;
+  const additionalDocs = (product.technicalDocs?.additionalDocs ?? []).filter(
+    (doc) => isRealText(doc?.title) && /^https?:\/\//i.test(doc?.url ?? '')
+  );
+  const hasAside = applications.length > 0 || certifications.length > 0 || Boolean(warranty);
+
+  const goToImage = (index: number) => {
+    const el = galleryRef.current;
+    if (!el) return;
+    el.scrollTo({ left: index * el.clientWidth, behavior: 'smooth' });
+  };
+  const onGalleryScroll = () => {
+    const el = galleryRef.current;
+    if (!el || el.clientWidth === 0) return;
+    setActiveImage(
+      Math.min(images.length - 1, Math.max(0, Math.round(el.scrollLeft / el.clientWidth)))
+    );
+  };
+
+  const badges = (item: Product) => (
+    <>
+      {isRealText(item.brand) && (
+        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+          {item.brand}
+        </span>
+      )}
+      {item.isFeatured && (
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+          <BadgeCheck className="h-3 w-3" /> Featured
+        </span>
+      )}
+      {(item.imageIsDemo ?? true) && (
+        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
+          Demo media
+        </span>
+      )}
+    </>
+  );
+
+  const enquiryButtons = (stacked = false) => (
+    <div className={`grid gap-2.5 ${stacked ? '' : 'sm:grid-cols-2'}`}>
+      <a
+        href={whatsApp}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0" />
+        {product.dealerCtaText || 'Rate & Stock on WhatsApp'}
+      </a>
+      <Link
+        href={enquiryHref}
+        className={`inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${outlineButton}`}
+      >
+        Send Enquiry Form
+      </Link>
+    </div>
+  );
+
+  const sectionCard = (title: string, children: React.ReactNode) => (
+    <section className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+      <h2 className="text-lg font-bold tracking-tight sm:text-xl">{title}</h2>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+
+  return (
+    <div className={`min-h-screen overflow-x-clip transition-colors duration-300 ${page}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
+
+      <main className="mx-auto w-full max-w-7xl px-4 pb-14 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+        {/* ---------- Breadcrumb ---------- */}
+        <nav
+          aria-label="Breadcrumb"
+          className={`flex min-w-0 items-center gap-1 text-[13px] ${muted}`}
+        >
+          <Link href="/" className="shrink-0 transition-colors hover:text-blue-700">
+            Home
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <Link href="/products" className="shrink-0 transition-colors hover:text-blue-700">
+            Products
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span aria-current="page" className="min-w-0 truncate font-medium">
+            {product.title}
+          </span>
+        </nav>
+
+        {/* ---------- Gallery + summary ---------- */}
+        <div className="mt-5 grid gap-7 lg:mt-7 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0 lg:sticky lg:top-6 lg:self-start">
+            <div
+              className={`relative overflow-hidden rounded-2xl border ${card} ${imageWell}`}
+            >
+              {images.length > 0 ? (
+                <div
+                  key={product.id}
+                  ref={galleryRef}
+                  onScroll={onGalleryScroll}
+                  role="region"
+                  aria-label={`${product.title} images`}
+                  className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {images.map((src, index) => (
+                    <div key={src} className="aspect-[4/3] w-full shrink-0 snap-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={src}
+                        alt={
+                          images.length > 1
+                            ? `${product.title} — image ${index + 1} of ${images.length}`
+                            : product.title
+                        }
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        className="h-full w-full object-contain p-5 sm:p-8"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 p-6 text-center">
+                  <Package className={`h-10 w-10 ${muted}`} aria-hidden />
+                  <p className={`text-sm ${muted}`}>Product image on enquiry</p>
                 </div>
               )}
+              {badges(product)}
+              {images.length > 1 && (
+                <>
+                  <span className="absolute bottom-2 right-3 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-medium text-white">
+                    {activeImage + 1} / {images.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => goToImage(activeImage - 1)}
+                    disabled={activeImage === 0}
+                    aria-label="Previous image"
+                    className="absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goToImage(activeImage + 1)}
+                    disabled={activeImage === images.length - 1}
+                    aria-label="Next image"
+                    className="absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {images.length > 1 && (
+              <>
+                {/* Dots — swipe indicator, all sizes */}
+                <div className="mt-1 flex items-center justify-center">
+                  {images.map((src, index) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => goToImage(index)}
+                      aria-label={`Show image ${index + 1}`}
+                      aria-current={index === activeImage}
+                      className="flex min-h-[32px] items-center px-1.5"
+                    >
+                      <span
+                        className={`h-2 rounded-full transition-all ${
+                          index === activeImage
+                            ? 'w-6 bg-blue-700'
+                            : isDay
+                              ? 'w-2 bg-slate-300'
+                              : 'w-2 bg-slate-700'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+                {/* Thumbnails — desktop */}
+                <div className="mt-1 hidden gap-2.5 md:flex">
+                  {images.map((src, index) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => goToImage(index)}
+                      aria-label={`Show image ${index + 1}`}
+                      aria-pressed={index === activeImage}
+                      className={`h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-colors ${imageWell} ${
+                        index === activeImage
+                          ? 'border-blue-600'
+                          : isDay
+                            ? 'border-slate-200 hover:border-blue-300'
+                            : 'border-slate-800 hover:border-blue-500/60'
+                      }`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={src} alt="" loading="lazy" className="h-full w-full object-contain p-1.5" />
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {isRealText(product.imageCredit) && (
+              <p className={`mt-2.5 text-[11px] leading-relaxed ${muted}`}>
+                {product.imageCredit}
+              </p>
+            )}
+          </div>
+
+          {/* Summary */}
+          <div className="min-w-0">
+            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-700">
+              {categoryLabel}
+              {isRealText(product.brand) ? ` · ${product.brand}` : ''}
+            </p>
+            <h1 className="mt-2 break-words text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+              {product.title}
+            </h1>
+            {isRealText(product.shortDesc) && (
+              <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>
+                {product.shortDesc}
+              </p>
+            )}
+
+            {keySpecs.length > 0 && (
+              <dl className="mt-5 flex flex-wrap gap-2">
+                {keySpecs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className={`rounded-lg px-3 py-2 ${chip}`}
+                  >
+                    <dt className={`text-[10px] font-bold uppercase tracking-wider ${muted}`}>
+                      {spec.label}
+                    </dt>
+                    <dd className="break-words text-sm font-semibold leading-snug">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            <div className={`mt-6 border-t pt-5 ${divider}`}>
+              <p
+                className={`break-words text-2xl font-extrabold tracking-tight ${
+                  isDay ? 'text-blue-700' : 'text-blue-400'
+                }`}
+              >
+                {isRealText(product.price) ? product.price : 'Price on request'}
+              </p>
+              <p className={`mt-1.5 text-sm leading-relaxed ${muted}`}>
+                Stock on enquiry — rate &amp; stock are confirmed against your
+                quantity and city. Share both on WhatsApp or the enquiry form.
+              </p>
+              {(moq || leadTime) && (
+                <dl className={`mt-3 space-y-1 text-sm ${muted}`}>
+                  {moq && (
+                    <div className="flex flex-wrap gap-x-2">
+                      <dt className="font-semibold">Minimum order:</dt>
+                      <dd className="break-words">{moq}</dd>
+                    </div>
+                  )}
+                  {leadTime && (
+                    <div className="flex flex-wrap gap-x-2">
+                      <dt className="font-semibold">Lead time:</dt>
+                      <dd className="break-words">{leadTime}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              <div className="mt-5">{enquiryButtons()}</div>
+              <p className={`mt-3 text-[13px] leading-relaxed ${muted}`}>
+                For dealers, installers and EPC companies — bulk / dealer supply
+                from Autosys Sunergy.
+              </p>
             </div>
           </div>
         </div>
-      )}
+
+        {/* ---------- Detail sections ---------- */}
+        <div
+          className={`mt-10 grid items-start gap-5 sm:mt-12 sm:gap-6 ${
+            hasAside ? 'lg:grid-cols-[minmax(0,1fr)_340px]' : ''
+          }`}
+        >
+          <div className="grid min-w-0 gap-5 sm:gap-6">
+            {features.length > 0 &&
+              sectionCard(
+                'Key Features',
+                <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                  {features.map((feature) => (
+                    <li key={feature} className="flex min-w-0 items-start gap-2.5 text-sm leading-relaxed">
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-600/10 ${
+                          isDay ? 'text-green-700' : 'text-green-400'
+                        }`}
+                      >
+                        <Check className="h-3.5 w-3.5" aria-hidden />
+                      </span>
+                      <span className="min-w-0 break-words">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+            {description &&
+              sectionCard(
+                'Description',
+                <div className={`space-y-3 text-[15px] leading-relaxed ${muted}`}>
+                  {description.split(/\n{2,}/).map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)} className="break-words">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+            {specEntries.length > 0 &&
+              sectionCard(
+                'Specifications',
+                <dl className={`divide-y ${isDay ? 'divide-slate-100' : 'divide-slate-800'}`}>
+                  {specEntries.map(([key, value]) => (
+                    <div
+                      key={key}
+                      className="grid gap-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
+                    >
+                      <dt
+                        className={`break-words text-[11px] font-bold uppercase tracking-wider sm:pt-0.5 sm:text-xs ${muted}`}
+                      >
+                        {key}
+                      </dt>
+                      <dd className="min-w-0 break-words text-sm font-medium leading-relaxed [overflow-wrap:anywhere]">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+            {hasVideo &&
+              sectionCard(
+                isRealText(product.media?.videoTitle)
+                  ? product.media.videoTitle
+                  : 'Product Video',
+                <>
+                  <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
+                    {youtubeEmbed ? (
+                      <iframe
+                        src={youtubeEmbed}
+                        title={product.media?.videoTitle || `${product.title} video`}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    ) : (
+                      <video
+                        src={directVideo ?? undefined}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="h-full w-full"
+                      />
+                    )}
+                  </div>
+                  {isRealText(product.media?.videoDescription) && (
+                    <p className={`mt-3 text-sm leading-relaxed ${muted}`}>
+                      {product.media.videoDescription}
+                    </p>
+                  )}
+                </>
+              )}
+
+            {(isRealText(product.sourceCredit) || datasheet || additionalDocs.length > 0) && (
+              <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-relaxed ${muted}`}>
+                <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                {isRealText(product.sourceCredit) && <span>{product.sourceCredit}</span>}
+                {datasheet && (
+                  <a
+                    href={datasheet}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium underline decoration-dotted underline-offset-2 transition-colors hover:text-blue-700"
+                  >
+                    Official datasheet
+                  </a>
+                )}
+                {additionalDocs.map((doc) => (
+                  <a
+                    key={doc.url}
+                    href={doc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium underline decoration-dotted underline-offset-2 transition-colors hover:text-blue-700"
+                  >
+                    {doc.title}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+
+          {hasAside && (
+            <aside className="grid min-w-0 gap-5 sm:gap-6 lg:sticky lg:top-6">
+              {applications.length > 0 &&
+                sectionCard(
+                  'Applications',
+                  <ul className="flex flex-wrap gap-2">
+                    {applications.map((application) => (
+                      <li
+                        key={application}
+                        className={`max-w-full break-words rounded-md px-2.5 py-1.5 text-[13px] font-medium ${chip}`}
+                      >
+                        {application}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              {certifications.length > 0 &&
+                sectionCard(
+                  'Certifications',
+                  <ul className="space-y-2.5">
+                    {certifications.map((certification) => (
+                      <li
+                        key={certification}
+                        className="flex min-w-0 items-start gap-2.5 text-sm font-medium leading-relaxed"
+                      >
+                        <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" aria-hidden />
+                        <span className="min-w-0 break-words">{certification}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              {warranty &&
+                sectionCard(
+                  'Warranty',
+                  <p className="flex min-w-0 items-start gap-2.5 text-sm font-medium leading-relaxed">
+                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" aria-hidden />
+                    <span className="min-w-0 break-words">{warranty}</span>
+                  </p>
+                )}
+              <section className={`hidden rounded-2xl border p-5 sm:p-6 lg:block ${card}`}>
+                <h2 className="text-lg font-bold tracking-tight">Bulk / Dealer Enquiry</h2>
+                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>
+                  Price on request. Share quantity and city — rate &amp; stock are
+                  confirmed on your enquiry.
+                </p>
+                <div className="mt-4">{enquiryButtons(true)}</div>
+              </section>
+            </aside>
+          )}
+        </div>
+
+        {/* ---------- Related products ---------- */}
+        {relatedProducts.length > 0 && (
+          <section className="mt-12 sm:mt-14" aria-label="Related products">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
+                Related Products
+              </h2>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800"
+              >
+                View catalogue
+                <ChevronRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
+              {relatedProducts.map((related) => (
+                <article
+                  key={related.id}
+                  className={`group flex w-[72vw] max-w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 md:w-auto md:max-w-none ${card} ${cardHover}`}
+                >
+                  <Link
+                    href={`/products/${related.id}`}
+                    aria-label={related.title}
+                    className={`relative block aspect-[4/3] overflow-hidden ${imageWell}`}
+                  >
+                    {isRealText(related.image) ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={related.image}
+                        alt={related.title}
+                        loading="lazy"
+                        className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center">
+                        <Package className={`h-8 w-8 ${muted}`} aria-hidden />
+                      </span>
+                    )}
+                    {badges(related)}
+                  </Link>
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className={`truncate text-[11px] font-semibold uppercase tracking-wider ${muted}`}>
+                      {CATEGORY_LABELS[related.category] ?? related.category}
+                      {isRealText(related.model) ? ` · ${related.model}` : ''}
+                    </p>
+                    <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] break-words text-[15px] font-semibold leading-snug">
+                      <Link href={`/products/${related.id}`} className="transition-colors hover:text-blue-700">
+                        {related.title}
+                      </Link>
+                    </h3>
+                    <div
+                      className={`mt-auto flex items-baseline justify-between gap-2 border-t pt-3 ${divider}`}
+                    >
+                      <span
+                        className={`text-[15px] font-bold ${isDay ? 'text-blue-700' : 'text-blue-400'}`}
+                      >
+                        {isRealText(related.price) ? related.price : 'Price on request'}
+                      </span>
+                      <span className={`shrink-0 text-[11px] ${muted}`}>Stock on enquiry</span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <Footer />
+      {/* Spacer so the sticky mobile bar never covers the footer */}
+      <div
+        aria-hidden
+        className="h-[calc(4.75rem+env(safe-area-inset-bottom))] bg-slate-900 md:hidden"
+      />
+
+      {/* ---------- Sticky enquiry bar (mobile only) ---------- */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur md:hidden ${
+          isDay
+            ? 'border-slate-200 bg-white/95'
+            : 'border-slate-800 bg-slate-950/95'
+        }`}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="grid grid-cols-2 gap-2.5 px-4 py-3">
+          <a
+            href={whatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-green-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
+            WhatsApp
+          </a>
+          <Link
+            href={enquiryHref}
+            className={`inline-flex min-h-[48px] items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors ${outlineButton} ${
+              isDay ? 'bg-white' : 'bg-slate-900'
+            }`}
+          >
+            Enquire
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

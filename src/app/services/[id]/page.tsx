@@ -1,52 +1,38 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import { useTheme } from '@/contexts/ThemeContext';
-import '@/styles/serviceMobileOptimized.css';
-import { 
 
-
-
-  Factory, 
-  Wrench, 
-  Shield, 
-  Zap,
-  Star,
-  CheckCircle,
-  Clock,
-  Award,
-  TrendingUp,
-  Users,
-  Phone,
-  Mail,
-
-
-
-
-  MapPin,
-  ChevronRight,
-
-
-  Calculator,
-  Lightbulb,
-
-  Target,
-  ThumbsUp,
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import {
   ArrowRight,
-  Globe
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Clock,
+  Factory,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  TrendingUp,
+  Zap,
 } from 'lucide-react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { getServiceDetailWithFallback, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
+import { useTheme } from '@/contexts/ThemeContext';
+import {
+  getServiceDetailWithFallback,
+  getYouTubeEmbedUrl,
+} from '@/lib/sanityCatalog';
 import type { Service } from '@/data/services/types';
 
 // Service detail reads Sanity first and falls back to src/data/services
 // when Sanity has no matching published service. No reviews, case
 // studies, project counts or ratings are published until verified real
-// project material is available; media shown is labelled demo media.
+// project material is available; media shown is labelled demo media
+// unless the catalogue entry marks it as real (imageIsDemo === false).
 
 const WHATSAPP_NUMBER = '918818880540';
+
 const whatsappEnquiryUrl = (serviceTitle: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hello Autosys Sunergy, I want an industrial/commercial solar enquiry for ${serviceTitle}.\nFacility type: \nMonthly electricity bill: \nRoof area: \nCity: `
@@ -55,42 +41,114 @@ const whatsappEnquiryUrl = (serviceTitle: string) =>
 const SERVICE_FAQS = [
   {
     question: 'What decides the cost of an industrial or commercial solar plant?',
-    answer: 'Plant size, module and inverter selection, mounting structure and roof/land condition, cable and evacuation distance, net-metering and approval scope, and whether battery storage is included. We therefore quote after a site survey and bill review instead of publishing a generic per-kW rate.'
+    answer:
+      'Plant size, module and inverter selection, mounting structure and roof/land condition, cable and evacuation distance, net-metering and approval scope, and whether battery storage is included. We therefore quote after a site survey and bill review instead of publishing a generic per-kW rate.',
   },
   {
     question: 'How is payback calculated?',
-    answer: 'Payback is plant cost divided by annual bill saving. Saving depends on your tariff, daytime self-consumption, export credit for surplus units and actual site generation, so we calculate it from your electricity bill and load pattern in the proposal rather than advertising a fixed period.'
+    answer:
+      'Payback is plant cost divided by annual bill saving. Saving depends on your tariff, daytime self-consumption, export credit for surplus units and actual site generation, so we calculate it from your electricity bill and load pattern in the proposal rather than advertising a fixed period.',
   },
   {
     question: 'How does net metering work with MPPKVVCL in Indore / Madhya Pradesh?',
-    answer: 'Solar power is used on site first and surplus is exported through a bi-directional meter, with bill adjustment as per the DISCOM prevailing rules. Application, approvals, meter and grid synchronisation with MPPKVVCL (or your local DISCOM) are supported as part of the EPC scope, subject to DISCOM approval and timelines.'
+    answer:
+      'Solar power is used on site first and surplus is exported through a bi-directional meter, with bill adjustment as per the DISCOM prevailing rules. Application, approvals, meter and grid synchronisation with MPPKVVCL (or your local DISCOM) are supported as part of the EPC scope, subject to DISCOM approval and timelines.',
   },
   {
     question: 'What does AMC / O&M cover?',
-    answer: 'A scope agreed in writing: scheduled cleaning, preventive inspection and electrical checks, generation monitoring, fault reporting and corrective action, with performance reporting. Visit frequency and response terms are stated in the AMC.'
+    answer:
+      'A scope agreed in writing: scheduled cleaning, preventive inspection and electrical checks, generation monitoring, fault reporting and corrective action, with performance reporting. Visit frequency and response terms are stated in the AMC.',
   },
   {
     question: 'What happens during a power cut? Do I need hybrid?',
-    answer: 'A standard grid-tied plant shuts down during a power cut for grid safety — bill reduction, but no backup. A hybrid plant with battery storage can keep agreed critical loads running; battery size follows critical load and required backup duration, defined in the design.'
+    answer:
+      'A standard grid-tied plant shuts down during a power cut for grid safety — bill reduction, but no backup. A hybrid plant with battery storage can keep agreed critical loads running; battery size follows critical load and required backup duration, defined in the design.',
   },
   {
     question: 'I need home rooftop solar / PM Surya Ghar subsidy. Who should I contact?',
-    answer: 'Autosys Sunergy serves industrial and commercial facilities. For home rooftop solar and PM Surya Ghar subsidy, visit our sister company Autosys Indore at autosyssolar.com.'
-  }
+    answer:
+      'Autosys Sunergy serves industrial and commercial facilities. For home rooftop solar and PM Surya Ghar subsidy, visit our sister company Autosys Indore at autosyssolar.com.',
+  },
 ];
+
+// Default EPC journey, used only when the catalogue entry carries no
+// process steps of its own: Survey → Design → Installation →
+// Net Metering → AMC / O&M.
+const DEFAULT_PROCESS = [
+  {
+    title: 'Survey',
+    description:
+      'Site, roof/land, load and electricity-bill review to judge fit and sizing inputs.',
+  },
+  {
+    title: 'Design',
+    description:
+      'Plant sizing and layout, with estimated generation, bill impact and payback logic from your tariff.',
+  },
+  {
+    title: 'Installation',
+    description: 'Structure, modules, inverter and safety systems installed and tested.',
+  },
+  {
+    title: 'Net Metering',
+    description:
+      'DISCOM application, bi-directional meter and grid synchronisation support, subject to approval.',
+  },
+  {
+    title: 'AMC / O&M',
+    description:
+      'Monitoring, cleaning, preventive maintenance and reporting under a defined AMC scope.',
+  },
+];
+
+function processStepsFor(service: Service) {
+  if (service.processStepDetails?.length) {
+    return service.processStepDetails.map((step, index) => ({
+      title: step.title,
+      description:
+        step.description?.trim() ||
+        DEFAULT_PROCESS[index]?.description ||
+        'Scope confirmed in the proposal.',
+    }));
+  }
+  if (service.processSteps?.length) {
+    return service.processSteps.map((step, index) => {
+      const separator = step.indexOf(' — ');
+      if (separator > 0) {
+        return {
+          title: step.slice(0, separator).trim(),
+          description: step.slice(separator + 3).trim(),
+        };
+      }
+      return {
+        title: step,
+        description:
+          DEFAULT_PROCESS[index]?.description || 'Scope confirmed in the proposal.',
+      };
+    });
+  }
+  return DEFAULT_PROCESS;
+}
 
 export default function ServiceDetailPage() {
   const params = useParams();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('overview');
-  const [selectedImage, setSelectedImage] = useState(0);
-  
   const { isDay } = useTheme();
-
   const serviceId = params?.id as string;
-  const [detail, setDetail] = useState<{ service: Service; related: Service[] } | null>(null);
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [detail, setDetail] = useState<{
+    service: Service;
+    related: Service[];
+  } | null>(null);
   const [detailChecked, setDetailChecked] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -99,1093 +157,648 @@ export default function ServiceDetailPage() {
       return;
     }
     // Sanity first, static catalogue as fallback (see sanityCatalog.ts).
-    getServiceDetailWithFallback(serviceId).then((result) => {
-      if (cancelled) return;
-      setDetail(result ? { service: result.service, related: result.related } : null);
-      setDetailChecked(true);
-    });
-    return () => { cancelled = true; };
+    getServiceDetailWithFallback(serviceId)
+      .then((result) => {
+        if (cancelled) return;
+        setDetail(
+          result ? { service: result.service, related: result.related } : null
+        );
+        setDetailChecked(true);
+      })
+      .catch(() => {
+        if (!cancelled) setDetailChecked(true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [serviceId]);
 
-  const baseService = detail?.service;
-  
-  // Adapt catalogue data for display. Process follows
-  // Survey -> Design -> Installation -> Net Metering -> AMC/O&M.
-  const processDescriptions = [
-    'Site, roof/land, load and electricity-bill review to judge fit and sizing inputs.',
-    'Plant sizing and layout, with estimated generation, bill impact and payback logic from your tariff.',
-    'Structure, modules, inverter and safety systems installed and tested.',
-    'DISCOM application, bi-directional meter and grid synchronisation support, subject to approval.',
-    'Monitoring, cleaning, preventive maintenance and reporting under a defined AMC scope.'
-  ];
-  const service = baseService ? {
-    ...baseService,
-    fullDescription: baseService.description,
-    // Sanity services show only their own image; static entries keep the
-    // existing demo gallery.
-    images: baseService.sanityCategory
-      ? [baseService.image]
-      : [baseService.image, '/sample_solar_image.jpg', '/Solar_product_sample_image.jpg'],
-    detailedFeatures: baseService.features.map((feature, index) => ({
-      title: feature,
-      description: 'Scope and specification for this item are stated in your proposal after survey and bill review.',
-      icon: [Shield, Zap, TrendingUp, Award, Clock][index % 5]
-    })),
-    installationProcess: baseService.processStepDetails?.length
-      ? baseService.processStepDetails.map((step, index) => ({
-          step: index + 1,
-          title: step.title,
-          description: step.description || 'Scope confirmed in the proposal.',
-          duration: 'Confirmed in proposal'
-        }))
-      : baseService.processSteps.map((step, index) => ({
-          step: index + 1,
-          title: step,
-          description: processDescriptions[index] || 'Scope confirmed in the proposal.',
-          duration: 'Confirmed in proposal'
-        })),
-    faqs: baseService.faqs?.length ? baseService.faqs : SERVICE_FAQS,
-    relatedServices: detail?.related ?? []
-  } : null;
+  /* ---- theme helpers (matched to the products catalogue) ---- */
+  const page = isDay ? 'bg-slate-50 text-slate-900' : 'bg-slate-950 text-slate-100';
+  const muted = isDay ? 'text-slate-600' : 'text-slate-400';
+  const card = isDay
+    ? 'bg-white border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.05)]'
+    : 'bg-slate-900 border-slate-800';
+  const chip = isDay ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300';
+  const divider = isDay ? 'border-slate-100' : 'border-slate-800';
+  const accentText = isDay ? 'text-blue-700' : 'text-blue-400';
+  const skeletonBlock = isDay ? 'bg-slate-200' : 'bg-slate-800';
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 800);
-    
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+  const shell = (children: React.ReactNode) => (
+    <div
+      className={`min-h-screen overflow-x-clip pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0 ${page}`}
+    >
+      <Header isScrolled={isScrolled} nonSticky={true} />
+      {children}
+      <Footer />
+    </div>
+  );
 
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  if (isLoading || !detailChecked) {
-    return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-        <div className="text-center">
-          <div className="relative">
-            <div className="w-16 h-16 border-3 border-blue-200 border-t-blue-500 rounded-full animate-spin mx-auto mb-4"></div>
+  /* ---- loading skeleton ---- */
+  if (!detailChecked) {
+    return shell(
+      <main
+        aria-busy="true"
+        aria-label="Loading service details"
+        className="mx-auto w-full max-w-7xl px-4 pb-10 pt-5 sm:px-6 sm:pt-8 lg:px-8"
+      >
+        <div className="animate-pulse">
+          <div className={`h-4 w-48 max-w-full rounded ${skeletonBlock}`} />
+          <div className="mt-5 grid gap-6 lg:grid-cols-2 lg:gap-10">
+            <div
+              className={`aspect-[4/3] w-full rounded-2xl border ${card} ${skeletonBlock}`}
+            />
+            <div>
+              <div className={`h-3 w-28 rounded ${skeletonBlock}`} />
+              <div className={`mt-3 h-8 w-full rounded ${skeletonBlock}`} />
+              <div className={`mt-2 h-8 w-2/3 rounded ${skeletonBlock}`} />
+              <div className={`mt-4 h-4 w-full rounded ${skeletonBlock}`} />
+              <div className={`mt-2 h-4 w-5/6 rounded ${skeletonBlock}`} />
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                {[0, 1, 2, 3].map((item) => (
+                  <div
+                    key={item}
+                    className={`h-20 rounded-xl border ${card} ${skeletonBlock}`}
+                  />
+                ))}
+              </div>
+              <div className={`mt-6 h-12 w-full rounded-lg ${skeletonBlock}`} />
+            </div>
           </div>
-          <div className="text-white text-lg font-semibold mb-2">Loading Service Details</div>
-          <div className="text-blue-300 text-sm">Preparing Information...</div>
+          <div className={`mt-8 h-40 rounded-2xl border ${card} ${skeletonBlock}`} />
         </div>
-      </div>
+      </main>
     );
   }
 
+  const service = detail?.service;
+  const related = detail?.related ?? [];
+
+  /* ---- not found ---- */
   if (!service) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">Service Not Found</h1>
-          <p className="text-xl mb-8">The requested service could not be found.</p>
-          <Link href="/services">
-            <button className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-              Back to Services
-            </button>
+    return shell(
+      <main className="mx-auto w-full max-w-7xl px-4 pb-12 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+        <nav aria-label="Breadcrumb" className={`text-[13px] ${muted}`}>
+          <Link href="/" className="hover:text-blue-700">
+            Home
           </Link>
+          <ChevronRight className="mx-1 inline h-3.5 w-3.5 align-[-2px]" />
+          <Link href="/services" className="hover:text-blue-700">
+            Services
+          </Link>
+        </nav>
+        <div
+          className={`mx-auto mt-10 max-w-xl rounded-2xl border px-5 py-10 text-center sm:px-8 ${card}`}
+        >
+          <h1 className="text-2xl font-bold tracking-tight">Service not found</h1>
+          <p className={`mt-3 text-[15px] leading-relaxed ${muted}`}>
+            This service may have been renamed or removed. Browse the current
+            industrial and commercial services, or send us your facility
+            details and we will point you to the right one.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <Link
+              href="/services"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+            >
+              View all services <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={whatsappEnquiryUrl('industrial/commercial solar')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp enquiry
+            </a>
+          </div>
         </div>
-      </div>
+      </main>
     );
   }
 
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: Factory },
-    { id: 'features', label: 'Features', icon: Star },
-    { id: 'process', label: 'Process', icon: Clock },
-    { id: 'pricing', label: 'Quote', icon: Calculator },
-    { id: 'faqs', label: 'FAQs', icon: ThumbsUp }
-  ];
+  const faqs = service.faqs?.length ? service.faqs : SERVICE_FAQS;
+  const process = processStepsFor(service);
+  const specifications = Object.entries(service.specifications ?? {}).filter(
+    ([, value]) => value?.trim()
+  );
+  const infoCards = [
+    { label: 'Capacity', value: service.capacity, icon: Zap },
+    { label: 'Duration', value: service.duration, icon: Clock },
+    { label: 'Warranty', value: service.warranty, icon: ShieldCheck },
+    { label: 'Bill saving', value: service.savings, icon: TrendingUp },
+  ].filter((item) => item.value?.trim());
+  const enquiryHref = service.ctaLink || '/contact';
+  const enquiryLabel = service.ctaText || 'Enquire';
+  const whatsappHref = whatsappEnquiryUrl(service.title);
+  const videoEmbed = getYouTubeEmbedUrl(service.videoUrl);
+
+  const sectionHeading = (eyebrow: string, title: string) => (
+    <div className="mb-4 sm:mb-5">
+      <p
+        className={`text-[11px] font-bold uppercase tracking-[0.14em] ${accentText}`}
+      >
+        {eyebrow}
+      </p>
+      <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">{title}</h2>
+    </div>
+  );
 
   return (
-    <div className="relative min-h-screen">
-      {/* Background */}
-      <div className="fixed inset-0 z-0">
-        <div className={`absolute inset-0 transition-all duration-1000 ${
-          isDay 
-            ? 'bg-gradient-to-br from-blue-50 via-blue-50 to-white' 
-            : 'bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800'
-        }`} />
-      </div>
+    <div
+      className={`min-h-screen overflow-x-clip pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0 ${page}`}
+    >
+      <Header isScrolled={isScrolled} nonSticky={true} />
 
-      <div className="relative z-10">
-        <Header isScrolled={isScrolled} />
-        
+      <main className="mx-auto w-full max-w-7xl px-4 pb-10 pt-5 sm:px-6 sm:pb-14 sm:pt-8 lg:px-8">
         {/* Breadcrumb */}
-        <section className="pt-16 md:pt-20 pb-4 md:pb-6">
-          <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <div className="flex items-center gap-2 text-xs md:text-sm">
-              <Link href="/" className={`${isDay ? 'text-slate-600 hover:text-blue-600' : 'text-slate-400 hover:text-blue-400'} transition-colors`}>
-                Home
-              </Link>
-              <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
-              <Link href="/services" className={`${isDay ? 'text-slate-600 hover:text-amber-600' : 'text-slate-400 hover:text-blue-400'} transition-colors`}>
-                Services
-              </Link>
-              <ChevronRight className="w-3 h-3 md:w-4 md:h-4" />
-              <span className={`${isDay ? 'text-amber-600' : 'text-blue-400'} font-medium`}>
-                {service.title}
+        <nav
+          aria-label="Breadcrumb"
+          className={`flex min-w-0 items-center gap-1 text-[13px] ${muted}`}
+        >
+          <Link href="/" className="shrink-0 py-1 hover:text-blue-700">
+            Home
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <Link href="/services" className="shrink-0 py-1 hover:text-blue-700">
+            Services
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span
+            aria-current="page"
+            className={`min-w-0 truncate py-1 font-semibold ${accentText}`}
+          >
+            {service.title}
+          </span>
+        </nav>
+
+        {/* Hero */}
+        <section className="mt-4 grid gap-6 sm:mt-6 lg:grid-cols-2 lg:items-start lg:gap-10">
+          <div
+            className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border lg:aspect-[5/4] ${card}`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={service.image}
+              alt={service.title}
+              loading="eager"
+              className="h-full w-full object-cover"
+            />
+            {service.category && (
+              <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                {service.category}
               </span>
-            </div>
+            )}
+            {(service.imageIsDemo ?? true) && (
+              <span className="absolute bottom-3 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                Demo media
+              </span>
+            )}
           </div>
-        </section>
 
-        {/* Hero Section */}
-        <section className="pb-6 sm:pb-8 md:pb-12 lg:pb-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-start">
-              
-              {/* Image Gallery - Enhanced Size and Styling */}
-              <div className="space-y-3 sm:space-y-4">
-                <div className="relative aspect-[4/3] sm:aspect-video rounded-xl sm:rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
-                  <img 
-                    src={service.images[selectedImage]} 
-                    alt={service.title}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                    loading="eager"
-                  />
-                  <div className={`absolute inset-0 ${
-                    isDay 
-                      ? 'bg-gradient-to-t from-amber-500/20 via-transparent to-black/5' 
-                      : 'bg-gradient-to-t from-blue-500/20 via-transparent to-black/10'
-                  }`}></div>
-                  
-                  {(service.imageIsDemo ?? true) && (
-                    <span className="absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg bg-black/60 text-white backdrop-blur-sm">
-                      Demo image — real project media coming soon
-                    </span>
-                  )}
+          <div className="min-w-0">
+            {service.subcategory && (
+              <p
+                className={`text-[11px] font-bold uppercase tracking-[0.14em] ${accentText}`}
+              >
+                {service.subcategory}
+              </p>
+            )}
+            <h1 className="mt-1.5 break-words text-[28px] font-bold leading-[1.15] tracking-tight sm:text-4xl">
+              {service.title}
+            </h1>
+            {service.shortDesc && (
+              <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>
+                {service.shortDesc}
+              </p>
+            )}
 
-                  {/* Image Navigation */}
-                  {service.images.length > 1 && (
-                    <>
-                      <button
-                        onClick={() => setSelectedImage(selectedImage > 0 ? selectedImage - 1 : service.images.length - 1)}
-                        className={`absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full backdrop-blur-md transition-all hover:scale-110 ${
-                          isDay ? 'bg-white/80 text-slate-700 hover:bg-white' : 'bg-black/60 text-white hover:bg-black/80'
-                        }`}
-                      >
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 rotate-180" />
-                      </button>
-                      <button
-                        onClick={() => setSelectedImage(selectedImage < service.images.length - 1 ? selectedImage + 1 : 0)}
-                        className={`absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full backdrop-blur-md transition-all hover:scale-110 ${
-                          isDay ? 'bg-white/80 text-slate-700 hover:bg-white' : 'bg-black/60 text-white hover:bg-black/80'
-                        }`}
-                      >
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </button>
-                    </>
-                  )}
+            {/* Price + primary CTAs */}
+            <div className={`mt-5 rounded-2xl border p-4 sm:p-5 ${card}`}>
+              <p className={`text-[11px] font-bold uppercase tracking-[0.14em] ${muted}`}>
+                Price
+              </p>
+              <p className={`mt-1 break-words text-xl font-bold sm:text-2xl ${accentText}`}>
+                {service.price || 'Quote after survey'}
+              </p>
+              <p className={`mt-1.5 text-[13px] leading-relaxed ${muted}`}>
+                Sized from your electricity bill, load pattern and usable
+                roof/land — the proposal shows the estimate before you decide.
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  WhatsApp enquiry
+                </a>
+                <Link
+                  href={enquiryHref}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                >
+                  {enquiryLabel} <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
+              <p className={`mt-3 text-[13px] leading-relaxed ${muted}`}>
+                On WhatsApp, share facility type, monthly electricity bill,
+                roof area and city — or call{' '}
+                <a
+                  href={`tel:+${WHATSAPP_NUMBER}`}
+                  className={`font-semibold underline underline-offset-2 ${accentText}`}
+                >
+                  +91 8818880540
+                </a>
+                .
+              </p>
+            </div>
 
-                  {/* Image Counter */}
-                  <div className={`absolute bottom-3 left-3 px-3 py-1.5 rounded-full text-sm font-medium backdrop-blur-md ${
-                    isDay ? 'bg-white/80 text-slate-700' : 'bg-black/60 text-white'
-                  }`}>
-                    {selectedImage + 1} / {service.images.length}
-                  </div>
-                </div>
-                
-                {/* Thumbnail Gallery - Enhanced */}
-                <div className="flex gap-2 sm:gap-3 overflow-x-auto scrollbar-hide pb-2">
-                  {service.images.map((image, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setSelectedImage(index)}
-                      className={`flex-none w-20 h-16 sm:w-24 sm:h-20 md:w-28 md:h-22 rounded-lg md:rounded-xl overflow-hidden border-2 transition-all duration-300 hover:scale-105 ${
-                        selectedImage === index
-                          ? isDay 
-                            ? 'border-amber-500 ring-2 ring-amber-200 shadow-lg' 
-                            : 'border-blue-500 ring-2 ring-blue-200 shadow-lg'
-                          : 'border-slate-300 hover:border-slate-400'
-                      }`}
-                    >
-                      <img 
-                        src={image} 
-                        alt={`${service.title} ${index + 1}`}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+            {/* Capacity / duration / warranty / savings */}
+            {infoCards.length > 0 && (
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {infoCards.map((item) => (
+                  <div key={item.label} className={`rounded-xl border p-3.5 ${card}`}>
+                    <div className="flex items-center gap-1.5">
+                      <item.icon
+                        className={`h-4 w-4 shrink-0 ${accentText}`}
+                        aria-hidden="true"
                       />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Service Info - Restructured for alignment */}
-              <div className="flex flex-col justify-between h-full">
-                <div className="space-y-2 sm:space-y-2 md:space-y-3">
-                  <div>
-                  <div className="flex items-start gap-3 sm:gap-4 mb-2 sm:mb-2 md:mb-3">
-                    {/* <div className={`p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl shadow-sm ${
-                    isDay ? 'bg-amber-100' : 'bg-blue-900/50'
-                    }`}>
-                    {service.icon && (
-                      <service.icon className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 ${
-                      isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                    )}
-                    </div> */}
-                    <div className="flex-1 min-w-0">
-                    <h1 className={`text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold leading-tight ${
-                      isDay ? 'text-slate-800' : 'text-white'
-                    }`}>
-                      {service.title}
-                    </h1>
-                    <p className={`text-sm sm:text-base md:text-lg mt-1 sm:mt-1 ${
-                      isDay ? 'text-amber-600' : 'text-blue-400'
-                    }`}>
-                      {service.subcategory}
-                    </p>
-                    </div>
-                  </div>
-
-                  <p className={`text-xs sm:text-sm md:text-base leading-relaxed mb-1 ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    {service.shortDesc}
-                  </p>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                    <span className={`text-sm font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>For: {service.targetCustomers.join(', ')}</span>
-                    <span className={`text-xs sm:text-sm ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>Estimate from your bill in the proposal</span>
-                  </div>
-
-                  {/* Key Specs Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
-                      {[
-                      { label: 'Capacity', value: service.capacity, icon: TrendingUp },
-                      { label: 'Duration', value: service.duration, icon: Clock },
-                      { label: 'Warranty', value: service.warranty, icon: Shield },
-                      { label: 'Bill Saving', value: service.savings, icon: Award }
-                      ].map((spec, index) => (
-                      <div
-                        key={index}
-                        className={`flex flex-col items-center text-center gap-1 p-2 rounded-md transition-all truncate min-h-0 ${
-                        isDay
-                          ? 'bg-white/90 border border-amber-100 shadow-sm'
-                          : 'bg-white/5 border border-white/10'
-                        }`}
+                      <p
+                        className={`text-[11px] font-bold uppercase tracking-wider ${muted}`}
                       >
-                        <div className={`flex items-center justify-center w-8 h-8 rounded-sm flex-shrink-0 ${
-                        isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                        }`}>
-                        <spec.icon className={`w-4 h-4 ${isDay ? 'text-amber-600' : 'text-blue-300'}`} />
-                        </div>
-
-                        <div className={`text-[11px] leading-tight ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                        {spec.label}
-                        </div>
-
-                        <div className={`text-xs font-semibold leading-tight truncate ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                        {spec.value}
-                        </div>
-                      </div>
-                      ))}
+                        {item.label}
+                      </p>
                     </div>
-
-                    {/* Compact Offer Section */}
-                    <div className={`relative p-3 rounded-lg backdrop-blur-sm border overflow-hidden ${
-                      isDay 
-                        ? 'bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200' 
-                        : 'bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-blue-400/30'
-                    }`}>
-                      {/* Background Pattern */}
-                      <div className={`absolute inset-0 opacity-10 ${
-                        isDay ? 'bg-amber-100' : 'bg-blue-500'
-                      }`} style={{
-                        backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-                        backgroundSize: '20px 20px'
-                      }}></div>
-                      
-                      <div className="relative flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 flex-1 min-w-0">
-                          <div className={`p-1.5 rounded-full ${
-                            isDay ? 'bg-amber-500 text-white' : 'bg-blue-500 text-white'
-                          }`}>
-                            <Star className="w-3 h-3 fill-current" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className={`text-xs font-bold ${
-                              isDay ? 'text-amber-800' : 'text-blue-200'
-                            }`}>
-                              'SURVEY → DESIGN → INSTALLATION → NET METERING → AMC / O&M'
-                            </div>
-                            <div className={`text-[10px] ${
-                              isDay ? 'text-amber-600' : 'text-blue-300'
-                            }`}>
-                              'Sized from your bill, load pattern and usable roof/land'
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center gap-1">
-                          <div className={`px-2 py-1 rounded text-[10px] font-bold ${
-                            isDay 
-                              ? 'bg-green-100 text-green-700' 
-                              : 'bg-green-900/50 text-green-300'
-                          }`}>
-                            Bill-linked proposal
-                          </div>
-                          <div className={`px-2 py-1 rounded text-[10px] font-bold ${
-                            isDay 
-                              ? 'bg-blue-100 text-blue-700' 
-                              : 'bg-blue-900/50 text-blue-300'
-                          }`}>
-                            AMC / O&M options
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                </div>
-
-                {/* Price Request */}
-                <div style={{ transform: 'translateY(-23px)' }} className={`p-2 rounded-lg backdrop-blur-sm border shadow-sm mt-auto ${
-                  isDay ? 'bg-white/90 border-amber-200' : 'bg-white/5 border-white/10'
-                }`}>
-                  <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className={`text-sm font-semibold truncate ${isDay ? 'text-amber-600' : 'text-blue-400'}`}>
-                    Start an Enquiry
-                    </div>
-                    <div className={`text-xs truncate ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                    Share facility type, monthly bill, roof area, city
-                    </div>
+                    <p className="mt-1.5 break-words text-[13px] font-semibold leading-snug">
+                      {item.value}
+                    </p>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <Link
-                    href={service.ctaLink || '/contact'}
-                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition ${
-                      isDay ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-blue-500 text-white hover:bg-blue-600'
-                    }`}
-                    >
-                    {service.ctaText || 'Contact'}
-                    </Link>
-
-                    <a
-                    href="tel:+918818880540"
-                    aria-label="Call"
-                    className={`inline-flex items-center justify-center w-10 h-10 rounded-md border transition ${
-                      isDay ? 'border-amber-500 text-amber-600 hover:bg-amber-50' : 'border-blue-400 text-blue-400 hover:bg-white/5'
-                    }`}
-                    >
-                    <Phone className="w-4 h-4" />
-                    </a>
-                    <a
-                    href={whatsappEnquiryUrl(service.title)}
-                    target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition"
-                    >
-                    WhatsApp 8818880540
-                    </a>
-                  </div>
-                  </div>
-                  <p className={`text-xs mt-2 ${isDay ? 'text-slate-500' : 'text-slate-400'}`}>
-                    Home rooftop solar / PM Surya Ghar subsidy? Sister company <a href="https://www.autosyssolar.com" className="underline font-semibold">Autosys Indore (autosyssolar.com)</a>.
-                  </p>
-                </div>
+                ))}
               </div>
-            </div>
+            )}
           </div>
         </section>
 
-        {/* Service video from Sanity — only when one is published there */}
-        {service.videoUrl && (
-          <section className="pb-6 sm:pb-8">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="relative aspect-video rounded-xl sm:rounded-2xl overflow-hidden shadow-xl bg-black">
-                {getYouTubeEmbedUrl(service.videoUrl) ? (
-                  <iframe
-                    src={getYouTubeEmbedUrl(service.videoUrl) as string}
-                    title={service.title}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video
-                    src={service.videoUrl}
-                    poster={service.image}
-                    className="w-full h-full object-cover"
-                    controls
-                    playsInline
-                    preload="metadata"
-                  />
-                )}
-              </div>
+        {/* Overview */}
+        {service.description && service.description !== service.shortDesc && (
+          <section className="mt-10 sm:mt-14">
+            {sectionHeading('Overview', 'What this covers')}
+            <div className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+              <p className={`text-[15px] leading-relaxed sm:text-base ${muted}`}>
+                {service.description}
+              </p>
+              <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>
+                Payback logic: plant cost divided by annual bill saving, where
+                saving depends on your tariff, daytime self-consumption,
+                export credit and site generation. We calculate it from your
+                bill in the proposal — no fixed period is advertised.
+              </p>
             </div>
           </section>
         )}
 
-        {/* Tab Navigation */}
-        <section className="sticky top-14 sm:top-16 z-40 py-2 sm:py-3 md:py-4">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className={`p-1 sm:p-1.5 md:p-2 rounded-lg sm:rounded-xl md:rounded-2xl backdrop-blur-sm border shadow-lg ${
-              isDay 
-                ? 'bg-white/95 border-amber-200 shadow-amber-100' 
-                : 'bg-white/10 border-white/20'
-            }`}>
-              <div className="flex justify-center overflow-x-auto scrollbar-hide">
-                {tabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 md:px-6 md:py-3 rounded sm:rounded-lg md:rounded-xl font-medium transition-all duration-300 whitespace-nowrap text-xs sm:text-sm md:text-base flex-1 sm:flex-initial min-w-0 ${
-                      activeTab === tab.id
-                        ? isDay
-                          ? 'bg-amber-500 text-white shadow-md'
-                          : 'bg-blue-500 text-white shadow-md'
-                        : isDay
-                          ? 'text-slate-600 hover:bg-amber-100'
-                          : 'text-slate-300 hover:bg-white/10'
-                    }`}
-                  >
-                    <tab.icon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-                    <span className="hidden sm:inline truncate">{tab.label}</span>
-                  </button>
+        {/* Benefits, features, who it is for */}
+        <section className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 lg:grid-cols-2">
+          {service.benefits?.length > 0 && (
+            <div className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+              {sectionHeading('Outcomes', 'What you get')}
+              <ul className="space-y-3">
+                {service.benefits.map((benefit) => (
+                  <li key={benefit} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-600/15">
+                      <Check
+                        className="h-3.5 w-3.5 text-green-600"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="min-w-0 break-words text-[15px] leading-relaxed">
+                      {benefit}
+                    </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          </div>
-        </section>
+          )}
 
-        {/* Tab Content */}
-        <section className="py-4 sm:py-6 md:py-8 lg:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            {/* Overview Tab */}
-            {activeTab === 'overview' && (
-              <div className="space-y-6 sm:space-y-8 md:space-y-10 lg:space-y-12">
-                <div>
-                  <h2 className={`text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-5 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Service Overview
-                  </h2>
-                  <p className={`text-sm sm:text-base md:text-lg leading-relaxed ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    {service.fullDescription}
-                  </p>
-                  <p className={`text-sm sm:text-base leading-relaxed mt-3 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                    Payback logic: plant cost divided by annual bill saving, where saving depends on your tariff, daytime self-consumption, export credit and site generation. We calculate it from your bill in the proposal — no fixed period is advertised. Process: Survey → Design → Installation → Net Metering → AMC / O&M.
-                  </p>
-                  <p className="text-sm mt-3 flex flex-wrap gap-x-4 gap-y-1">
-                    <Link href="/products" className="underline font-semibold text-blue-600">Products</Link>
-                    <Link href="/projects" className="underline font-semibold text-blue-600">Projects</Link>
-                    <Link href="/contact" className="underline font-semibold text-blue-600">Contact</Link>
-                  </p>
-                </div>
-
-                {/* Benefits */}
-                <div>
-                  <h3 className={`text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-5 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Key Benefits
-                  </h3>
-                  <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
-                    {service.benefits.map((benefit, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <CheckCircle className={`w-4 h-4 sm:w-5 sm:h-5 mt-0.5 flex-shrink-0 ${
-                          isDay ? 'text-green-600' : 'text-green-400'
-                        }`} />
-                        <span className={`text-sm sm:text-base ${
-                          isDay ? 'text-slate-700' : 'text-slate-300'
-                        }`}>
-                          {benefit}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Specifications */}
-                <div>
-                  <h3 className={`text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-5 md:mb-6 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    Technical Specifications
-                  </h3>
-                  <div className={`p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm border shadow-lg ${
-                    isDay 
-                      ? 'bg-white/80 border-amber-200 shadow-amber-100' 
-                      : 'bg-white/10 border-white/20'
-                  }`}>
-                    <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
-                      {Object.entries(service.specifications).map(([key, value]) => (
-                        <div key={key} className="flex justify-between py-2 border-b border-gray-200/20 last:border-b-0">
-                          <span className={`font-medium text-sm sm:text-base ${
-                            isDay ? 'text-slate-700' : 'text-slate-300'
-                          }`}>
-                            {key}
-                          </span>
-                          <span className={`text-sm sm:text-base text-right ${
-                            isDay ? 'text-slate-600' : 'text-slate-400'
-                          }`}>
-                            {value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Features Tab */}
-            {activeTab === 'features' && (
-              <div className="space-y-6 sm:space-y-8 md:space-y-10">
-                <h2 className={`text-xl sm:text-2xl md:text-3xl font-bold ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Detailed Features
-                </h2>
-                <div className="grid gap-4 sm:gap-5 md:gap-6">
-                  {service.detailedFeatures.map((feature, index) => (
-                    <div key={index} className={`flex items-start gap-3 sm:gap-4 p-4 sm:p-5 md:p-6 rounded-xl backdrop-blur-sm border shadow-lg transition-all hover:shadow-xl ${
-                      isDay 
-                        ? 'bg-white/80 border-amber-200 shadow-amber-100 hover:shadow-amber-200' 
-                        : 'bg-white/10 border-white/20 hover:bg-white/15'
-                    }`}>
-                      <div className={`p-2 sm:p-3 rounded-lg flex-shrink-0 ${
-                        isDay ? 'bg-amber-100' : 'bg-blue-900/50'
-                      }`}>
-                        <feature.icon className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`} />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className={`text-base sm:text-lg md:text-xl font-semibold mb-2 ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          {feature.title}
-                        </h3>
-                        <p className={`text-sm sm:text-base ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          {feature.description}
-                        </p>
-                      </div>
-                    </div>
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
+            {service.features?.length > 0 && (
+              <div className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+                {sectionHeading('Included', 'Features')}
+                <ul className="flex flex-wrap gap-2">
+                  {service.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className={`max-w-full break-words rounded-full px-3 py-1.5 text-[13px] font-medium ${chip}`}
+                    >
+                      {feature}
+                    </li>
                   ))}
-                </div>
-
-                <div>
-                  <h3 className={`text-lg sm:text-xl md:text-2xl font-bold mb-4 sm:mb-5 md:mb-6 ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                    Who This Is For
-                  </h3>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    {service.targetCustomers.map((customer) => (
-                      <div key={customer} className={`p-3 sm:p-4 rounded-lg backdrop-blur-sm border text-center shadow-md ${isDay ? 'bg-white/80 border-amber-200 shadow-amber-100' : 'bg-white/10 border-white/20'}`}>
-                        <Factory className={`w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-2 ${isDay ? 'text-amber-600' : 'text-blue-400'}`} />
-                        <div className={`text-xs sm:text-sm font-semibold ${isDay ? 'text-slate-800' : 'text-white'}`}>{customer}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <p className={`text-sm mt-3 ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>Media on this page is demo media until verified project photos/videos are published.</p>
-                </div>
-
-                <div className="service-why-choose-compact">
-                  <h3 className={`text-lg md:text-xl font-bold mb-4 md:mb-6 ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                    How an Enquiry Becomes a Proposal
-                  </h3>
-                  <div className="service-why-choose-container-compact">
-                    {[
-                      { title: 'Survey', description: 'Site, roof/land, load and electricity-bill review', icon: MapPin },
-                      { title: 'Design', description: 'Sizing and layout with bill-linked generation and payback estimate', icon: Lightbulb },
-                      { title: 'Installation', description: 'Structure, modules, inverter and safety systems', icon: Wrench },
-                      { title: 'Net Metering', description: 'DISCOM application, meter and grid synchronisation support', icon: Zap },
-                      { title: 'AMC / O&M', description: 'Monitoring, cleaning, preventive maintenance and reporting', icon: Shield },
-                      { title: 'Start on WhatsApp', description: 'Facility type, monthly bill, roof area and city to 8818880540', icon: Phone }
-                    ].map((reason, index) => (
-                      <div key={index} className={`p-4 md:p-6 rounded-xl backdrop-blur-sm border ${isDay ? 'bg-white/60 border-amber-200' : 'bg-white/10 border-white/20'}`}>
-                        <div className={`w-12 h-12 md:w-16 md:h-16 rounded-lg mb-3 md:mb-4 flex items-center justify-center ${isDay ? 'bg-amber-100' : 'bg-blue-900/50'}`}>
-                          <reason.icon className={`w-6 h-6 md:w-8 md:h-8 ${isDay ? 'text-amber-600' : 'text-blue-400'}`} />
-                        </div>
-                        <h4 className={`font-semibold mb-2 ${isDay ? 'text-slate-800' : 'text-white'}`}>{reason.title}</h4>
-                        <p className={isDay ? 'text-slate-600' : 'text-slate-300'}>{reason.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                </ul>
               </div>
             )}
 
-            {/* Process Tab */}
-            {activeTab === 'process' && (
-              <div className="space-y-6 md:space-y-8 service-content-sections-compact">
-                <h2 className={`text-xl md:text-2xl font-bold service-section-title-compact ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Installation Process
-                </h2>
-                <div className="space-y-4 md:space-y-6 service-process-list-compact">
-                  {service.installationProcess.map((step, index) => (
-                    <div key={index} className={`flex gap-4 md:gap-6 p-4 md:p-6 rounded-xl backdrop-blur-sm border service-process-item-compact ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200' 
-                        : 'bg-white/10 border-white/20'
-                    }`}>
-                      <div className={`flex-shrink-0 w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center font-bold text-white text-sm md:text-base service-process-number-compact ${
-                        isDay ? 'bg-amber-500' : 'bg-blue-500'
-                      }`}>
-                        {step.step}
-                      </div>
-                      <div className="flex-1 service-process-content-compact">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-2 service-process-header-compact">
-                          <h3 className={`text-base md:text-lg font-semibold service-process-title-compact ${
-                            isDay ? 'text-slate-800' : 'text-white'
-                          }`}>
-                            {step.title}
-                          </h3>
-                          <span className={`text-xs md:text-sm px-2 py-1 md:px-3 md:py-1 rounded-full self-start md:self-center service-process-duration-compact ${
-                            isDay 
-                              ? 'bg-amber-100 text-amber-700' 
-                              : 'bg-blue-900/50 text-blue-300'
-                          }`}>
-                            {step.duration}
-                          </span>
-                        </div>
-                        <p className={`text-sm md:text-base service-process-description-compact ${
-                          isDay ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
+            {service.targetCustomers?.length > 0 && (
+              <div className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+                {sectionHeading('Fit', "Who it's for")}
+                <ul className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
+                  {service.targetCustomers.map((customer) => (
+                    <li
+                      key={customer}
+                      className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 ${chip}`}
+                    >
+                      <Factory
+                        className={`h-4 w-4 shrink-0 ${accentText}`}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0 break-words text-[13px] font-semibold leading-snug">
+                        {customer}
+                      </span>
+                    </li>
                   ))}
-                </div>
-              </div>
-            )}
-
-            {/* Pricing Tab */}
-            {activeTab === 'pricing' && (
-              <div className="space-y-6 md:space-y-8 service-content-sections-compact service-pricing-mobile">
-                <h2 className={`text-xl md:text-2xl font-bold service-section-title-compact ${
-                  isDay ? 'text-slate-800' : 'text-white'
-                }`}>
-                  Quote & Payback Logic
-                </h2>
-                
-                {/* Price Request Section */}
-                <div className={`p-6 md:p-8 rounded-xl backdrop-blur-sm border text-center service-pricing-card-compact ${
-                  isDay 
-                    ? 'bg-white/60 border-amber-200' 
-                    : 'bg-white/10 border-white/20'
-                }`}>
-                  <div className={`text-2xl md:text-3xl font-bold mb-4 service-pricing-title-compact ${
-                    isDay ? 'text-amber-600' : 'text-blue-400'
-                  }`}>
-                    Quote After Survey & Bill Review
-                  </div>
-                  <p className={`text-base md:text-lg mb-6 service-pricing-description-compact ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    Cost depends on plant size, component selection, structure and roof/land condition, evacuation distance, approval scope and battery inclusion. Payback is plant cost divided by annual bill saving from your tariff and daytime use — both are worked out in your proposal, not advertised as fixed figures.
-                  </p>
-                  
-                  {/* Pricing Features */}
-                  <div className="grid md:grid-cols-3 gap-4 mb-6 md:mb-8 service-pricing-features-compact">
-                    <div className={`p-3 md:p-4 rounded-lg service-pricing-feature-compact ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Calculator className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-2 service-pricing-feature-icon-compact ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`font-semibold mb-1 text-sm md:text-base service-pricing-feature-title-compact ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Cost Factors Itemised
-                      </h4>
-                      <p className={`text-xs md:text-sm service-pricing-feature-text-compact ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Size, components, structure, approvals, battery
-                      </p>
-                    </div>
-                    
-                    <div className={`p-3 md:p-4 rounded-lg service-pricing-feature-compact ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Award className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-2 service-pricing-feature-icon-compact ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`font-semibold mb-1 text-sm md:text-base service-pricing-feature-title-compact ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Payback From Your Bill
-                      </h4>
-                      <p className={`text-xs md:text-sm service-pricing-feature-text-compact ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        Tariff, daytime use, export credit, generation
-                      </p>
-                    </div>
-                    
-                    <div className={`p-3 md:p-4 rounded-lg service-pricing-feature-compact ${
-                      isDay ? 'bg-amber-50' : 'bg-blue-900/30'
-                    }`}>
-                      <Shield className={`w-6 h-6 md:w-8 md:h-8 mx-auto mb-2 service-pricing-feature-icon-compact ${
-                        isDay ? 'text-amber-600' : 'text-blue-400'
-                      }`} />
-                      <h4 className={`font-semibold mb-1 text-sm md:text-base service-pricing-feature-title-compact ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Scope in Writing
-                      </h4>
-                      <p className={`text-xs md:text-sm service-pricing-feature-text-compact ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        EPC, net-metering and AMC scope stated upfront
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* CTA Buttons */}
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Link href="/contact" className={`px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 text-center text-sm md:text-base ${
-                      isDay 
-                        ? 'bg-amber-500 text-white hover:bg-amber-600' 
-                        : 'bg-blue-500 text-white hover:bg-blue-600'
-                    }`}>
-                      Start Enquiry on Contact Page
-                    </Link>
-                    <a href="tel:+918818880540" className={`px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold border-2 transition-all duration-300 flex items-center justify-center text-sm md:text-base ${
-                      isDay 
-                        ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white' 
-                        : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
-                    }`}>
-                      <Phone className="w-4 h-4 md:w-5 md:h-5 mr-2" />
-                      Call 8818880540
-                    </a>
-                  </div>
-                </div>
-
-                {/* What's Included */}
-                <div className="service-section-compact">
-                  <h3 className={`text-lg md:text-xl font-bold mb-4 md:mb-6 service-section-subtitle-compact ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    What the Proposal Covers
-                  </h3>
-                  <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-                    <div className={`p-4 md:p-6 rounded-xl backdrop-blur-sm border ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200' 
-                        : 'bg-white/10 border-white/20'
-                    }`}>
-                      <h4 className={`font-semibold mb-3 md:mb-4 text-sm md:text-base ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        System Components
-                      </h4>
-                      <ul className="space-y-2 service-benefits-list-compact">
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Modules as specified in proposal
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Inverter and protection as specified
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Mounting and safety equipment
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Monitoring and control systems
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                    
-                    <div className={`p-4 md:p-6 rounded-xl backdrop-blur-sm border ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200' 
-                        : 'bg-white/10 border-white/20'
-                    }`}>
-                      <h4 className={`font-semibold mb-3 md:mb-4 text-sm md:text-base ${
-                        isDay ? 'text-slate-800' : 'text-white'
-                      }`}>
-                        Services Included
-                      </h4>
-                      <ul className="space-y-2 service-benefits-list-compact">
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Professional installation
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            Net-metering / DISCOM approval support
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            System commissioning and testing
-                          </span>
-                        </li>
-                        <li className="flex items-center gap-2 service-benefit-item-compact">
-                          <CheckCircle className={`w-3 h-3 md:w-4 md:h-4 service-benefit-icon-compact ${
-                            isDay ? 'text-green-600' : 'text-green-400'
-                          }`} />
-                          <span className={`text-xs md:text-sm service-benefit-text-compact ${
-                            isDay ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            OEM warranty terms stated in proposal
-                          </span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            )}
-
-            {/* FAQs Tab */}
-            {activeTab === 'faqs' && (
-              <div className="space-y-6 md:space-y-8">
-                <h2 className={`text-xl md:text-2xl font-bold ${isDay ? 'text-slate-800' : 'text-white'}`}>
-                  Frequently Asked Questions
-                </h2>
-                <div className="space-y-3 md:space-y-4">
-                  {service.faqs.map((faq, index) => (
-                    <div key={index} className={`p-4 md:p-6 rounded-xl backdrop-blur-sm border ${isDay ? 'bg-white/60 border-amber-200' : 'bg-white/10 border-white/20'}`}>
-                      <h4 className={`font-semibold mb-2 md:mb-3 text-sm md:text-base ${isDay ? 'text-slate-800' : 'text-white'}`}>{faq.question}</h4>
-                      <p className={`text-sm md:text-base ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>{faq.answer}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className={`text-sm ${isDay ? 'text-slate-600' : 'text-slate-300'}`}>
-                  Home rooftop solar / PM Surya Ghar subsidy? Sister company <a href="https://www.autosyssolar.com" className="underline font-semibold">Autosys Indore (autosyssolar.com)</a>.
-                </p>
+                </ul>
               </div>
             )}
           </div>
         </section>
 
-        {/* Facility types served */}
-        <section className={`py-6 md:py-12 service-coverage-section-compact ${
-          isDay ? 'bg-blue-50/30' : 'bg-slate-900/30'
-        }`}>
-          <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <h2 className={`text-lg md:text-2xl font-bold mb-4 md:mb-6 text-center service-coverage-title-compact ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Facilities We Serve — Indore, Madhya Pradesh
-            </h2>
-            <div className="flex md:grid md:grid-cols-4 lg:grid-cols-6 gap-3 overflow-x-auto md:overflow-visible scroll-smooth scrollbar-hide pb-2 service-coverage-grid-compact">
-              {['Factories', 'Warehouses', 'Hospitals', 'Schools', 'Commercial Buildings', 'Corporate Campuses'].map((city, index) => (
-                <div key={index} className={`min-w-[100px] md:min-w-0 flex-shrink-0 p-3 md:p-4 rounded-lg backdrop-blur-sm border text-center service-coverage-card-compact ${
-                  isDay 
-                    ? 'bg-white/60 border-blue-200' 
-                    : 'bg-white/10 border-white/20'
-                }`}>
-                  <MapPin className={`w-5 h-5 md:w-6 md:h-6 mx-auto mb-1 md:mb-2 ${
-                    isDay ? 'text-blue-600' : 'text-blue-400'
-                  }`} />
-                  <div className={`text-xs md:text-sm font-medium ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    {city}
+        {/* Process */}
+        <section className="mt-10 sm:mt-14">
+          {sectionHeading(
+            'Process',
+            'Survey → Design → Installation → Net Metering → AMC'
+          )}
+          <div className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+            <ol className="relative">
+              {process.map((step, index) => (
+                <li
+                  key={`${step.title}-${index}`}
+                  className="relative flex gap-4 pb-6 last:pb-0 sm:gap-5"
+                >
+                  {index < process.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-0 left-[17px] top-10 w-px sm:left-[19px] ${
+                        isDay ? 'bg-slate-200' : 'bg-slate-800'
+                      }`}
+                    />
+                  )}
+                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white sm:h-10 sm:w-10">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 pt-1.5">
+                    <h3 className="break-words text-[15px] font-bold leading-snug sm:text-base">
+                      {step.title}
+                    </h3>
+                    <p
+                      className={`mt-1 break-words text-sm leading-relaxed ${muted}`}
+                    >
+                      {step.description}
+                    </p>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        {/* Why Choose Autosys Sunergy Section */}
-        <section className={`py-6 md:py-12 service-why-choose-section-compact ${
-          isDay ? 'bg-amber-50/30' : 'bg-blue-900/20'
-        }`}>
-          <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <h2 className={`text-lg md:text-2xl font-bold mb-4 md:mb-6 text-center service-why-choose-title-compact ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              What the Proposal Makes Clear
-            </h2>
-            <div className="flex md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 overflow-x-auto md:overflow-visible scroll-smooth scrollbar-hide pb-2 service-why-choose-container-compact">
-              {[
-                { icon: Award, title: 'Survey First', subtitle: 'Site, load & bill review' },
-                { icon: Users, title: 'Bill-Linked', subtitle: 'Generation & saving estimate' },
-                { icon: Shield, title: 'OEM Terms', subtitle: 'Warranty stated in proposal' },
-                { icon: TrendingUp, title: 'Payback Logic', subtitle: 'From your tariff & daytime use' },
-                { icon: Target, title: 'Net Metering', subtitle: 'DISCOM support in scope' },
-                { icon: Globe, title: 'AMC / O&M', subtitle: 'Scope agreed in writing' }
-              ].map((item, index) => (
-                <div key={index} className={`min-w-[160px] md:min-w-0 flex-shrink-0 p-4 md:p-6 rounded-lg backdrop-blur-sm border text-center service-why-choose-card-compact ${
-                  isDay 
-                    ? 'bg-white/60 border-amber-200' 
-                    : 'bg-white/10 border-white/20'
-                }`}>
-                  <item.icon className={`w-8 h-8 md:w-10 md:h-10 mx-auto mb-2 md:mb-3 ${
-                    isDay ? 'text-amber-600' : 'text-blue-400'
-                  }`} />
-                  <div className={`text-lg md:text-xl font-bold mb-1 ${
-                    isDay ? 'text-slate-800' : 'text-white'
-                  }`}>
-                    {item.title}
+        {/* Specifications */}
+        {specifications.length > 0 && (
+          <section className="mt-10 sm:mt-14">
+            {sectionHeading('Details', 'Specifications')}
+            <div className={`overflow-hidden rounded-2xl border ${card}`}>
+              <dl className={`divide-y ${divider}`}>
+                {specifications.map(([key, value]) => (
+                  <div
+                    key={key}
+                    className="flex flex-col gap-0.5 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-6"
+                  >
+                    <dt
+                      className={`shrink-0 text-[13px] font-bold uppercase tracking-wide ${muted}`}
+                    >
+                      {key}
+                    </dt>
+                    <dd className="min-w-0 break-words text-[15px] font-medium leading-relaxed sm:text-right">
+                      {value}
+                    </dd>
                   </div>
-                  <div className={`text-sm md:text-base ${
-                    isDay ? 'text-slate-600' : 'text-slate-300'
-                  }`}>
-                    {item.subtitle}
-                  </div>
-                </div>
-              ))}
+                ))}
+              </dl>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* Related Services */}
-        <section className={`py-8 md:py-16 service-related-section-compact ${
-          isDay ? 'bg-amber-50/50' : 'bg-slate-800/50'
-        }`}>
-          <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <h2 className={`text-xl md:text-2xl font-bold mb-6 md:mb-8 text-center service-related-title-compact ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Related Services
-            </h2>
-            <div className="grid md:grid-cols-3 gap-4 md:gap-6 service-related-grid-compact">
-              {service.relatedServices.map((relatedService) => {
+        {/* Service video — only when one is published in Sanity */}
+        {service.videoUrl && (
+          <section className="mt-10 sm:mt-14">
+            {sectionHeading('Watch', 'Service video')}
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-800 bg-black">
+              {videoEmbed ? (
+                <iframe
+                  src={videoEmbed}
+                  title={service.title}
+                  className="h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  src={service.videoUrl}
+                  poster={service.image}
+                  className="h-full w-full object-cover"
+                  controls
+                  playsInline
+                  preload="metadata"
+                />
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* FAQ */}
+        <section className="mt-10 sm:mt-14">
+          {sectionHeading('Questions', 'Frequently asked questions')}
+          <div className={`overflow-hidden rounded-2xl border ${card}`}>
+            <div className={`divide-y ${divider}`}>
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
                 return (
-                  <Link key={relatedService.id} href={`/services/${relatedService.id}`}>
-                    <div className={`p-4 md:p-6 rounded-xl backdrop-blur-sm border transition-all duration-300 hover:scale-105 cursor-pointer service-related-card-compact ${
-                      isDay 
-                        ? 'bg-white/60 border-amber-200 hover:bg-white/80' 
-                        : 'bg-white/10 border-white/20 hover:bg-white/20'
-                    }`}>
-                      <div className="flex items-center gap-3 mb-3 service-related-card-header-compact">
-                        {relatedService.icon && <relatedService.icon className={`w-5 h-5 md:w-6 md:h-6 service-related-card-icon-compact ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`} />}
-                        <h3 className={`font-semibold text-sm md:text-base service-related-card-title-compact ${
-                          isDay ? 'text-slate-800' : 'text-white'
-                        }`}>
-                          {relatedService.title}
-                        </h3>
-                      </div>
-                      <p className={`text-xs md:text-sm service-related-card-description-compact ${
-                        isDay ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        {relatedService.shortDesc}
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-3 text-left sm:px-6"
+                    >
+                      <span className="min-w-0 break-words text-[15px] font-semibold leading-snug">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`h-5 w-5 shrink-0 transition-transform duration-200 ${accentText} ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <p
+                        className={`break-words px-5 pb-5 text-sm leading-relaxed sm:px-6 sm:text-[15px] ${muted}`}
+                      >
+                        {faq.answer}
                       </p>
-                      <div className="mt-3 md:mt-4 flex items-center justify-between service-related-card-footer-compact">
-                        <span className={`font-semibold text-sm md:text-base ${
-                          isDay ? 'text-amber-600' : 'text-blue-400'
-                        }`}>
-                          {relatedService.price}
-                        </span>
-                        <ArrowRight className={`w-3 h-3 md:w-4 md:h-4 ${
-                          isDay ? 'text-slate-400' : 'text-slate-500'
-                        }`} />
-                      </div>
-                    </div>
-                  </Link>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className={`py-12 md:py-16 service-cta-section-compact ${
-          isDay ? 'bg-amber-50' : 'bg-slate-800'
-        }`}>
-          <div className="max-w-4xl mx-auto text-center px-4 md:px-6">
-            <h2 className={`text-2xl md:text-3xl font-bold mb-4 md:mb-6 service-cta-title-compact ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Ready to Size a Plant for Your Facility?
+        {/* Final CTA + sister company */}
+        <section className="mt-10 sm:mt-14">
+          <div className="rounded-2xl bg-blue-700 px-5 py-7 text-white sm:px-8 sm:py-9">
+            <h2 className="break-words text-xl font-bold tracking-tight sm:text-2xl">
+              Ready to size a plant for your facility?
             </h2>
-            <p className={`text-base md:text-lg mb-6 md:mb-8 service-cta-description-compact ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Share facility type, monthly electricity bill, roof area and city — we will judge fit and take it to survey and a bill-linked proposal.
+            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-blue-100">
+              Share facility type, monthly electricity bill, roof area and
+              city — we will judge fit and take it to survey and a bill-linked
+              proposal.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center service-cta-buttons-compact">
-              <a href="tel:+918818880540" className={`px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold transition-all duration-300 text-sm md:text-base ${
-                isDay
-                  ? 'bg-amber-500 text-white hover:bg-amber-600'
-                  : 'bg-blue-500 text-white hover:bg-blue-600'
-              }`}>
-                <span className="flex items-center justify-center gap-2">
-                  <Phone className="w-4 h-4 md:w-5 md:h-5" />
-                  Call Now: +91 8818880540
-                </span>
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-green-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" /> WhatsApp enquiry
               </a>
-              <a href={whatsappEnquiryUrl(service.title)} target="_blank" rel="noopener noreferrer" className="px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold bg-green-600 text-white hover:bg-green-700 transition-all duration-300 text-sm md:text-base">
-                <span className="flex items-center justify-center gap-2">WhatsApp Enquiry</span>
-              </a>
-              <Link href="/contact" className={`px-6 py-3 md:px-8 md:py-4 rounded-xl font-semibold border-2 transition-all duration-300 text-sm md:text-base ${
-                isDay
-                  ? 'border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white'
-                  : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white'
-              }`}>
-                <span className="flex items-center justify-center gap-2">
-                  <Mail className="w-4 h-4 md:w-5 md:h-5" />
-                  Contact Page
-                </span>
+              <Link
+                href={enquiryHref}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50"
+              >
+                {enquiryLabel} <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
+              <a
+                href={`tel:+${WHATSAPP_NUMBER}`}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-blue-300 px-5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+              >
+                <Phone className="h-4 w-4 shrink-0" /> +91 8818880540
+              </a>
             </div>
-            <p className="mt-6 text-sm flex flex-wrap justify-center gap-x-5 gap-y-1">
-              <Link href="/products" className="underline font-semibold text-blue-600">Products</Link>
-              <Link href="/projects" className="underline font-semibold text-blue-600">Projects</Link>
-              <Link href="/contact" className="underline font-semibold text-blue-600">Contact</Link>
-              <a href="https://www.autosyssolar.com" className="underline font-semibold text-blue-600">Home solar: Autosys Indore</a>
-            </p>
           </div>
+          <p className={`mt-4 text-center text-sm leading-relaxed ${muted}`}>
+            Looking for home rooftop solar or PM Surya Ghar subsidy? Visit our
+            sister company{' '}
+            <a
+              href="https://www.autosyssolar.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-semibold underline underline-offset-2 ${accentText}`}
+            >
+              Autosys Indore — autosyssolar.com
+            </a>
+            .
+          </p>
         </section>
 
-        <Footer />
+        {/* Related services */}
+        {related.length > 0 && (
+          <section className="mt-10 sm:mt-14">
+            {sectionHeading('Explore', 'Related services')}
+            <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:-mx-0 lg:px-0">
+              {related.map((relatedService) => (
+                <Link
+                  key={relatedService.id}
+                  href={`/services/${relatedService.id}`}
+                  className={`group flex w-[78%] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 md:w-auto md:max-w-none ${
+                    isDay
+                      ? 'hover:border-blue-300 hover:shadow-[0_12px_32px_-12px_rgba(15,23,42,0.22)]'
+                      : 'hover:border-blue-500/60 hover:shadow-[0_12px_32px_-12px_rgba(59,130,246,0.35)]'
+                  } ${card}`}
+                >
+                  <span className="relative block aspect-[16/10] w-full overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={relatedService.image}
+                      alt={relatedService.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
+                    {(relatedService.imageIsDemo ?? true) && (
+                      <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                        Demo media
+                      </span>
+                    )}
+                  </span>
+                  <span className="flex flex-1 flex-col p-4 sm:p-5">
+                    {relatedService.subcategory && (
+                      <span
+                        className={`text-[11px] font-semibold uppercase tracking-wider ${muted}`}
+                      >
+                        {relatedService.subcategory}
+                      </span>
+                    )}
+                    <span className="mt-1 line-clamp-2 break-words text-[15px] font-semibold leading-snug">
+                      {relatedService.title}
+                    </span>
+                    {relatedService.shortDesc && (
+                      <span
+                        className={`mt-1.5 line-clamp-2 break-words pb-4 text-[13px] leading-relaxed ${muted}`}
+                      >
+                        {relatedService.shortDesc}
+                      </span>
+                    )}
+                    <span
+                      className={`mt-auto flex items-center justify-between gap-2 border-t pt-3 ${divider}`}
+                    >
+                      <span
+                        className={`min-w-0 break-words text-sm font-bold ${accentText}`}
+                      >
+                        {relatedService.price || 'Quote after survey'}
+                      </span>
+                      <ArrowRight
+                        className={`h-4 w-4 shrink-0 ${muted}`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <Footer />
+
+      {/* Sticky enquiry bar — mobile only */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-50 border-t backdrop-blur md:hidden ${
+          isDay
+            ? 'border-slate-200 bg-white/95'
+            : 'border-slate-800 bg-slate-900/95'
+        }`}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="grid grid-cols-2 gap-2.5 px-4 py-2.5">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-green-600 px-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" /> WhatsApp
+          </a>
+          <Link
+            href={enquiryHref}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+          >
+            Enquire <ArrowRight className="h-4 w-4 shrink-0" />
+          </Link>
+        </div>
       </div>
     </div>
   );
