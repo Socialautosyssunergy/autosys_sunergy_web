@@ -7,8 +7,10 @@ import { mediaUrl } from '@/lib/media';
 export const MEDIA_CONFIG = {
   // Main homepage videos
   hero: {
-    main: mediaUrl('videos/Hero_section_video.mp4'),
-    fallback: '/videos/Hero_section_video.mp4'
+    // Approved AI hero video (8s loop, Autosys team on industrial rooftop)
+    main: mediaUrl('videos/hero-sunergy-team.mp4'),
+    fallback: '/videos/hero-sunergy-team.mp4',
+    poster: '/videos/hero-sunergy-team-poster.jpg'
   },
 
   footer: {
