@@ -619,7 +619,24 @@ export default function ServiceDetailPage() {
           </section>
         )}
 
-        {/* FAQ */}
+        {/* FAQ — schema built from the same faqs array that renders
+            below (Sanity faqs when present, SERVICE_FAQS fallback), so
+            FAQPage markup can never drift from visible text. Answers
+            stay in the DOM (hidden when collapsed) for crawlers/AEO. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            }),
+          }}
+        />
         <section className="mt-10 sm:mt-14">
           {sectionHeading('Questions', 'Frequently asked questions')}
           <div className={`overflow-hidden rounded-2xl border ${card}`}>
@@ -644,13 +661,12 @@ export default function ServiceDetailPage() {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <p
+                    <p
+                        hidden={!isOpen}
                         className={`break-words px-5 pb-5 text-sm leading-relaxed sm:px-6 sm:text-[15px] ${muted}`}
                       >
                         {faq.answer}
                       </p>
-                    )}
                   </div>
                 );
               })}
