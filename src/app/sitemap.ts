@@ -9,7 +9,7 @@ const blogPostsQuery = `*[_type == "post" && defined(slug.current) && !(_id in p
 const baseUrl = 'https://www.autosyssunergy.com';
 // Stable content date: lastModified = crawl time on every request is false
 // freshness and teaches Google to ignore the field. Bump when content changes.
-const CONTENT_UPDATED = new Date('2026-12-31T00:00:00+05:30');
+const CONTENT_UPDATED = new Date('2027-01-01T00:00:00+05:30');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Array<[string, number, MetadataRoute.Sitemap[number]['changeFrequency']]> = [
