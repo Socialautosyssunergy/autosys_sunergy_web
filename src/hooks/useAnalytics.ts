@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useCallback } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import * as analytics from '@/utils/analytics';
 
 // Types for analytics
@@ -16,13 +16,15 @@ interface Product {
 
 export function useAnalytics() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
-  // Track page views on route changes
+  // Track page views on route changes. Query string is read from
+  // window.location inside the effect instead of useSearchParams(), which
+  // forces a CSR bailout and empties the server HTML of every page using
+  // this hook (SEO/AEO content must be in the initial HTML).
   useEffect(() => {
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-    analytics.trackPageView(url);
-  }, [pathname, searchParams]);
+    const query = window.location.search;
+    analytics.trackPageView(pathname + query);
+  }, [pathname]);
 
   // Memoized tracking functions
   const trackEvent = useCallback((event: Parameters<typeof analytics.trackEvent>[0]) => {

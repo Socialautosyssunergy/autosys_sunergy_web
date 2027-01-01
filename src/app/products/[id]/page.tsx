@@ -17,7 +17,7 @@ import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
 import { useTheme } from '@/contexts/ThemeContext';
 import type { Product } from '@/data/products/types';
-import { getProductDetailWithFallback, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
+import { getProductDetailWithFallback, getStaticProductDetail, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
 
 /**
  * Product detail — authorised-distributor trading supply.
@@ -66,14 +66,22 @@ function uniqueReal(values?: (string | undefined | null)[]): string[] {
 export default function ProductDetailPage() {
   const params = useParams();
   const { isDay } = useTheme();
+  const productId = params?.id as string | undefined;
+  // Initial render from the static catalogue so server HTML carries the
+  // full content (SEO/AEO); Sanity refresh below still wins after mount.
+  const [initialDetail] = useState(() =>
+    productId ? getStaticProductDetail(productId) : null,
+  );
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [product, setProduct] = useState<Product | null>(null);
-  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(!initialDetail);
+  const [product, setProduct] = useState<Product | null>(
+    initialDetail?.product ?? null,
+  );
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>(
+    initialDetail?.related ?? [],
+  );
   const [activeImage, setActiveImage] = useState(0);
   const galleryRef = useRef<HTMLDivElement>(null);
-
-  const productId = params?.id as string | undefined;
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 10);

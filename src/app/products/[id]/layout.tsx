@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
-import { getProductById } from '@/data/products';
+import { allProducts, getProductById } from '@/data/products';
 
 // Per-product SEO: the detail page itself is a client component, so title,
 // description and canonical live here. Without this every product URL shared
 // the generic /products metadata and none were in the sitemap.
+// Prerender every catalogue product so its full content is in the static
+// HTML (SEO/AEO); Sanity-only slugs still render on demand (dynamicParams
+// defaults to true) and refresh client-side after mount.
+export function generateStaticParams() {
+  return allProducts.map((p) => ({ id: p.id }));
+}
+
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Metadata> {

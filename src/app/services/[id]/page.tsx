@@ -21,6 +21,7 @@ import Footer from '@/components/home/Footer';
 import { useTheme } from '@/contexts/ThemeContext';
 import {
   getServiceDetailWithFallback,
+  getStaticServiceDetail,
   getYouTubeEmbedUrl,
 } from '@/lib/sanityCatalog';
 import type { Service } from '@/data/services/types';
@@ -136,10 +137,12 @@ export default function ServiceDetailPage() {
   const serviceId = params?.id as string;
 
   const [isScrolled, setIsScrolled] = useState(false);
+  // Initial render from the static catalogue so server HTML carries the
+  // full content (SEO/AEO); Sanity refresh below still wins after mount.
   const [detail, setDetail] = useState<{
     service: Service;
     related: Service[];
-  } | null>(null);
+  } | null>(() => (serviceId ? getStaticServiceDetail(serviceId) : null));
   const [detailChecked, setDetailChecked] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -195,7 +198,7 @@ export default function ServiceDetailPage() {
   );
 
   /* ---- loading skeleton ---- */
-  if (!detailChecked) {
+  if (!detailChecked && !detail) {
     return shell(
       <main
         aria-busy="true"

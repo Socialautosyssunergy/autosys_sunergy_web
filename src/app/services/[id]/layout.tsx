@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
-import { getServiceById } from '@/data/services';
+import { allServices, getServiceById } from '@/data/services';
 
 // Per-service SEO: the detail page itself is a client component, so title,
 // description and canonical live here. Without this all 18 service URLs
 // shared the generic /services metadata, so Google saw near-duplicate
 // titles on the exact pages meant to rank for industrial/commercial
 // intent (kept separate from Autosys Indore residential pages).
+// Prerender every catalogue service so its full content is in the static
+// HTML (SEO/AEO); Sanity-only slugs still render on demand (dynamicParams
+// defaults to true) and refresh client-side after mount.
+export function generateStaticParams() {
+  return allServices.map((s) => ({ id: s.id }));
+}
+
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> },
 ): Promise<Metadata> {

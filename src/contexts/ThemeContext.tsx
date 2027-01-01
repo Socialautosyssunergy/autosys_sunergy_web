@@ -75,20 +75,23 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const isDay = theme === 'day';
   const isNight = theme === 'night';
 
-  // Don't render children until theme is loaded to prevent flash
-  if (isLoading) {
-    return <div className="fixed inset-0 bg-white dark:bg-slate-900" />;
-  }
-
+  // Children render immediately (default day theme) so server HTML carries
+  // the full page content for Google/AI crawlers; previously the whole site
+  // SSR'd as an empty shell until mount. The overlay below preserves the
+  // no-flash behaviour for visitors while the saved theme loads, then the
+  // effect above swaps theme and removes it.
   return (
-    <ThemeContext.Provider value={{ 
-      theme, 
-      toggleTheme, 
-      setTheme, 
-      isDay, 
-      isNight 
+    <ThemeContext.Provider value={{
+      theme,
+      toggleTheme,
+      setTheme,
+      isDay,
+      isNight
     }}>
       {children}
+      {isLoading && (
+        <div aria-hidden className="fixed inset-0 z-[9999] bg-white dark:bg-slate-900" />
+      )}
     </ThemeContext.Provider>
   );
 };

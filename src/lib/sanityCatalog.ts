@@ -358,6 +358,46 @@ export async function getProductsWithFallback(): Promise<{
  * One service by slug/id with related services from the same source.
  * Sanity wins when it has the slug; old static ids keep working as fallback.
  */
+/**
+ * Synchronous static-catalogue detail, used as the initial render on detail
+ * pages so the server HTML carries the full service/product content for
+ * Google and AI crawlers instead of a loading skeleton. The async
+ * *WithFallback fetchers below still refresh from Sanity after mount, so
+ * published Sanity content wins for visitors; the static catalogue is the
+ * same data the sitemap and per-page metadata are built from.
+ */
+export function getStaticServiceDetail(slug: string): {
+  service: Service;
+  related: Service[];
+} | null {
+  const service = getServiceById(slug);
+  if (!service) return null;
+  return {
+    service,
+    related: allServices
+      .filter((s) => s.id !== slug && s.userType === service.userType)
+      .slice(0, 3),
+  };
+}
+
+export function getStaticProductDetail(slug: string): {
+  product: Product;
+  related: Product[];
+} | null {
+  const product = getProductById(slug);
+  if (!product) return null;
+  return {
+    product,
+    related: allProducts
+      .filter(
+        (p) =>
+          p.id !== slug &&
+          (p.category === product.category || p.brand === product.brand),
+      )
+      .slice(0, 4),
+  };
+}
+
 export async function getServiceDetailWithFallback(slug: string): Promise<{
   service: Service;
   related: Service[];
@@ -380,15 +420,8 @@ export async function getServiceDetailWithFallback(slug: string): Promise<{
   } catch (error) {
     console.error('Sanity service fetch failed, using static data:', error);
   }
-  const service = getServiceById(slug);
-  if (!service) return null;
-  return {
-    service,
-    related: allServices
-      .filter((s) => s.id !== slug && s.userType === service.userType)
-      .slice(0, 3),
-    source: 'static',
-  };
+  const staticDetail = getStaticServiceDetail(slug);
+  return staticDetail ? { ...staticDetail, source: 'static' } : null;
 }
 
 /**
@@ -420,19 +453,8 @@ export async function getProductDetailWithFallback(slug: string): Promise<{
   } catch (error) {
     console.error('Sanity product fetch failed, using static data:', error);
   }
-  const product = getProductById(slug);
-  if (!product) return null;
-  return {
-    product,
-    related: allProducts
-      .filter(
-        (p) =>
-          p.id !== slug &&
-          (p.category === product.category || p.brand === product.brand),
-      )
-      .slice(0, 4),
-    source: 'static',
-  };
+  const staticDetail = getStaticProductDetail(slug);
+  return staticDetail ? { ...staticDetail, source: 'static' } : null;
 }
 
 // ---------------------------------------------------------------------------
