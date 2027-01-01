@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { preload } from "react-dom";
 import HomePageClient from "@/components/home/HomePageClient";
 import { SITE, whatsappLink } from "@/config/site";
+import { HOME_FAQS } from "@/data/homeFaqs";
 
 export const metadata: Metadata = {
   title: "Industrial & Commercial Solar EPC Company in Madhya Pradesh | Autosys Sunergy",
@@ -34,15 +35,12 @@ const orgJsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    { "@type": "Question", name: "What does Autosys Sunergy do?", acceptedAnswer: { "@type": "Answer", text: "Autosys Sunergy Pvt. Ltd. is a commercial and industrial solar EPC company in Indore, Madhya Pradesh. We design, install and maintain solar plants for factories, warehouses, hospitals, schools and other businesses, and distribute solar panels and inverters." } },
-    { "@type": "Question", name: "How is a factory solar plant sized and priced?", acceptedAnswer: { "@type": "Answer", text: "Plant size depends on your monthly electricity bill, sanctioned load and available roof or ground area. Share your latest bill and roof details on WhatsApp at +91 88188 80540 and we will prepare a site-specific proposal with generation and payback estimates." } },
-    { "@type": "Question", name: "Do you handle net metering and DISCOM paperwork?", acceptedAnswer: { "@type": "Answer", text: "Yes. We handle the MPPKVVCL net-metering application and liaison as part of the EPC scope for projects in Madhya Pradesh." } },
-    { "@type": "Question", name: "What is the payback period for industrial solar in Madhya Pradesh?", acceptedAnswer: { "@type": "Answer", text: "Payback depends on your electricity tariff, daytime consumption, plant size and actual generation. We calculate generation, savings and payback from your electricity bill in the proposal." } },
-    { "@type": "Question", name: "What does solar AMC / O&M cover?", acceptedAnswer: { "@type": "Answer", text: "AMC typically covers scheduled module cleaning, generation monitoring, preventive maintenance, inverter and structure checks, and fault response, with scope fixed in the agreement by plant size and location." } },
-    { "@type": "Question", name: "How much does a factory solar plant cost in Madhya Pradesh?", acceptedAnswer: { "@type": "Answer", text: "Cost depends on plant size, structure, panel and inverter selection and net-metering scope. Share your latest electricity bill and roof area on WhatsApp at +91 88188 80540 for a site-specific proposal." } },
-    { "@type": "Question", name: "I need solar for my home. Whom should I contact?", acceptedAnswer: { "@type": "Answer", text: "Home rooftop solar and PM Surya Ghar subsidy work is handled by our sister company Autosys Indore at autosyssolar.com." } },
-  ],
+  // Built from the same HOME_FAQS the visitor sees, so schema never drifts.
+  mainEntity: HOME_FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
 };
 
 export default function HomePage() {
