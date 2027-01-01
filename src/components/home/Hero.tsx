@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sun, Shield, TrendingUp, Clock } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { MEDIA_CONFIG } from '@/data/mediaConfig';
 import OptimizedVideo from '@/components/ui/OptimizedVideo';
@@ -9,33 +9,7 @@ import OptimizedVideo from '@/components/ui/OptimizedVideo';
 const Hero: React.FC = () => {
   const { theme, isDay } = useTheme();
 
-  // Core offerings shown at hero bottom — one icon family, full labels
-  const cards = [
-    {
-      icon: Sun,
-      title: "Industrial EPC",
-      description: "Factory & warehouse rooftops",
-      href: "/services/industrial-ongrid-rooftop"
-    },
-    {
-      icon: Shield,
-      title: "Net Metering",
-      description: "DISCOM liaison across MP",
-      href: "/services"
-    },
-    {
-      icon: TrendingUp,
-      title: "O&M / AMC",
-      description: "Cleaning, monitoring, upkeep",
-      href: "/services/industrial-solar-maintenance"
-    },
-    {
-      icon: Clock,
-      title: "Distribution",
-      description: "Panels & inverters for partners",
-      href: "/products"
-    }
-  ];
+  // NOTE (2027-01-01, Nitin): hero-bottom offering cards removed — hero content centred instead.
 
   return (
     <section className="relative h-[100svh] min-h-[560px] overflow-hidden hero-section">
@@ -70,9 +44,9 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Hero Content - Add a main content area for mobile */}
-      <div className="absolute inset-0 flex flex-col justify-center items-center z-10 px-4 sm:px-6 lg:px-8 pt-20 pb-60 sm:pb-44 lg:pb-44">
+      <div className="absolute inset-0 flex flex-col justify-center items-center z-10 px-4 sm:px-6 lg:px-8 pt-16 pb-16 sm:pt-20 sm:pb-20">
         {/* Main Hero Text - Add prominent hero text for mobile */}
-        <div className="text-center mb-8 sm:mb-12 lg:mb-16 max-w-4xl">
+        <div className="text-center max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -124,43 +98,8 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Core offerings — 2x2 on mobile, 4 across on desktop */}
-      <div className="absolute bottom-0 left-0 right-0 z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-6">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: "easeOut" }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4"
-          >
-            {cards.map((card, index) => (
-              <motion.a
-                key={card.title}
-                href={card.href}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.65 + index * 0.08, ease: "easeOut" }}
-                className="group flex items-start gap-3 rounded-2xl border border-white/15 bg-slate-950/45 p-4 lg:p-5 backdrop-blur-xl shadow-lg shadow-black/20 transition-colors duration-300 hover:border-amber-300/40 hover:bg-slate-950/60"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
-                  <card.icon className="h-5 w-5" strokeWidth={2} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[15px] lg:text-base font-semibold leading-snug text-white">
-                    {card.title}
-                  </span>
-                  <span className="mt-1 block text-[13px] lg:text-sm leading-snug text-white/75">
-                    {card.description}
-                  </span>
-                </span>
-              </motion.a>
-            ))}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Scroll cue — desktop only, clear of the cards */}
-      <div className="absolute bottom-44 left-1/2 z-10 hidden -translate-x-1/2 lg:flex flex-col items-center">
+      {/* Scroll cue — bottom centre */}
+      <div className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center sm:bottom-7">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
