@@ -63,6 +63,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
   icons: {
     icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },
     ],
     apple: [

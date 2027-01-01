@@ -218,7 +218,7 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       <meta name="twitter:data2" content={post.category.name} />
 
       {/* Favicon and App Icons */}
-      <link rel="icon" href="/favicon.ico" />
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/Autosys_sunergy_logo_v2.jpg" />
 
       {/* Preconnect to external domains */}
