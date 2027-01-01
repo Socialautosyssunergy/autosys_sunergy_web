@@ -21,8 +21,8 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/api/', '/admin/', '/studio/'] },
-      { userAgent: AI_CRAWLERS, allow: '/', disallow: ['/api/', '/admin/', '/studio/'] },
+      { userAgent: '*', allow: '/', disallow: ['/api/', '/admin/', '/studio/', '/offline.html'] },
+      { userAgent: AI_CRAWLERS, allow: '/', disallow: ['/api/', '/admin/', '/studio/', '/offline.html'] },
     ],
     sitemap: 'https://www.autosyssunergy.com/sitemap.xml',
   };

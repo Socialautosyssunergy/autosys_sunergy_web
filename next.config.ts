@@ -127,6 +127,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Utility files must never be indexed as thin/blank pages.
+      {
+        source: '/offline.html',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/sw.js',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       {
         source: '/_next/static/(.*)',
         headers: [
