@@ -125,11 +125,12 @@ export const PremiumHero = ({
       {/* Content */}
       <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
         <div className="space-y-6 animate-fade-in-up">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
+          {/* H2, not H1: this card sits under the page heading. */}
+          <h2 className="text-5xl md:text-7xl font-bold text-white mb-6">
             <span className="bg-gradient-to-r from-white via-blue-100 to-emerald-100 bg-clip-text text-transparent">
               {title}
             </span>
-          </h1>
+          </h2>
           <p className="text-xl md:text-2xl text-white/90 font-medium">
             {subtitle}
           </p>

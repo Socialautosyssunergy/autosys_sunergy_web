@@ -50,17 +50,20 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      {/* Screen-reader / crawler summary. Headings are <p> on purpose: the
+          visible hero already carries the page's single H1, and a second
+          H1 here split the heading outline. Text is unchanged. */}
       <section aria-label="Industrial and commercial solar EPC in Madhya Pradesh" className="sr-only">
-        <h1>Industrial &amp; Commercial Solar EPC Company in Madhya Pradesh</h1>
+        <p><strong>Industrial &amp; Commercial Solar EPC Company in Madhya Pradesh</strong></p>
         <p>Autosys Sunergy Pvt. Ltd., based at Pologround Industrial Area, Indore, designs, installs and maintains solar power plants for factories, warehouses, hospitals, schools and commercial buildings across Madhya Pradesh.</p>
-        <h2>What we do</h2>
+        <p><strong>What we do</strong></p>
         <ul>
           <li>Industrial solar EPC — rooftop and ground-mounted plants for manufacturing units</li>
           <li>Commercial rooftop solar — warehouses, hospitals, schools, showrooms and offices</li>
           <li>Solar O&amp;M and AMC — cleaning, monitoring and maintenance</li>
           <li>Trading and distribution — solar panels, inverters and structures for partners</li>
         </ul>
-        <h2>Start with your electricity bill</h2>
+        <p><strong>Start with your electricity bill</strong></p>
         <p>Share your monthly bill, facility type and roof area, and we will size the plant and share a proposal. Call {SITE.phoneDisplay} or message us on WhatsApp.</p>
         <p>
           <a href={whatsappLink("Hello Autosys Sunergy, I want a solar plant for my factory/business. My monthly electricity bill is around Rs ____ and roof area is ____ sq ft.")}>WhatsApp enquiry</a>

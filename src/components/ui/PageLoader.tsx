@@ -42,11 +42,12 @@ export default function PageLoader() {
         </div>
 
         {/* Company Name */}
-        <h1 className={`text-2xl font-bold mb-2 ${
+        {/* Not an H1: a loader must never compete with the page heading. */}
+        <p className={`text-2xl font-bold mb-2 ${
           isDay ? 'text-slate-800' : 'text-slate-100'
         }`}>
           Autosys Sunergy
-        </h1>
+        </p>
         <p className={`text-sm mb-8 ${
           isDay ? 'text-slate-600' : 'text-slate-400'
         }`}>
