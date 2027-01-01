@@ -35,9 +35,25 @@ export default async function Layout(
       { '@type': 'ListItem', position: 3, name: product.title, item: `https://www.autosyssunergy.com/products/${product.id}` },
     ],
   };
+  // No offers/price/rating in schema: dealer rates are enquiry-only
+  // (+91 8818880540) and no verified review data exists — schema must
+  // never claim what the page cannot prove.
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `https://www.autosyssunergy.com/products/${product.id}#product`,
+    name: product.title,
+    description: product.shortDesc,
+    brand: { '@type': 'Brand', name: product.brand },
+    model: product.model,
+    category: product.category,
+    ...(product.image ? { image: product.image.startsWith('http') ? product.image : `https://www.autosyssunergy.com${product.image}` } : {}),
+    url: `https://www.autosyssunergy.com/products/${product.id}`,
+  };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       {children}
     </>
   );

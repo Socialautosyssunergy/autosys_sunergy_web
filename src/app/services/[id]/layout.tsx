@@ -37,9 +37,25 @@ export default async function Layout(
       { '@type': 'ListItem', position: 3, name: service.title, item: `https://www.autosyssunergy.com/services/${service.id}` },
     ],
   };
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `https://www.autosyssunergy.com/services/${service.id}#service`,
+    name: service.title,
+    description: service.shortDesc,
+    serviceType: 'Industrial and commercial solar EPC',
+    provider: { '@id': 'https://www.autosyssunergy.com/#organization' },
+    areaServed: [
+      { '@type': 'City', name: 'Indore' },
+      { '@type': 'State', name: 'Madhya Pradesh' },
+    ],
+    url: `https://www.autosyssunergy.com/services/${service.id}`,
+    telephone: '+91 8818880540',
+  };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       {children}
     </>
   );
