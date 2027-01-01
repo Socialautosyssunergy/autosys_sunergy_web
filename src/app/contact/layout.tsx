@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'Contact Autosys Sunergy — Industrial Solar Enquiry',
   description: 'Share your facility type, monthly electricity bill and roof area for an industrial or commercial solar proposal. Call/WhatsApp +91 88188 80540, Indore.',
   alternates: { canonical: 'https://www.autosyssunergy.com/contact' },
-  openGraph: { title: 'Contact Autosys Sunergy — Industrial Solar Enquiry', description: 'Share your facility type, monthly electricity bill and roof area for an industrial or commercial solar proposal. Call/WhatsApp +91 88188 80540, Indore.', url: 'https://www.autosyssunergy.com/contact', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'Contact Autosys Sunergy — Industrial Solar Enquiry', description: 'Share your facility type, monthly electricity bill and roof area for an industrial or commercial solar proposal. Call/WhatsApp +91 88188 80540, Indore.', url: 'https://www.autosyssunergy.com/contact', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Contact Autosys Sunergy — Industrial Solar Enquiry', description: 'Share your facility type, monthly electricity bill and roof area for an industrial or commercial solar proposal. Call/WhatsApp +91 88188 80540, Indore.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

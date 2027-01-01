@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy',
   description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.',
   alternates: { canonical: 'https://www.autosyssunergy.com/services' },
-  openGraph: { title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy', description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/services', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy', description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/services', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy', description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList',

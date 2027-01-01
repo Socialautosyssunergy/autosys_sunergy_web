@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore',
   description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.',
   alternates: { canonical: 'https://www.autosyssunergy.com/about' },
-  openGraph: { title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', url: 'https://www.autosyssunergy.com/about', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', url: 'https://www.autosyssunergy.com/about', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

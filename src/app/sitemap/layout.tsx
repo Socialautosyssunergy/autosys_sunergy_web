@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'Sitemap — Autosys Sunergy, Industrial Solar EPC Indore',
   description: 'All pages of Autosys Sunergy Pvt. Ltd. — industrial and commercial solar EPC services, projects, products and blog, Indore, Madhya Pradesh. Call +91 8818880540.',
   alternates: { canonical: 'https://www.autosyssunergy.com/sitemap' },
-  openGraph: { title: 'Sitemap — Autosys Sunergy, Industrial Solar EPC Indore', description: 'All pages of Autosys Sunergy Pvt. Ltd. — industrial and commercial solar EPC services, projects, products and blog, Indore, Madhya Pradesh.', url: 'https://www.autosyssunergy.com/sitemap', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'Sitemap — Autosys Sunergy, Industrial Solar EPC Indore', description: 'All pages of Autosys Sunergy Pvt. Ltd. — industrial and commercial solar EPC services, projects, products and blog, Indore, Madhya Pradesh.', url: 'https://www.autosyssunergy.com/sitemap', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Sitemap — Autosys Sunergy, Industrial Solar EPC Indore', description: 'All pages of Autosys Sunergy Pvt. Ltd. — industrial and commercial solar EPC services, projects, products and blog, Indore, Madhya Pradesh.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }

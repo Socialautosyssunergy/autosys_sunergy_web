@@ -236,7 +236,7 @@ export class SEOReportGenerator {
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+91-9876543210",
+          "telephone": "+91-8818880540",
           "contactType": "Customer Service",
           "areaServed": "IN",
           "availableLanguage": ["Hindi", "English"]

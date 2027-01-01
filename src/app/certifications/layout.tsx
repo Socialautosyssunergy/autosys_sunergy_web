@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'Certifications & Empanelments | Autosys Sunergy',
   description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.',
   alternates: { canonical: 'https://www.autosyssunergy.com/certifications' },
-  openGraph: { title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.', url: 'https://www.autosyssunergy.com/certifications', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.', url: 'https://www.autosyssunergy.com/certifications', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

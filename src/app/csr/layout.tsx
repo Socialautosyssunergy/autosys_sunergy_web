@@ -7,7 +7,8 @@ export const metadata: Metadata = {
   title: 'Responsibility & Community | Autosys Sunergy',
   description: 'Safe installation practice, local employment and solar awareness by Autosys Sunergy Pvt. Ltd., Indore.',
   alternates: { canonical: 'https://www.autosyssunergy.com/csr' },
-  openGraph: { title: 'Responsibility & Community | Autosys Sunergy', description: 'Safe installation practice, local employment and solar awareness by Autosys Sunergy Pvt. Ltd., Indore.', url: 'https://www.autosyssunergy.com/csr', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+  openGraph: { title: 'Responsibility & Community | Autosys Sunergy', description: 'Safe installation practice, local employment and solar awareness by Autosys Sunergy Pvt. Ltd., Indore.', url: 'https://www.autosyssunergy.com/csr', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Responsibility & Community | Autosys Sunergy', description: 'Safe installation practice, local employment and solar awareness by Autosys Sunergy Pvt. Ltd., Indore.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
