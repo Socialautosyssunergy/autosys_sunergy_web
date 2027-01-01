@@ -18,7 +18,7 @@ export async function generateMetadata(
   const product = getProductById(id);
   if (!product) return { title: 'Product | Autosys Sunergy' };
   const title = `${product.title} — Dealer & Bulk Supply | Autosys Sunergy`;
-  const description = `${product.shortDesc} Authorised distributor supply for dealers, installers and EPC companies in Madhya Pradesh. Rate and stock on enquiry: +91 8818880540.`;
+  const description = `${product.shortDesc} Dealer/bulk supply in MP — rate on enquiry: 8818880540.`;
   return {
     title,
     description,

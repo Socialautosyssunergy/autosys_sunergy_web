@@ -19,8 +19,8 @@ export async function generateMetadata(
   const { id } = await params;
   const service = getServiceById(id);
   if (!service) return { title: 'Service | Autosys Sunergy' };
-  const title = `${service.title} in Indore, Madhya Pradesh | Autosys Sunergy`;
-  const description = `${service.shortDesc}. Industrial and commercial solar by Autosys Sunergy Pvt. Ltd., Indore — sized from your bill, load and roof survey. Enquiry: +91 8818880540.`;
+  const title = `${service.title} in Indore | Autosys Sunergy`;
+  const description = `${service.shortDesc} — Autosys Sunergy, Indore (industrial/commercial EPC, MP). Call 8818880540.`;
   return {
     title,
     description,

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { project } = await find(id);
   if (!project) return { title: 'Project Not Found | Autosys Sunergy', robots: { index: false, follow: false } };
   const title = `${project.client} ${formatCapacity(project.capacityKw)} Solar Project, ${project.city}`;
-  const description = `${formatCapacity(project.capacityKw)} on-grid solar system for ${project.client} (${project.sector}) in ${project.location} by Autosys Sunergy, industrial solar EPC in Madhya Pradesh. Enquiry: +91 8818880540.`;
+  const description = `${formatCapacity(project.capacityKw)} on-grid solar for ${project.client} (${project.sector}), ${project.location} — Autosys Sunergy, Indore. Call 8818880540.`;
   const url = `https://www.autosyssunergy.com/projects/${project.slug}`;
   return {
     title,
