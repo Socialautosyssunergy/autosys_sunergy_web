@@ -111,5 +111,43 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  return <BlogPostContent post={post} />;
+  const url = `https://www.autosyssunergy.com/blog/${post.slug.current}`;
+  const authorName = typeof post.author === 'string' ? post.author : post.author?.name;
+  // BlogPosting schema was missing entirely — AEO/Google had no article entity,
+  // publisher or dates to cite. Publisher links to the shared #organization.
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    description: post.metaDescription || post.excerpt || post.title,
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.publishDate,
+    dateModified: post.lastModified || post.publishDate,
+    ...(post.category?.name ? { articleSection: post.category.name } : {}),
+    ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
+    author: authorName
+      ? { '@type': 'Person', name: authorName }
+      : { '@id': 'https://www.autosyssunergy.com/#organization' },
+    publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+    inLanguage: 'en-IN',
+  };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.autosyssunergy.com' },
+      { '@type': 'ListItem', position: 2, name: 'Industrial Solar Blog', item: 'https://www.autosyssunergy.com/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <BlogPostContent post={post} />
+    </>
+  );
 }

@@ -35,7 +35,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!project) notFound();
   const related = projects.filter(p => p.slug !== project.slug && (p.sector === project.sector || p.city === project.city)).slice(0, 4);
   const schema = { '@context': 'https://schema.org', '@type': 'Project',
+    '@id': `https://www.autosyssunergy.com/projects/${project.slug}#project`,
     name: `${project.client} — ${formatCapacity(project.capacityKw)} on-grid solar`,
+    description: `${formatCapacity(project.capacityKw)} ${project.system.toLowerCase()} for a ${project.sector.toLowerCase()} facility at ${project.location}, installed by Autosys Sunergy (industrial & commercial solar EPC, Madhya Pradesh). Enquiry: +91 8818880540.`,
+    url: `https://www.autosyssunergy.com/projects/${project.slug}`,
+    provider: { '@id': 'https://www.autosyssunergy.com/#organization' },
     location: { '@type': 'Place', name: project.location },
     ...(project.proofUrl ? { sameAs: project.proofUrl } : {}) };
   const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
