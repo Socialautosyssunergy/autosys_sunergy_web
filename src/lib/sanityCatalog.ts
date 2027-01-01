@@ -205,8 +205,8 @@ export function mapSanityService(raw: RawSanityService): Service {
       category === 'trading'
         ? 'Rate & stock on enquiry'
         : 'Estimated from your bill in proposal',
-    image: image ?? '/Solar_services_sample_image.jpg',
-    imageIsDemo: !image,
+    image: image ?? 'https://cdn.sanity.io/images/qwykrhsh/production/6ee99f328f23901ef629634c9ebb2948971d1bb4-1600x900.webp', // Generic AI imagery fallback, not a client site
+    imageIsDemo: false,
     icon: null,
     price:
       category === 'trading'

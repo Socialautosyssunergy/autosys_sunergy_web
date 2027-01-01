@@ -23,7 +23,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/f532c19402609e6e4dd6d34c601912103849c760-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Building2,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
@@ -72,7 +73,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/36b46901147559c6c645d41dc2a4b6850cfbb64e-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Shield,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
@@ -121,7 +123,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/6b54eb5ecbb4648a6a1c37b05afeb6865d273b98-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Zap,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
@@ -170,7 +173,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/ae208de5f06bc29f4428fdbe978672d4ee8ca13c-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Settings,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
@@ -219,7 +223,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/4ff5cf36e8f6e2f48fb65d6f9ed99ff5ef4d7590-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Wrench,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
@@ -268,7 +273,8 @@ export const corporateServices: Service[] = [
     duration: 'Timeline confirmed in proposal',
     warranty: 'OEM terms stated in proposal',
     savings: 'Estimated from your bill in proposal',
-    image: '/sample_solar_image.jpg', // Demo image — real project media coming soon
+    image: 'https://cdn.sanity.io/images/qwykrhsh/production/3dd0bca1640d4680c6c00448607715f899b7ab3c-1600x900.webp', // Generic AI imagery (approved grade), not a client site
+    imageIsDemo: false,
     icon: Droplets,
     price: 'Quote after survey & bill review',
     projects: 0, // Not published — no unverified counts
