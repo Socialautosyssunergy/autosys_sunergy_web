@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     }),
     DEFAULT_MIDGROW_CONFIG
   ),
+  verification: {
+    google: '-lhwud3AIlDE_JSmNK4c0sVd-T0SfOKhzt9NQGNSmp0',
+  },
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -112,10 +115,6 @@ export default function RootLayout({
         {/* Midgrow Studio - Entity Links */}
         <link rel="author" href="https://www.midgrow.studio" />
         <link rel="publisher" href="https://www.midgrow.studio" />
-        {/* RSS discovery: feed exists at /feed.xml but no head signal pointed
-            crawlers/readers to it; child canonical alternates would override
-            a metadata alternates.types entry, so the link lives in head. */}
-        <link rel="alternate" type="application/rss+xml" title="Autosys Sunergy — Industrial & Commercial Solar Blog" href="https://www.autosyssunergy.com/feed.xml" />
 
         {/* Midgrow Studio - Organization Schema */}
         <script
