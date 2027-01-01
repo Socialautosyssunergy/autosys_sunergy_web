@@ -87,12 +87,43 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // API responses are never publicly cached by default: enquiry and
+      // admin routes carry lead data (name/phone/message), and a shared
+      // cache must never store or replay them. Only the public catalogue
+      // list endpoints below (GET-only, no personal data) opt back in.
       {
         source: '/api/(.*)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=3600, s-maxage=3600',
+            value: 'no-store',
+          },
+        ],
+      },
+      {
+        source: '/api/products',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, s-maxage=300, stale-while-revalidate=600',
+          },
+        ],
+      },
+      {
+        source: '/api/services',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, s-maxage=300, stale-while-revalidate=600',
+          },
+        ],
+      },
+      {
+        source: '/api/blog',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=300, s-maxage=300, stale-while-revalidate=600',
           },
         ],
       },
