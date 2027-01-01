@@ -6,7 +6,7 @@ import product from './product'
 import project from './project'
 import siteMedia from './siteMedia'
 
-// Sanity (project qepvii24, dataset production): services, products, blog,
+// Sanity (project qwykrhsh, dataset production): services, products, blog,
 // projects aur site media. Jab tak Sanity mein service/product documents
 // publish nahi hote, website static data (src/data) dikhati hai.
 export const schemaTypes = [

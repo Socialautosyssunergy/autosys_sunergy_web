@@ -1,7 +1,7 @@
 /**
  * Sanity CMS Integration — Services, Products, Blog, Projects, Site Media
  *
- * Sanity project qepvii24, dataset production.
+ * Sanity project qwykrhsh, dataset production.
  * - Services/Products: published Sanity documents win; until any are
  *   published (or if the fetch fails) pages fall back to the static
  *   catalogue in src/data. See src/lib/sanityCatalog.ts.

@@ -1,6 +1,6 @@
 /**
  * DEMO MEDIA — placeholder only, replace with real client media.
- * Source of truth for site media is Sanity (project qepvii24, dataset production,
+ * Source of truth for site media is Sanity (project qwykrhsh, dataset production,
  * schema `siteMedia`); these local files are fallback until real assets are
  * uploaded in Sanity Studio. Every entry must stay marked demo:true and be
  * shown with a DEMO badge in UI. Replace list: see DEMO_MEDIA_REPLACEMENT below.

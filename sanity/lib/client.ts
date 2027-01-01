@@ -4,11 +4,11 @@ import { SanityImageSource } from '@sanity/image-url/lib/types/types';
 
 // Sanity client configuration
 export const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'qepvii24',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'qwykrhsh',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
   apiVersion: '2023-10-01',
   useCdn: process.env.NODE_ENV === 'production',
-  token: process.env.SANITY_API_TOKEN, // Required for preview mode and mutations
+  // Public dataset: no token on the main client (an old-project env token would 401 here). Preview client below keeps the env token.
 });
 
 // Image URL builder

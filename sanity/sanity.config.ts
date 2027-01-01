@@ -8,7 +8,7 @@ import {schemaTypes} from './schemas'
 
 /**
  * Sanity CMS Configuration — Autosys Sunergy
- * Project qepvii24, dataset production. Studio: /studio
+ * Project qwykrhsh, dataset production. Studio: /studio
  *
  * Desk structure (simple labels):
  * - Services    -> /services page ki services
@@ -25,7 +25,7 @@ export default defineConfig({
   name: 'default',
   title: 'AutoSys Sunergy CMS',
 
-  projectId: 'qepvii24',
+  projectId: 'qwykrhsh',
   dataset: 'production',
 
   plugins: [

@@ -1,7 +1,7 @@
 /**
  * Sanity catalogue data layer — Services & Products.
  *
- * Sanity project qepvii24, dataset production (client in sanity/lib/client.ts).
+ * Sanity project qwykrhsh, dataset production (client in sanity/lib/client.ts).
  * Pages call the *WithFallback fetchers: published, active Sanity documents
  * win; when Sanity has no documents (or the fetch fails) the current static
  * catalogue in src/data is returned unchanged, so /services and /products

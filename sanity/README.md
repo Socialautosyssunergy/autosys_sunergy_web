@@ -124,7 +124,7 @@ The Sanity Studio is accessible at `/studio` in your Next.js app.
 ## Environment Variables Required
 
 ```env
-NEXT_PUBLIC_SANITY_PROJECT_ID=qepvii24
+NEXT_PUBLIC_SANITY_PROJECT_ID=qwykrhsh
 NEXT_PUBLIC_SANITY_DATASET=production
 SANITY_API_TOKEN=your_api_token_here
 ```
