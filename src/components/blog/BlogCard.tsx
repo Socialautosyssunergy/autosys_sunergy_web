@@ -195,7 +195,7 @@ const BlogCard: React.FC<BlogCardProps> = ({
                 <p className={`text-sm font-medium ${
                   isDay ? 'text-slate-800' : 'text-white'
                 }`}>
-                  {typeof post.author === 'string' ? post.author : post.author?.name || 'AutoSys Sunergy Team'}
+                  {typeof post.author === 'string' ? post.author : post.author?.name || 'Autosys Sunergy Team'}
                 </p>
                 <p className={`text-xs ${
                   isDay ? 'text-slate-500' : 'text-slate-400'

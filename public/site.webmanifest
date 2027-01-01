@@ -1,0 +1,17 @@
+{
+  "name": "Autosys Sunergy \u2014 Industrial & Commercial Solar",
+  "short_name": "Autosys Sunergy",
+  "description": "Industrial and commercial solar EPC in Indore and Madhya Pradesh. Home rooftop solar: sister company Autosys Indore (autosyssolar.com). Call 8818880540.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/Autosys_sunergy_logo_v2.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

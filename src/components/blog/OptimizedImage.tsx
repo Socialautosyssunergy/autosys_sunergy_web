@@ -155,7 +155,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
       
       <Image
         src={imageUrl}
-        alt={alt || 'AutoSys Sunergy Blog Image'}
+        alt={alt || 'Autosys Sunergy Blog Image'}
         width={fill ? undefined : width}
         height={fill ? undefined : calculatedHeight}
         fill={fill}

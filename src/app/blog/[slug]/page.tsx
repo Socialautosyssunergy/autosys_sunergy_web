@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   
   if (!post) {
     return {
-      title: 'Blog Post Not Found | AutoSys Sunergy',
+      title: 'Blog Post Not Found | Autosys Sunergy',
       description: 'The requested blog post was not found.',
       robots: { index: false, follow: false },
     };
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         }
       ],
       url: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
-      siteName: 'AutoSys Sunergy',
+      siteName: 'Autosys Sunergy',
       authors: [authorName],
       publishedTime: post.publishDate,
       modifiedTime: post.lastModified || post.publishDate,

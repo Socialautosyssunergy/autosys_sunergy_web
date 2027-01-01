@@ -166,7 +166,7 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt" content={post.coverImage.alt || post.title} />
       <meta property="og:url" content={url} />
-      <meta property="og:site_name" content="AutoSys Sunergy" />
+      <meta property="og:site_name" content="Autosys Sunergy" />
       <meta property="og:locale" content="en_IN" />
       <meta property="article:published_time" content={new Date(post.publishDate).toISOString()} />
       <meta property="article:modified_time" content={new Date(post.lastModified || post.publishDate).toISOString()} />
@@ -182,8 +182,8 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       <meta name="twitter:description" content={post.metaDescription || post.excerpt} />
       <meta name="twitter:image" content={getImageUrl(1200, 630)} />
       <meta name="twitter:image:alt" content={post.coverImage.alt || post.title} />
-      <meta name="twitter:creator" content="@AutoSysSunergy" />
-      <meta name="twitter:site" content="@AutoSysSunergy" />
+      <meta name="twitter:creator" content="@AutosysSunergy" />
+      <meta name="twitter:site" content="@AutosysSunergy" />
 
       {/* Additional Meta Tags */}
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />

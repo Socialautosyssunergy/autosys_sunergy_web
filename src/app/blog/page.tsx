@@ -15,28 +15,28 @@ export const metadata: Metadata = {
     'solar maintenance tips',
     'government solar policies',
     'solar ROI analysis',
-    'AutoSys Sunergy',
+    'Autosys Sunergy',
     'solar technology updates'
   ],
-  authors: [{ name: 'AutoSys Sunergy Team' }],
+  authors: [{ name: 'Autosys Sunergy Team' }],
   openGraph: {
     type: 'website',
     title: 'Industrial Solar Blog | Autosys Sunergy, Indore',
-    description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates from AutoSys Sunergy.',
+    description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates from Autosys Sunergy.',
     images: [
       {
         url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
         width: 1200,
         height: 630,
-        alt: 'AutoSys Sunergy Solar Blog - Latest Solar Energy Insights',
+        alt: 'Autosys Sunergy Solar Blog - Latest Solar Energy Insights',
       }
     ],
     url: 'https://www.autosyssunergy.com/blog',
-    siteName: 'AutoSys Sunergy',
+    siteName: 'Autosys Sunergy',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Solar Energy Blog | AutoSys Sunergy',
+    title: 'Solar Energy Blog | Autosys Sunergy',
     description: 'Expert insights on solar energy, installation guides, and industry updates.',
     images: ['https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg'],
   },
@@ -90,12 +90,13 @@ export default async function BlogPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'AutoSys Sunergy Solar Energy Blog',
+    name: 'Autosys Sunergy Solar Energy Blog',
     description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates.',
     url: 'https://www.autosyssunergy.com/blog',
     publisher: {
       '@type': 'Organization',
-      name: 'AutoSys Sunergy',
+      '@id': 'https://www.autosyssunergy.com/#organization',
+      name: 'Autosys Sunergy Pvt. Ltd.',
       url: 'https://www.autosyssunergy.com',
       logo: {
         '@type': 'ImageObject',
@@ -113,14 +114,20 @@ export default async function BlogPage() {
         datePublished: post.publishDate,
         author: {
           '@type': 'Person',
-          name: typeof post.author === 'string' ? post.author : post.author?.name || 'AutoSys Sunergy Team'
+          name: typeof post.author === 'string' ? post.author : post.author?.name || 'Autosys Sunergy Team'
         }
       }))
     }
   };
 
+  const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.autosyssunergy.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.autosyssunergy.com/blog' },
+  ] };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"

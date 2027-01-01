@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from 'react';
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
@@ -35,7 +35,12 @@ const geistMono = Geist_Mono({
   fallback: ['monospace'],
 });
 
+export const viewport: Viewport = {
+  themeColor: '#3b82f6',
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.autosyssunergy.com'),
   ...enhanceMetadataWithMidgrow(
     generatePageMetadata('home', {
       title: "Industrial & Commercial Solar EPC Company in Madhya Pradesh | Autosys Sunergy",
@@ -55,6 +60,7 @@ export const metadata: Metadata = {
     }),
     DEFAULT_MIDGROW_CONFIG
   ),
+  manifest: '/site.webmanifest',
   icons: {
     icon: [
       { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },

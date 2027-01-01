@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { userTypes, getServicesByUserType, sortServices } from '@/data/services';
 import { getServicesWithFallback } from '@/lib/sanityCatalog';
 import type { Service } from '@/data/services/types';
+import { SERVICES_FAQS as FAQS } from '@/data/servicesFaqs';
 
 const WHATSAPP_ENQUIRY_URL = 'https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20an%20industrial%2Fcommercial%20solar%20enquiry.%0AFacility%20type%3A%20%0AMonthly%20electricity%20bill%3A%20%0ARoof%20area%3A%20%0ACity%3A%20';
 
@@ -19,14 +20,6 @@ const PROCESS = [
   { step: '05', title: 'AMC / O&M', desc: 'Monitoring, cleaning, maintenance and reporting.' },
 ];
 
-const FAQS = [
-  { question: 'What decides the cost of an industrial or commercial solar plant?', answer: 'Plant size, module and inverter selection, mounting structure and roof/land condition, cable and evacuation distance, net-metering and approval scope, and whether battery storage is included. That is why we quote after a site survey and bill review instead of publishing a per-kW rate that may not fit your facility.' },
-  { question: 'How is payback calculated — and why don\u2019t you quote a fixed period?', answer: 'Payback is plant cost divided by the annual bill saving. The saving depends on your tariff, how much solar generation you consume on site during the day, export credit for surplus units, and actual generation at your site. We work this out from your electricity bill and load pattern in the proposal.' },
-  { question: 'How does net metering work with MPPKVVCL in Madhya Pradesh?', answer: 'Solar power is used on site first and surplus is exported to the grid through a bi-directional meter; your bill is adjusted as per the DISCOM\u2019s prevailing rules. Application, approvals, meter installation and grid synchronisation are supported as part of our EPC scope, subject to DISCOM approval and timelines.' },
-  { question: 'What does AMC / O&M cover after installation?', answer: 'A defined scope agreed in writing: scheduled cleaning, preventive inspection and electrical checks, generation monitoring, fault reporting and corrective action, with performance reporting. Visit frequency and response terms are stated in the AMC.' },
-  { question: 'What happens during a power cut? Do I need a hybrid system?', answer: 'A standard grid-tied plant shuts down during a power cut for grid safety, so it gives bill reduction but no backup. If outages affect critical loads, a hybrid plant with battery storage can keep agreed critical loads running. Battery size follows your critical load and backup duration.' },
-  { question: 'I need solar for my home / PM Surya Ghar subsidy. Is this the right company?', answer: 'Autosys Sunergy serves industrial and commercial facilities. For home rooftop solar and PM Surya Ghar subsidy enquiries, please visit our sister company Autosys Indore at autosyssolar.com.' },
-];
 
 export default function ServicesPage() {
   const [isScrolled, setIsScrolled] = useState(false);

@@ -7,6 +7,9 @@ import { allProducts } from '@/data/products';
 interface BlogPost { slug: string; _updatedAt?: string; publishDate?: string; }
 const blogPostsQuery = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] { "slug": slug.current, publishDate, _updatedAt } | order(publishDate desc)`;
 const baseUrl = 'https://www.autosyssunergy.com';
+// Stable content date: lastModified = crawl time on every request is false
+// freshness and teaches Google to ignore the field. Bump when content changes.
+const CONTENT_UPDATED = new Date('2026-12-31T00:00:00+05:30');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Array<[string, number, MetadataRoute.Sitemap[number]['changeFrequency']]> = [
@@ -17,10 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/privacy', 0.3, 'yearly'], ['/terms', 0.3, 'yearly'],
   ];
   const staticPages = pages.map(([path, priority, changeFrequency]) => ({
-    url: `${baseUrl}${path}`, lastModified: new Date(), changeFrequency, priority,
+    url: `${baseUrl}${path}`, lastModified: CONTENT_UPDATED, changeFrequency, priority,
   }));
   const servicePages = allServices.map((s) => ({
-    url: `${baseUrl}/services/${s.id}`, lastModified: new Date(),
+    url: `${baseUrl}/services/${s.id}`, lastModified: CONTENT_UPDATED,
     changeFrequency: 'monthly' as const, priority: 0.7,
   }));
   let blogPosts: MetadataRoute.Sitemap = [];
@@ -38,11 +41,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }));
   } catch { blogPosts = []; }
   const projectPages = allProjects.map((p) => ({
-    url: `${baseUrl}/projects/${p.slug}`, lastModified: new Date(),
+    url: `${baseUrl}/projects/${p.slug}`, lastModified: CONTENT_UPDATED,
     changeFrequency: 'monthly' as const, priority: p.featured ? 0.8 : 0.6,
   }));
   const productPages = allProducts.map((p) => ({
-    url: `${baseUrl}/products/${p.id}`, lastModified: new Date(),
+    url: `${baseUrl}/products/${p.id}`, lastModified: CONTENT_UPDATED,
     changeFrequency: 'monthly' as const, priority: p.isFeatured ? 0.7 : 0.6,
   }));
   return [...staticPages, ...servicePages, ...projectPages, ...productPages, ...blogPosts];
