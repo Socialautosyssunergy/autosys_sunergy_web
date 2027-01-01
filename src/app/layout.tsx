@@ -259,26 +259,11 @@ export default function RootLayout({
           </>
         )}
 
-        {/* Service Worker Registration for PWA - lazy loaded */}
-        <Script
-          id="service-worker-registration"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator && '${process.env.NODE_ENV}' === 'production') {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js')
-                    .then(function(registration) {
-                      console.log('SW registered: ', registration);
-                    })
-                    .catch(function(registrationError) {
-                      console.log('SW registration failed: ', registrationError);
-                    });
-                });
-              }
-            `,
-          }}
-        />
+        {/* No service worker: public/sw.js was an empty file, so registering
+            it on every page gave no offline/PWA benefit and only risked a
+            stale cache layer in front of SEO content and enquiry forms.
+            public/sw.js now self-unregisters for visitors who already have
+            the old registration. */}
       </body>
     </html>
   );
