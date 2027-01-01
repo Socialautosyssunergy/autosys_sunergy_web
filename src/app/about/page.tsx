@@ -225,7 +225,7 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6">
                 <LightBulbIcon className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">Our Vision</h3>
+              <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Vision</h2>
               <p className="text-gray-700 leading-relaxed text-lg">
                 {companyProfile.vision}
               </p>
@@ -241,7 +241,7 @@ export default function AboutPage() {
               <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6">
                 <HeartIcon className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">Our Mission</h3>
+              <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Mission</h2>
               <p className="text-gray-700 leading-relaxed text-lg">
                 {companyProfile.mission}
               </p>

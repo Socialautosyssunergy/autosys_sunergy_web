@@ -207,7 +207,7 @@ const Hero: React.FC = () => {
                         </div>
                       </div>
 
-                      <h3 className={`
+                      <p className={`
                         hero-card-title-mobile text-xs sm:text-sm lg:text-sm font-bold transition-all duration-300 leading-tight
                         ${isDay ? 'text-white drop-shadow-md' : 'text-white'}
                         group-hover:text-transparent group-hover:bg-clip-text 
@@ -216,10 +216,10 @@ const Hero: React.FC = () => {
                         hidden sm:block
                       `}>
                         {card.title}
-                      </h3>
+                      </p>
                       
                       {/* Mobile-only shorter title */}
-                      <h3 className={`
+                      <p className={`
                         text-xs font-bold transition-all duration-300 leading-tight
                         ${isDay ? 'text-white drop-shadow-md' : 'text-white'}
                         group-hover:text-transparent group-hover:bg-clip-text 
@@ -228,7 +228,7 @@ const Hero: React.FC = () => {
                         block sm:hidden
                       `}>
                         {card.title.split(' ')[0]}
-                      </h3>
+                      </p>
                     </div>
 
                     {/* Description - Compact Mobile */}

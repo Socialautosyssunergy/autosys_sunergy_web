@@ -120,9 +120,9 @@ export default function ContactPage() {
             >
               {/* Contact Methods */}
               <div className={`${themeClasses.card} ${themeClasses.border} border rounded-xl p-4 shadow-lg`}>
-                <h3 className={`text-lg font-bold ${themeClasses.text} mb-3`}>
+                <h2 className={`text-lg font-bold ${themeClasses.text} mb-3`}>
                   Get In Touch
-                </h3>
+                </h2>
                 <div className="space-y-3">
                   {contactMethods.map((method, index) => (
                     <a
@@ -151,9 +151,9 @@ export default function ContactPage() {
               <div className={`${themeClasses.card} ${themeClasses.border} border rounded-xl p-4 shadow-lg`}>
                 <div className="flex items-center space-x-2 mb-3">
                   <Clock className="w-4 h-4 text-blue-600" />
-                  <h3 className={`text-sm font-bold ${themeClasses.text}`}>
+                  <h2 className={`text-sm font-bold ${themeClasses.text}`}>
                     Business Hours
-                  </h3>
+                  </h2>
                 </div>
                 <div className="space-y-1 text-xs">
                   <div className="flex justify-between">
@@ -169,9 +169,9 @@ export default function ContactPage() {
 
               {/* Why Choose Us - Compact */}
               <div className={`${themeClasses.card} ${themeClasses.border} border rounded-xl p-4 shadow-lg`}>
-                <h3 className={`text-sm font-bold ${themeClasses.text} mb-3`}>
+                <h2 className={`text-sm font-bold ${themeClasses.text} mb-3`}>
                   Why Choose Us?
-                </h3>
+                </h2>
                 <div className="space-y-2">
                   {[
                     { icon: Award, text: 'Industrial & Commercial EPC' },
