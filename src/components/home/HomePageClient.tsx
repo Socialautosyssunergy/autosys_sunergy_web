@@ -1231,7 +1231,7 @@ export default function HomePageClient() {
                     className="w-full px-3 lg:px-6 py-2.5 lg:py-4 rounded-lg lg:rounded-xl font-bold border lg:border-2 border-white text-white hover:bg-white/10 transition-all duration-300 flex items-center justify-center space-x-2 lg:space-x-3 group"
                   >
                     <Play className="w-4 h-4 lg:w-5 lg:h-5 group-hover:scale-110 transition-transform duration-300" />
-                    <span className="text-sm lg:text-base">Project Gallery (Demo Media)</span>
+                    <span className="text-sm lg:text-base">Project Gallery</span>
                   </Link>
                 </div>
 

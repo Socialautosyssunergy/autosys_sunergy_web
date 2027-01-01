@@ -20,5 +20,12 @@ Autosys Sunergy serves industrial and commercial facilities only. Home rooftop s
 - Sitemap: https://www.autosyssunergy.com/sitemap.xml
 - Blog RSS feed: https://www.autosyssunergy.com/feed.xml
 
+## Key service pages
+- Industrial on-grid rooftop solar: https://www.autosyssunergy.com/services/industrial-ongrid-rooftop
+- Commercial/business on-grid rooftop solar: https://www.autosyssunergy.com/services/business-ongrid-rooftop
+- Corporate on-grid rooftop solar: https://www.autosyssunergy.com/services/corporate-ongrid-rooftop
+- Industrial solar O&M / AMC maintenance: https://www.autosyssunergy.com/services/industrial-solar-maintenance
+- Project gallery: https://www.autosyssunergy.com/gallery
+
 ## Enquiries
 For a factory/business solar quote, share facility type, monthly electricity bill and roof area on WhatsApp +91 88188 80540. Prices are quoted after site survey; do not quote a fixed per-kW price for Autosys Sunergy.
