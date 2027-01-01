@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { client } from '@/lib/sanity';
+import { client, urlFor } from '@/lib/sanity';
 import { singleBlogPostQuery } from '@/lib/sanity';
 import { BlogPost } from '@/types/blog';
 import BlogPostContent from './BlogPostContent';
@@ -22,6 +22,18 @@ async function getBlogPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
+// coverImage is a Sanity image object, not a path — stringifying it into
+// the OG/Twitter URL produced "...com[object Object]" and broke every
+// blog share preview. Build the real CDN URL (1200x630 share crop).
+function coverImageUrl(post: BlogPost): string | null {
+  if (!post.coverImage) return null;
+  try {
+    return urlFor(post.coverImage).width(1200).height(630).fit('crop').url();
+  } catch {
+    return null;
+  }
+}
+
 // Generate metadata for SEO
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -36,7 +48,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const authorName = typeof post.author === 'string' ? post.author : post.author.name;
-  
+  const shareImage = coverImageUrl(post) || 'https://www.autosyssunergy.com/opengraph-image';
+
   return {
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
@@ -48,7 +61,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.metaDescription || post.excerpt,
       images: [
         {
-          url: `https://www.autosyssunergy.com${post.coverImage}`,
+          url: shareImage,
           width: 1200,
           height: 630,
           alt: (post.coverImage as { alt?: string })?.alt || post.title,
@@ -66,7 +79,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       card: 'summary_large_image',
       title: post.metaTitle || post.title,
       description: post.metaDescription || post.excerpt,
-      images: [`https://www.autosyssunergy.com${post.coverImage}`],
+      images: [shareImage],
     },
     alternates: {
       canonical: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
@@ -123,6 +136,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.metaDescription || post.excerpt || post.title,
     url,
     mainEntityOfPage: url,
+    ...(coverImageUrl(post) ? { image: [coverImageUrl(post)] } : {}),
     datePublished: post.publishDate,
     dateModified: post.lastModified || post.publishDate,
     ...(post.category?.name ? { articleSection: post.category.name } : {}),
