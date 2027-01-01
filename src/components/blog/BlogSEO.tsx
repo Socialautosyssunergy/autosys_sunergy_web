@@ -53,9 +53,9 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
       description: 'Premier solar energy installation and consulting company',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
-        width: 300,
-        height: 150
+        url: 'https://www.autosyssunergy.com/icon',
+        width: 512,
+        height: 512
       }
     },
     datePublished: new Date(post.publishDate).toISOString(),
@@ -94,7 +94,7 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
     '@id': 'https://www.autosyssunergy.com/#organization',
     name: 'Autosys Sunergy Pvt. Ltd.',
     url: 'https://www.autosyssunergy.com',
-    logo: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
+    logo: 'https://www.autosyssunergy.com/icon',
     description: 'Leading provider of solar energy solutions in Madhya Pradesh, India',
     address: {
       '@type': 'PostalAddress',
@@ -219,7 +219,7 @@ const BlogSEO: React.FC<BlogSEOProps> = ({ post, url }) => {
 
       {/* Favicon and App Icons */}
       <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-      <link rel="apple-touch-icon" href="/Autosys_sunergy_logo_v2.jpg" />
+      <link rel="apple-touch-icon" href="/apple-icon" />
 
       {/* Preconnect to external domains */}
       <link rel="preconnect" href="https://cdn.sanity.io" />

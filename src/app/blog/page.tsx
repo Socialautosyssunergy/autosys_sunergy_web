@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates from Autosys Sunergy.',
     images: [
       {
-        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg',
+        url: 'https://www.autosyssunergy.com/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Autosys Sunergy Solar Blog - Latest Solar Energy Insights',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Solar Energy Blog | Autosys Sunergy',
     description: 'Expert insights on solar energy, installation guides, and industry updates.',
-    images: ['https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg'],
+    images: ['https://www.autosyssunergy.com/opengraph-image'],
   },
   alternates: {
     canonical: 'https://www.autosyssunergy.com/blog',
@@ -100,7 +100,7 @@ export default async function BlogPage() {
       url: 'https://www.autosyssunergy.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.autosyssunergy.com/Autosys_sunergy_logo_v2.jpg'
+        url: 'https://www.autosyssunergy.com/opengraph-image'
       }
     },
     mainEntity: {

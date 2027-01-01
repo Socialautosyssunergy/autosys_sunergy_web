@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: 'Why Businesses Choose Autosys Sunergy',
   description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.',
   alternates: { canonical: 'https://www.autosyssunergy.com/unique' },
-  openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
-  twitter: { card: 'summary_large_image', title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', images: ['/Autosys_sunergy_logo_v2.jpg'] },
+  openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', images: ['/opengraph-image'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

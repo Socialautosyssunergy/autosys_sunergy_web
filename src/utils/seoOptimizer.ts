@@ -21,7 +21,7 @@ export class SEOOptimizer {
   private static instance: SEOOptimizer;
   private baseUrl: string = 'https://www.autosyssunergy.com';
   private siteName: string = 'Autosys Sunergy';
-  private defaultImage: string = '/Autosys_sunergy_logo_v2.jpg';
+  private defaultImage: string = '/opengraph-image';
 
   static getInstance(): SEOOptimizer {
     if (!SEOOptimizer.instance) {
@@ -143,7 +143,7 @@ export class SEOOptimizer {
       name: 'Autosys Sunergy',
       legalName: 'Autosys Sunergy Pvt. Ltd.',
       url: this.baseUrl,
-      logo: `${this.baseUrl}/Autosys_sunergy_logo_v2.jpg`,
+      logo: `${this.baseUrl}/icon`,
       sameAs: [
         'https://www.facebook.com/autosysindore',
         'https://www.linkedin.com/company/autosysindore/',

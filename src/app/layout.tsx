@@ -56,7 +56,7 @@ export const metadata: Metadata = {
         "Autosys Sunergy",
         
       ],
-      ogImage: "/Autosys_sunergy_logo_v2.jpg",
+      ogImage: "/opengraph-image",
     }),
     DEFAULT_MIDGROW_CONFIG
   ),
@@ -64,10 +64,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },
+      { url: '/icon', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
-      { url: '/Autosys_sunergy_logo_v2.jpg', type: 'image/jpeg' },
+      { url: '/apple-icon', type: 'image/png', sizes: '180x180' },
     ],
   },
 };
