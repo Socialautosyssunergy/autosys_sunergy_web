@@ -1,487 +1,439 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion, useInView, useAnimation } from 'framer-motion';
-import { 
-  SunIcon, 
-  LightBulbIcon,
-  SparklesIcon,
-  TrophyIcon,
-  UsersIcon,
-  BuildingOfficeIcon,
-  ChartBarIcon,
-  ShieldCheckIcon,
-  HeartIcon,
-  BoltIcon,
-  CalendarIcon,
-  CheckBadgeIcon
-} from '@heroicons/react/24/outline';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Factory,
+  FileText,
+  GraduationCap,
+  Package,
+  ShieldCheck,
+  Warehouse,
+  Wrench,
+  Zap,
+} from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
 import { companyProfile } from '@/data/company/profile';
+import {
+  ADDRESS,
+  BODY,
+  CARD,
+  CONTAINER,
+  CallButton,
+  CtaBand,
+  HeroBand,
+  OutlineLink,
+  PAGE_MEDIA,
+  SECTION,
+  SectionHead,
+  SisterCompanyBlock,
+  WhatsAppButton,
+  pageTheme,
+} from '@/components/pages/design';
+
+// Verified numbers only: 28 projects and 8.59 MW are computed from the
+// client-provided project list in src/data/projects.ts (8,585.5 kW).
+const STATS = [
+  { value: '28', label: 'Projects on our client list', note: 'Factories, institutions & businesses' },
+  { value: '8.59 MW', label: 'Combined listed capacity', note: 'Computed from the project list*' },
+  { value: 'Indore, MP', label: 'Pologround Industrial Area', note: 'Serving Madhya Pradesh' },
+  { value: 'EPC + O&M', label: 'Design to maintenance', note: 'Plus panel & inverter distribution' },
+];
+
+const WHO_WE_SERVE = [
+  {
+    icon: Factory,
+    image: PAGE_MEDIA.factory,
+    imageAlt: 'Rooftop solar panels on an industrial factory building',
+    title: 'Factories & Plants',
+    desc: 'Daytime load matched to generation, so the plant you pay for is the plant your bill can use.',
+    points: ['Bill & load study first', 'Structure built for industrial roofs'],
+  },
+  {
+    icon: Warehouse,
+    image: PAGE_MEDIA.warehouse,
+    imageAlt: 'Solar panels across a large warehouse roof',
+    title: 'Warehouses & Cold Storage',
+    desc: 'Large, clear roofs turned into generation assets for storage, logistics and processing units.',
+    points: ['Large-roof layouts', 'Net metering handled in MP'],
+  },
+  {
+    icon: GraduationCap,
+    image: PAGE_MEDIA.institutional,
+    imageAlt: 'Solar panels on an institutional campus building',
+    title: 'Hospitals, Schools & Institutions',
+    desc: 'Plants sized around operating hours and sanctioned load, with maintenance scope in writing.',
+    points: ['Proposal with payback maths', 'AMC / O&M after commissioning'],
+  },
+  {
+    icon: Package,
+    image: PAGE_MEDIA.panel,
+    imageAlt: 'Close view of solar panel rows in warm sunlight',
+    title: 'Dealers & EPC Partners',
+    desc: 'Panels, inverters and structures supplied to dealer partners and vendors across Madhya Pradesh.',
+    points: ['Bulk & trade enquiry', 'Rate and stock confirmed on enquiry'],
+  },
+];
+
+const WHAT_WE_DO = [
+  {
+    icon: Factory,
+    image: PAGE_MEDIA.mounting,
+    imageAlt: 'Mounting structure being installed for an industrial solar plant',
+    title: 'Industrial Solar EPC',
+    desc: 'Survey, design, supply, installation and commissioning for on-grid, off-grid and hybrid plants.',
+    href: '/services/industrial-ongrid-rooftop',
+    linkLabel: 'Industrial services',
+  },
+  {
+    icon: Building2,
+    image: PAGE_MEDIA.commercialRooftop,
+    imageAlt: 'Commercial building rooftop with solar panels',
+    title: 'Commercial & Institutional Solar',
+    desc: 'Rooftop plants for commercial buildings, hospitals, schools and corporate facilities.',
+    href: '/services/corporate-ongrid-rooftop',
+    linkLabel: 'Commercial services',
+  },
+  {
+    icon: Wrench,
+    image: PAGE_MEDIA.om,
+    imageAlt: 'Technician maintaining solar panels on a rooftop plant',
+    title: 'O&M / AMC Support',
+    desc: 'Scheduled cleaning, generation monitoring, preventive maintenance and fault response.',
+    href: '/services/industrial-solar-maintenance',
+    linkLabel: 'Maintenance services',
+  },
+  {
+    icon: Package,
+    image: PAGE_MEDIA.inverter,
+    imageAlt: 'Solar inverter and electrical equipment in an industrial plant room',
+    title: 'Trading & Distribution',
+    desc: 'Authorised distribution supply of panels and inverters for projects and dealer partners.',
+    href: '/products',
+    linkLabel: 'See products',
+  },
+];
+
+const PROCESS = [
+  {
+    step: '01',
+    title: 'Bill & Site Study',
+    desc: 'We study your monthly electricity bill, sanctioned load, daytime consumption and available roof or ground area.',
+  },
+  {
+    step: '02',
+    title: 'Design & Proposal',
+    desc: 'Plant size, structure, panel and inverter selection — with generation and payback estimates for your facility.',
+  },
+  {
+    step: '03',
+    title: 'Supply & Installation',
+    desc: 'Panels, inverters and mounting structures supplied and installed, including civil and electrical work in scope.',
+  },
+  {
+    step: '04',
+    title: 'Net Metering',
+    desc: 'DISCOM net-metering application and liaison support in Madhya Pradesh, through to meter and commissioning.',
+  },
+  {
+    step: '05',
+    title: 'O&M / AMC',
+    desc: 'Cleaning, monitoring, preventive maintenance and fault response, with scope fixed in the agreement.',
+  },
+];
+
+const WHY_US = [
+  {
+    title: 'Sized from your bill, not a package',
+    desc: 'Capacity follows your load, tariff and roof — the proposal shows the maths before you sign.',
+  },
+  {
+    title: '3-purlin mounting structure',
+    desc: 'Mounting designed for stability on industrial roofs, with anti-wind clamping for weather resistance.',
+  },
+  {
+    title: 'Net-metering liaison in MP',
+    desc: 'DISCOM application and meter process support handled with the project, not left to you.',
+  },
+  {
+    title: 'Diagnostics after commissioning',
+    desc: 'Thermal image scanning and generation monitoring help catch faults before they cost units.',
+  },
+  {
+    title: 'One team, survey to AMC',
+    desc: 'Design, supply, installation and maintenance stay with one accountable partner.',
+  },
+  {
+    title: 'Documents shared at proposal stage',
+    desc: 'Company documents, distribution authorisations and project references are shared during proposal and vendor registration.',
+  },
+];
 
 export default function AboutPage() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeTimelineItem, setActiveTimelineItem] = useState<number | null>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
-  
-  const isHeroInView = useInView(heroRef, { once: true, margin: "-50px" });
-  
-  const controls = useAnimation();
+  const { isDay } = useTheme();
+  const t = pageTheme(isDay);
 
-  // Handle scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Animate sections when in view
-  useEffect(() => {
-    if (isHeroInView) controls.start("visible");
-  }, [isHeroInView, controls]);
-
-  // Timeline data with 4-year gaps starting from 2007
-  const timelineData = [
-    {
-      year: "Step 1",
-      title: "Bill & Site Study",
-      description: "We study your monthly electricity bill, sanctioned load, daytime consumption and available roof or ground area.",
-      icon: SunIcon,
-      color: "from-blue-400 to-blue-600",
-      achievements: ["Latest electricity bill", "Roof / ground area", "Facility type"]
-    },
-    {
-      year: "Step 2",
-      title: "Design & Proposal",
-      description: "Plant size, structure, panel and inverter selection, with generation and payback estimates calculated for your facility.",
-      icon: ChartBarIcon,
-      color: "from-green-400 to-green-600",
-      achievements: ["Site-specific sizing", "Structure design", "Proposal with estimates"]
-    },
-    {
-      year: "Step 3",
-      title: "Supply & Installation",
-      description: "Panels, inverters and mounting structures supplied and installed by our team, including civil and electrical work in scope.",
-      icon: BuildingOfficeIcon,
-      color: "from-purple-400 to-purple-600",
-      achievements: ["Panel & inverter supply", "Mounting structure", "Electrical work"]
-    },
-    {
-      year: "Step 4",
-      title: "Net Metering",
-      description: "DISCOM net-metering application and liaison support in Madhya Pradesh, through to meter installation and commissioning.",
-      icon: TrophyIcon,
-      color: "from-amber-400 to-amber-600",
-      achievements: ["MPPKVVCL liaison", "Meter process", "Commissioning"]
-    },
-    {
-      year: "Step 5",
-      title: "O&M / AMC",
-      description: "Scheduled cleaning, generation monitoring, preventive maintenance and fault response, with scope fixed in the agreement.",
-      icon: SparklesIcon,
-      color: "from-red-400 to-red-600",
-      achievements: ["Module cleaning", "Monitoring", "Fault response"]
-    },
-    {
-      year: "Also",
-      title: "Trading & Distribution",
-      description: "Solar panels, inverters and structures supplied to dealer partners and vendors across Madhya Pradesh.",
-      icon: CheckBadgeIcon,
-      color: "from-indigo-400 to-indigo-600",
-      achievements: ["Dealer supply", "Bulk enquiry", "WhatsApp 8818880540"]
-    }
-  ];
-
-  const heroVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 }
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-blue-25 to-blue-100">
-      {/* Header */}
-      <Header isScrolled={isScrolled} />
+    <div className={`min-h-screen ${t.bg}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
 
-      {/* Hero Section */}
-      <section 
-        ref={heroRef}
-        className="relative pt-20 pb-16 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800"
+      <HeroBand
+        eyebrow="About Autosys Sunergy"
+        title={
+          <>
+            Industrial solar, engineered <span className="text-amber-300">around your bill.</span>
+          </>
+        }
+        sub={`${companyProfile.tagline} — solar plants for factories, warehouses, hospitals and schools in Indore and across Madhya Pradesh.`}
+        image={PAGE_MEDIA.factory}
+        imageAlt="Rooftop solar plant on an industrial facility in warm evening light"
       >
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-white/20 rounded-full"
-              animate={{
-                x: [0, Math.random() * 100 - 50],
-                y: [0, Math.random() * 100 - 50],
-                opacity: [0, 1, 0],
-              }}
-              transition={{
-                duration: 6 + Math.random() * 4,
-                repeat: Infinity,
-                delay: Math.random() * 5,
-              }}
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-            />
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <CallButton />
+          <WhatsAppButton />
+          <OutlineLink href="/projects">See Projects</OutlineLink>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-sm sm:p-5"
+            >
+              <p className="text-2xl font-black tracking-tight text-white sm:text-3xl">{stat.value}</p>
+              <p className="mt-1 text-sm font-semibold leading-snug text-slate-100">{stat.label}</p>
+              <p className="mt-0.5 text-[13px] leading-snug text-slate-300">{stat.note}</p>
+            </div>
           ))}
         </div>
+        <p className="mt-3 text-[13px] text-slate-300">
+          *8.59 MW is the sum of capacities on our published project list (28 projects) — see{' '}
+          <Link href="/projects" className="font-semibold text-white underline">
+            Projects
+          </Link>
+          .
+        </p>
+      </HeroBand>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={heroVariants}
-            initial="hidden"
-            animate={isHeroInView ? "visible" : "hidden"}
-            className="text-center"
-          >
-            <motion.div
-              variants={itemVariants}
-              className="flex justify-center mb-6"
-            >
-              <div className="w-24 h-24 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center border border-white/20">
-                <SunIcon className="w-12 h-12 text-yellow-300" />
+      {/* Who we serve */}
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="Who we serve"
+          title="Built for business roofs, not home rooftops."
+          sub="Autosys Sunergy is the commercial and industrial arm. Every enquiry starts with facility type, monthly bill and roof area — that is what decides plant size."
+          theme={t}
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {WHO_WE_SERVE.map((item) => (
+            <article key={item.title} className={`group flex flex-col overflow-hidden ${CARD} ${t.card} transition hover:shadow-lg`}>
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-blue-700 shadow-md">
+                  <item.icon className="h-5 w-5" />
+                </span>
               </div>
-            </motion.div>
-
-            <motion.h1
-              variants={itemVariants}
-              className="text-4xl md:text-6xl font-bold text-white mb-6"
-            >
-              About <span className="text-yellow-300">Autosys Sunergy</span>
-            </motion.h1>
-
-            <motion.p
-              variants={itemVariants}
-              className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed"
-            >
-              {companyProfile.tagline} — solar plants for factories, warehouses, hospitals and schools in Indore and across Madhya Pradesh. For home rooftop solar, visit our sister company Autosys Indore (autosyssolar.com).
-            </motion.p>
-
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
-            >
-              {[
-                { label: "Industrial & Commercial", value: companyProfile.statistics.yearsOfExperience, icon: CalendarIcon },
-                { label: "Business & Dealer Clients", value: companyProfile.statistics.customersServed, icon: UsersIcon },
-                { label: "AMC Support", value: companyProfile.statistics.totalCapacityInstalled, icon: BoltIcon },
-                { label: "Madhya Pradesh", value: companyProfile.statistics.awardsReceived, icon: TrophyIcon }
-              ].map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center mx-auto mb-3 border border-white/20">
-                    <stat.icon className="w-6 h-6 text-yellow-300" />
-                  </div>
-                  <div className="text-2xl md:text-3xl font-bold text-white">{stat.value}</div>
-                  <div className="text-sm text-blue-100">{stat.label}</div>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Wave Separator */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg className="w-full h-12 fill-blue-50" viewBox="0 0 1440 120" preserveAspectRatio="none">
-            <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
-          </svg>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className={`text-lg font-bold leading-snug ${t.heading}`}>{item.title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+                <ul className="mt-4 space-y-2">
+                  {item.points.map((point) => (
+                    <li key={point} className={`flex gap-2 text-sm leading-snug ${t.body}`}>
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" /> {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Mission & Vision Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-100 to-blue-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-blue-50/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-blue-200/50"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6">
-                <LightBulbIcon className="w-8 h-8 text-white" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Vision</h2>
-              <p className="text-gray-700 leading-relaxed text-lg">
-                {companyProfile.vision}
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-blue-50/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-blue-200/50"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6">
-                <HeartIcon className="w-8 h-8 text-white" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">Our Mission</h2>
-              <p className="text-gray-700 leading-relaxed text-lg">
-                {companyProfile.mission}
-              </p>
-            </motion.div>
+      {/* What we do */}
+      <section className={`border-y ${t.band}`}>
+        <div className={`${CONTAINER} ${SECTION}`}>
+          <SectionHead
+            eyebrow="What we do"
+            title="One partner, survey to AMC."
+            sub="EPC, maintenance and distribution under one roof at Pologround Industrial Area — pick the scope that fits your facility."
+            theme={t}
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {WHAT_WE_DO.map((item) => (
+              <article key={item.title} className={`group flex flex-col overflow-hidden ${CARD} ${t.card} transition hover:shadow-lg`}>
+                <Link href={item.href} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
+                    <item.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className={`text-lg font-bold leading-snug ${t.heading}`}>{item.title}</h3>
+                  <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+                  <Link
+                    href={item.href}
+                    className="mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-4 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                  >
+                    {item.linkLabel} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section className="py-12 md:py-20 bg-gradient-to-br from-blue-50 via-blue-75 to-blue-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-2xl md:text-5xl font-bold text-gray-800 mb-6">
-              How We <span className="text-blue-600">Work</span>
-            </h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              How an industrial project moves with us — from your electricity bill to a maintained, net-metered plant.
-            </p>
-          </motion.div>
+      {/* Process timeline */}
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="How we work"
+          title="From electricity bill to net-metered plant."
+          sub="How an industrial project moves with us — five clear stages, each with its scope defined before the next begins."
+          theme={t}
+        />
+        <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+          <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-amber-400 lg:block" />
+          {PROCESS.map((item) => (
+            <li key={item.step} className={`relative ${CARD} ${t.card} p-5`}>
+              <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 text-sm font-black tracking-widest text-amber-300 ring-4 ring-[#f7f9fc]">
+                {item.step}
+              </span>
+              <h3 className={`mt-4 text-base font-bold leading-snug ${t.heading}`}>{item.title}</h3>
+              <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-          <div className="relative">
-            {/* Central Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-200 via-blue-400 to-blue-600 rounded-full"></div>
-
-            {/* Timeline Items */}
-            <div className="space-y-12">
-              {timelineData.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`relative flex items-center ${
-                    index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'
-                  }`}
-                  onMouseEnter={() => setActiveTimelineItem(index)}
-                  onMouseLeave={() => setActiveTimelineItem(null)}
-                >
-                  {/* Content Card */}
-                  <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                    <div className={`bg-blue-50/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg border-2 transition-all duration-300 ${
-                      activeTimelineItem === index 
-                        ? 'border-blue-400 shadow-xl scale-105' 
-                        : 'border-blue-200/60 hover:border-blue-300'
-                    }`}>
-                      <div className="flex items-center mb-4">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${item.color} mr-4`}>
-                          <item.icon className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                          <div className="text-2xl font-bold text-blue-600">{item.year}</div>
-                          <div className="text-lg font-semibold text-gray-800">{item.title}</div>
-                        </div>
-                      </div>
-                      <p className="text-gray-700 mb-4 leading-relaxed">{item.description}</p>
-                      <div className="space-y-2">
-                        {item.achievements.map((achievement, achIndex) => (
-                          <div key={achIndex} className="flex items-center text-sm text-gray-600">
-                            <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mr-2"></div>
-                            {achievement}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Central Timeline Node */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 z-10">
-                    <div className={`w-6 h-6 rounded-full bg-gradient-to-br ${item.color} border-4 border-white shadow-lg transition-all duration-300 ${
-                      activeTimelineItem === index ? 'scale-125' : 'scale-100'
-                    }`}></div>
-                  </div>
-
-                  {/* Empty Space */}
-                  <div className="w-5/12"></div>
-                </motion.div>
-              ))}
+      {/* Why us + vision/mission */}
+      <section className={`border-y ${t.band}`}>
+        <div className={`${CONTAINER} ${SECTION}`}>
+          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="relative overflow-hidden rounded-3xl shadow-lg">
+              <img
+                src={PAGE_MEDIA.engineers}
+                alt="Engineers inspecting rooftop solar panels at an industrial facility"
+                className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full lg:min-h-[560px]"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 to-transparent p-5 pt-16 sm:p-6">
+                <p className="flex items-center gap-2 text-sm font-bold text-white">
+                  <ShieldCheck className="h-5 w-5 text-amber-300" /> Proposal, scope and AMC — in writing
+                </p>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-200">
+                  Payback is calculated from your tariff in the proposal, not advertised as a promise.
+                </p>
+              </div>
+            </div>
+            <div>
+              <SectionHead
+                eyebrow="Why Autosys Sunergy"
+                title="Engineering detail, stated plainly."
+                theme={t}
+              />
+              <ul className="-mt-2 grid gap-3 sm:grid-cols-2">
+                {WHY_US.map((item) => (
+                  <li key={item.title} className={`${CARD} ${t.card} p-4 sm:p-5`}>
+                    <p className={`flex gap-2 text-[15px] font-bold leading-snug ${t.heading}`}>
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" /> {item.title}
+                    </p>
+                    <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl bg-slate-900 p-5">
+                  <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-amber-300">
+                    <Zap className="h-4 w-4" /> Our vision
+                  </p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate-200">{companyProfile.vision}</p>
+                </div>
+                <div className={`rounded-2xl border p-5 ${t.card}`}>
+                  <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-blue-600">
+                    <FileText className="h-4 w-4" /> Our mission
+                  </p>
+                  <p className={`mt-2 text-[15px] leading-relaxed ${t.body}`}>{companyProfile.mission}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Values Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-75 to-blue-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">Our Core Values</h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              The principles that guide every decision and drive our commitment to excellence.
+      {/* Sister company + documents */}
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="Two companies, clear routes"
+          title="Right enquiry, right team."
+          theme={t}
+        />
+        <SisterCompanyBlock theme={t} />
+        <div className={`mt-5 flex flex-col gap-4 ${CARD} ${t.card} p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6`}>
+          <div>
+            <h3 className={`text-lg font-bold ${t.heading}`}>Documents &amp; references</h3>
+            <p className={`${BODY} mt-1 max-w-2xl ${t.body}`}>
+              Company documents, distribution authorisations and project references are shared during
+              proposal and vendor-registration stage. Office: {ADDRESS}.
             </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {companyProfile.coreValues.map((value, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-gradient-to-br from-blue-50/90 to-blue-100/90 backdrop-blur-sm rounded-xl p-6 hover:shadow-lg transition-all duration-300 border border-blue-200/50"
-              >
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mb-4">
-                  <ShieldCheckIcon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">{value}</h3>
-                <div className="w-8 h-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full"></div>
-              </motion.div>
-            ))}
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Link
+              href="/certifications"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-blue-600 px-5 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-600 hover:text-white"
+            >
+              Certifications <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+            >
+              Industrial Enquiry
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Awards & Recognition */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-100 to-blue-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">Documents & References</h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Company documents, distribution authorisations and project references are shared during proposal and vendor-registration stage. <a href="/certifications" className="font-semibold text-blue-700 underline">See certifications page</a> or WhatsApp +91 88188 80540.
-            </p>
-          </motion.div>
+      <CtaBand
+        title="Planning a plant for your facility?"
+        sub="Share your monthly electricity bill and roof area — we will size the plant and prepare a site-specific proposal."
+        footnote={
+          <>
+            Home rooftop solar or PM Surya Ghar subsidy? Visit our sister company{' '}
+            <a href="https://www.autosyssolar.com" className="font-semibold text-white underline">
+              AutoSys Indore (autosyssolar.com)
+            </a>
+            .
+          </>
+        }
+      >
+        <WhatsAppButton />
+        <CallButton outline />
+        <OutlineLink href="/projects">Project References</OutlineLink>
+      </CtaBand>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {companyProfile.awards.slice(0, 6).map((award, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-blue-50/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-blue-200/50 hover:shadow-xl transition-all duration-300"
-              >
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center mr-4">
-                    <TrophyIcon className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-2xl font-bold text-yellow-600">{award.year}</div>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">{award.title}</h3>
-                <p className="text-gray-700 mb-2">{award.description}</p>
-                <div className="inline-block px-3 py-1 bg-blue-200/60 text-blue-800 text-sm rounded-full">
-                  {award.category}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Unique Features */}
-      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-50 to-blue-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">What Makes Us Unique</h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Innovative features and services that set us apart in the solar industry.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {companyProfile.uniqueFeatures.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-gradient-to-br from-blue-50/90 via-blue-25/80 to-blue-100/90 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-blue-200/50 hover:shadow-xl transition-all duration-300 group"
-              >
-                <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {feature.icon}
-                </div>
-                <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-3">{feature.title}</h3>
-                <p className="text-gray-700 leading-relaxed">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-r from-blue-600 to-blue-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="text-2xl md:text-4xl font-bold text-white mb-6">
-              Planning a Plant for Your Facility?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              Share your monthly electricity bill and roof area — we will size the plant and prepare a site-specific proposal.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/contact"
-                className="px-8 py-4 bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
-              >
-                Industrial Enquiry
-              </a>
-              <Link
-                href="/projects"
-                className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 backdrop-blur-sm border border-white/20"
-              >
-                Project References
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Footer */}
       <Footer />
     </div>
   );

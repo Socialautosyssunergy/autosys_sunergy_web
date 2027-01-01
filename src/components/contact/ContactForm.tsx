@@ -214,13 +214,13 @@ export default function ContactForm({
   const renderUserTypeSpecificFields = () => {
     if (!showUserTypeSelection) return null;
 
-    const commonClasses = `w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`;
+    const commonClasses = `w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`;
     
     switch (formData.user_type) {
       case 'trading':
         return (
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Dealer Requirement
             </label>
             <select
@@ -240,7 +240,7 @@ export default function ContactForm({
       case 'commercial':
         return (
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Business Type
             </label>
             <select 
@@ -264,7 +264,7 @@ export default function ContactForm({
         return (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+              <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
                 Power Consumption (Monthly)
               </label>
               <select 
@@ -280,7 +280,7 @@ export default function ContactForm({
               </select>
             </div>
             <div>
-              <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+              <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
                 Industrial Scale
               </label>
               <select 
@@ -352,7 +352,7 @@ export default function ContactForm({
             {title}
           </h2>
         </div>
-        <p className={`text-xs ${themeClasses.textSecondary}`}>
+        <p className={`text-[13px] ${themeClasses.textSecondary}`}>
           {subtitle}
         </p>
       </div>
@@ -387,14 +387,14 @@ export default function ContactForm({
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Your Name *</label>
+                <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>Your Name *</label>
                 <input type="text" required autoComplete="name"
                   className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
                   placeholder="Enter your name" value={formData.name}
                   onChange={(e) => handleInputChange('name', e.target.value)} />
               </div>
               <div>
-                <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Mobile / WhatsApp *</label>
+                <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>Mobile / WhatsApp *</label>
                 <input type="tel" required autoComplete="tel" inputMode="tel"
                   className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
                   placeholder="98XXXXXXXX" value={formData.phone}
@@ -402,7 +402,7 @@ export default function ContactForm({
               </div>
             </div>
             <div>
-              <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Requirement</label>
+              <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>Requirement</label>
               <div className="relative">
                 <select
                   className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border appearance-none transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
@@ -431,12 +431,12 @@ export default function ContactForm({
         {/* User Type Selection */}
         {showUserTypeSelection && (
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Select Your Category *
             </label>
             <div className="relative">
               <select 
-                className={`w-full px-3 py-2.5 text-sm rounded-lg border appearance-none transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+                className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border appearance-none transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
                 value={formData.user_type}
                 onChange={(e) => handleInputChange('user_type', e.target.value)}
                 required
@@ -455,26 +455,26 @@ export default function ContactForm({
         {/* Basic Information */}
         <div className={`grid grid-cols-1 ${isCompact ? 'gap-3' : 'sm:grid-cols-2 gap-4'}`}>
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Full Name *
             </label>
             <input
               type="text"
               required
-              className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+              className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
               placeholder="Enter your name"
               value={formData.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
             />
           </div>
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Phone Number *
             </label>
             <input
               type="tel"
               required
-              className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+              className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
               placeholder="+91 98XXXXXXXX"
               value={formData.phone}
               onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -484,24 +484,24 @@ export default function ContactForm({
 
         <div className={`grid grid-cols-1 ${isCompact ? 'gap-3' : 'sm:grid-cols-2 gap-4'}`}>
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Email Address
             </label>
             <input
               type="email"
-              className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+              className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
               placeholder="your.email@example.com"
               value={formData.email}
               onChange={(e) => handleInputChange('email', e.target.value)}
             />
           </div>
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Location
             </label>
             <input
               type="text"
-              className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+              className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
               placeholder="City, State"
               value={formData.location}
               onChange={(e) => handleInputChange('location', e.target.value)}
@@ -511,12 +511,12 @@ export default function ContactForm({
 
         {!isCompact && formData.user_type && (
           <div>
-            <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+            <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
               Company/Organization
             </label>
             <input
               type="text"
-              className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+              className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
               placeholder="Company name (optional)"
               value={formData.company}
               onChange={(e) => handleInputChange('company', e.target.value)}
@@ -529,12 +529,12 @@ export default function ContactForm({
 
         {/* Subject */}
         <div>
-          <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+          <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
             Subject
           </label>
           <input
             type="text"
-            className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+            className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
             placeholder="What can we help you with?"
             value={formData.subject}
             onChange={(e) => handleInputChange('subject', e.target.value)}
@@ -543,13 +543,13 @@ export default function ContactForm({
 
         {/* Message */}
         <div>
-          <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>
+          <label className={`block text-[13px] font-medium mb-1 ${themeClasses.text}`}>
             Message *
           </label>
           <textarea
             rows={isCompact ? 3 : 4}
             required
-            className={`w-full px-3 py-2.5 text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+            className={`w-full px-3 py-3 min-h-[44px] text-sm rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
             placeholder="Facility type, monthly bill, roof area — or dealer requirement (panels/inverters, quantity, city)..."
             value={formData.message}
             onChange={(e) => handleInputChange('message', e.target.value)}
@@ -560,7 +560,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`w-full py-3 ${themeClasses.button} text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg flex items-center justify-center space-x-2 group text-sm disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={`w-full py-3 min-h-[48px] ${themeClasses.button} text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg flex items-center justify-center space-x-2 group text-sm disabled:opacity-50 disabled:cursor-not-allowed`}
         >
           {isSubmitting ? (
             <>
@@ -577,7 +577,7 @@ export default function ContactForm({
 
         {/* Benefits */}
         <div className={`p-3 rounded-lg ${isDay ? 'bg-green-50 border border-green-200' : 'bg-green-900/20 border border-green-800/50'}`}>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[13px]">
             {[
               'Free Consultation',
               'No Hidden Costs',

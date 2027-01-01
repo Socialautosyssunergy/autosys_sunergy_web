@@ -1,713 +1,435 @@
 'use client';
+
 import React, { useState, useEffect } from 'react';
+import {
+  Award,
+  Briefcase,
+  CheckCircle2,
+  ChevronDown,
+  ClipboardCheck,
+  GraduationCap,
+  Heart,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Send,
+  TrendingUp,
+  Users,
+  Wrench,
+  Zap,
+} from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeHover } from '@/utils/themeUtils';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import '@/styles/careers.css';
-import { 
-  Briefcase, 
-  MapPin, 
-  Clock, 
-  Users, 
-  GraduationCap,
-  Star,
-  Send,
-  Upload,
-  CheckCircle,
-  ArrowRight,
-  Zap,
-  Award,
-  Heart,
-  TrendingUp,
-  Rocket,
-  Coffee,
-  Sparkles
-} from 'lucide-react';
+import {
+  ADDRESS,
+  BODY,
+  CARD,
+  CONTAINER,
+  CtaBand,
+  HeroBand,
+  PAGE_MEDIA,
+  SECTION,
+  SectionHead,
+  pageTheme,
+} from '@/components/pages/design';
+
+const EMAIL = 'social@autosyssunergy.com';
+const RESUME_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent('Resume - Autosys Sunergy')}&body=${encodeURIComponent('Hello Autosys Sunergy, my resume is attached.\nRole area I am interested in: \nName: \nCity: \nExperience: ')}`;
+const WHATSAPP_CAREERS =
+  'https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20to%20ask%20about%20a%20job%20role.';
+
+// No invented openings, salaries or headcounts: these are the work areas
+// the company hires for. Openings change with project load and are
+// confirmed when a candidate applies (existing softened wording kept).
+const QUICK_FACTS = [
+  { value: 'Indore, MP', label: 'Base — Pologround Industrial Area' },
+  { value: 'EPC + Supply', label: 'Industrial solar & distribution' },
+  { value: 'Field + Office', label: 'Site, sales, project & service work' },
+  { value: 'Email / WhatsApp', label: 'How to apply — no portal needed' },
+];
+
+const BENEFITS = [
+  {
+    icon: Heart,
+    title: 'Health & Wellness',
+    desc: 'Benefits as per company policy — confirmed at offer stage.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Learning & Development',
+    desc: 'Continuous training and skill development opportunities.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Career Growth',
+    desc: 'Clear career progression paths and performance-based promotions.',
+  },
+  {
+    icon: Award,
+    title: 'Recognition',
+    desc: 'Performance recognition as per company policy.',
+  },
+];
+
+const WORK_AREAS = [
+  {
+    icon: Zap,
+    area: 'Engineering',
+    title: 'Solar Installation Engineering',
+    desc: 'Design and oversee solar panel installations for commercial and industrial projects.',
+    work: ['Site survey and technical assessment', 'System design and layout planning', 'Installation supervision and quality control'],
+    background: 'B.Tech / Diploma in Electrical or Electronics; solar PV and electrical safety knowledge helps.',
+  },
+  {
+    icon: Briefcase,
+    area: 'Sales',
+    title: 'Sales — Solar Solutions',
+    desc: 'Promote solar energy solutions to commercial and industrial clients across Madhya Pradesh.',
+    work: ['Generate leads and convert prospects', 'Product demonstrations and presentations', 'Client relationship management'],
+    background: 'Graduate in any field with strong communication; solar product knowledge is a plus.',
+  },
+  {
+    icon: ClipboardCheck,
+    area: 'Operations',
+    title: 'Project Management — Solar',
+    desc: 'Lead end-to-end project execution for large-scale solar installations.',
+    work: ['Project planning and resource allocation', 'Team coordination and vendor management', 'Quality, timelines and client reporting'],
+    background: 'B.Tech / MBA with project management experience; renewable energy exposure preferred.',
+  },
+  {
+    icon: Wrench,
+    area: 'Service',
+    title: 'Maintenance & Service',
+    desc: 'Routine maintenance, monitoring and troubleshooting of solar energy systems.',
+    work: ['Preventive maintenance of solar systems', 'System performance monitoring', 'Troubleshooting, repairs and customer support'],
+    background: 'ITI / Diploma in Electrical; willing to travel for field work, safety-conscious.',
+  },
+];
+
+const WORKING_HERE = [
+  {
+    image: PAGE_MEDIA.mounting,
+    imageAlt: 'Mounting structure installation work at an industrial solar site',
+    title: 'Field & Site Work',
+    desc: 'Field-first work: site surveys, installation supervision, structure and inverter work at industrial sites across Madhya Pradesh.',
+  },
+  {
+    image: PAGE_MEDIA.engineers,
+    imageAlt: 'Engineers inspecting rooftop solar panels together',
+    title: 'Continuous Learning',
+    desc: 'Training and certification support as per role and company policy — plant design, safety and service skills on live projects.',
+  },
+  {
+    image: PAGE_MEDIA.monitoring,
+    imageAlt: 'Solar plant generation monitoring screens',
+    title: 'Clear Terms',
+    desc: 'Work pattern, travel and leave as per role and company policy — confirmed at offer stage, before you join.',
+  },
+];
+
+const PROCESS = [
+  {
+    step: '01',
+    icon: Send,
+    title: 'Apply by Email',
+    desc: `Email your resume to ${EMAIL} with the role area in the subject.`,
+  },
+  {
+    step: '02',
+    icon: Users,
+    title: 'Initial Screening',
+    desc: 'Our team reviews your profile and confirms if the role is currently open.',
+  },
+  {
+    step: '03',
+    icon: CheckCircle2,
+    title: 'Technical Interview',
+    desc: 'Technical assessment with our engineering team.',
+  },
+  {
+    step: '04',
+    icon: Award,
+    title: 'Final Interview',
+    desc: 'Meet with the leadership team and discuss your offer.',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Is the role I want currently open?',
+    a: 'Openings change with project load. These pages list the role areas we hire for in Indore — apply by email and we will confirm if the role is currently open.',
+  },
+  {
+    q: 'How do I apply?',
+    a: `Email your resume to ${EMAIL} with the role area in the subject line, or message us on WhatsApp at 8818880540. There is no separate application portal.`,
+  },
+  {
+    q: 'Where is the work based?',
+    a: `Our office is at ${ADDRESS}. Most roles involve site visits to factories, warehouses and institutions in and around Indore and across Madhya Pradesh.`,
+  },
+  {
+    q: 'What about salary and benefits?',
+    a: 'Salary is discussed for the specific role, and benefits, work pattern, travel and leave are as per company policy — all confirmed at offer stage.',
+  },
+];
 
 export default function CareersPage() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [selectedJob, setSelectedJob] = useState<string | null>(null);
-  const { theme } = useTheme();
-  const hoverEffects = getThemeHover(theme);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { isDay } = useTheme();
+  const t = pageTheme(isDay);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const jobOpenings = [
-    {
-      id: '1',
-      title: 'Solar Installation Engineer',
-      department: 'Engineering',
-      location: 'Indore, MP',
-      type: 'Full-time',
-      experience: '2-4 years',
-      salary: 'Salary to be discussed',
-      description: 'Design and oversee solar panel installations for commercial and industrial projects.',
-      requirements: [
-        'B.Tech/Diploma in Electrical/Electronics Engineering',
-        'Experience in solar PV systems',
-        'Knowledge of electrical safety standards',
-        'Project management skills'
-      ],
-      responsibilities: [
-        'Site survey and technical assessment',
-        'System design and layout planning',
-        'Installation supervision and quality control',
-        'Client interaction and technical support'
-      ]
-    },
-    {
-      id: '2',
-      title: 'Sales Executive - Solar Solutions',
-      department: 'Sales',
-      location: 'Indore, MP',
-      type: 'Full-time',
-      experience: '1-3 years',
-      salary: 'Salary to be discussed',
-      description: 'Drive sales growth by promoting solar energy solutions to commercial and industrial clients.',
-      requirements: [
-        'Graduate in any field',
-        'Excellent communication skills',
-        'Sales experience preferred',
-        'Knowledge of solar products is a plus'
-      ],
-      responsibilities: [
-        'Generate leads and convert prospects',
-        'Product demonstrations and presentations',
-        'Client relationship management',
-        'Achieve monthly and quarterly sales targets'
-      ]
-    },
-    {
-      id: '3',
-      title: 'Project Manager - Solar',
-      department: 'Operations',
-      location: 'Indore, MP',
-      type: 'Full-time',
-      experience: '3-6 years',
-      salary: 'Salary to be discussed',
-      description: 'Lead end-to-end project execution for large-scale solar installations.',
-      requirements: [
-        'B.Tech/MBA with project management experience',
-        'PMP certification preferred',
-        'Experience in renewable energy projects',
-        'Strong leadership and communication skills'
-      ],
-      responsibilities: [
-        'Project planning and resource allocation',
-        'Team coordination and vendor management',
-        'Quality assurance and timeline management',
-        'Client communication and reporting'
-      ]
-    },
-    {
-      id: '4',
-      title: 'Maintenance Technician',
-      department: 'Service',
-      location: 'Indore, MP',
-      type: 'Full-time',
-      experience: '1-2 years',
-      salary: 'Salary to be discussed',
-      description: 'Perform routine maintenance and troubleshooting of solar energy systems.',
-      requirements: [
-        'ITI/Diploma in Electrical',
-        'Basic electrical troubleshooting skills',
-        'Willingness to travel for field work',
-        'Safety-conscious mindset'
-      ],
-      responsibilities: [
-        'Preventive maintenance of solar systems',
-        'System performance monitoring',
-        'Troubleshooting and repairs',
-        'Customer service and support'
-      ]
-    }
-  ];
-
-  const benefits = [
-    {
-      icon: <Heart className="w-6 h-6" />,
-      title: 'Health & Wellness',
-      description: 'Benefits as per company policy — confirmed at offer stage'
-    },
-    {
-      icon: <GraduationCap className="w-6 h-6" />,
-      title: 'Learning & Development',
-      description: 'Continuous training and skill development opportunities'
-    },
-    {
-      icon: <TrendingUp className="w-6 h-6" />,
-      title: 'Career Growth',
-      description: 'Clear career progression paths and performance-based promotions'
-    },
-    {
-      icon: <Award className="w-6 h-6" />,
-      title: 'Recognition',
-      description: 'Performance recognition as per company policy'
-    }
-  ];
-
-  // const companyStats = [
-  //   { number: '17+', label: 'Years of Excellence' },
-  //   { number: '500+', label: 'Projects Completed' },
-  //   { number: 'MP', label: 'Indore, Madhya Pradesh' },
-  //   { number: 'Growth', label: 'Learning & Field Exposure' }
-  // ];
-
   return (
-    <div className={`min-h-screen transition-all duration-500 ${
-      theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-    }`}>
-      <Header isScrolled={isScrolled} />
-      
-      {/* Compact Hero Section */}
-      <section className={`relative py-12 md:py-20 overflow-hidden transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-      }`}>
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
+    <div className={`min-h-screen ${t.bg}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
+
+      <HeroBand
+        eyebrow="Careers at Autosys Sunergy"
+        title={
+          <>
+            Build your future in <span className="text-amber-300">solar energy.</span>
+          </>
+        }
+        sub="Join an Indore-based industrial solar EPC and distribution company — engineering, sales, project and service work on real plants across Madhya Pradesh."
+        image={PAGE_MEDIA.engineers}
+        imageAlt="Engineers inspecting rooftop solar panels at an industrial facility"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={RESUME_MAILTO}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+          >
+            <Mail className="h-4 w-4" /> Email Your Resume
+          </a>
+          <a
+            href={WHATSAPP_CAREERS}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp 8818880540
+          </a>
+          <a
+            href="#work-areas"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+          >
+            <Briefcase className="h-4 w-4" /> Roles We Hire For
+          </a>
         </div>
-
-        <div className="relative max-w-7xl mx-auto px-6 text-center">
-          <div className={`inline-block px-6 py-2 rounded-full mb-6 ${
-            theme === 'day' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900/50 text-blue-300'
-          }`}>
-            <span className="text-sm font-semibold tracking-wide">CAREERS AT AUTOSYS SUNERGY</span>
-          </div>
-          
-          <h1 className={`text-4xl md:text-6xl font-bold leading-tight mb-6 ${
-            theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-          }`}>
-            Build Your Future in
-            <span className={`block ${
-              theme === 'day' ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600'
-            }`}>
-              Solar Energy
-            </span>
-          </h1>
-          
-          <p className={`text-xl max-w-3xl mx-auto leading-relaxed mb-8 ${
-            theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-          }`}>
-            Join an Indore-based industrial solar EPC and distribution company — engineering, sales, project and service roles.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="#openings" className={`px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
-              theme === 'day' 
-                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
-                : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
-            }`}>
-              <Briefcase className="w-5 h-5" />
-              Roles We Hire For
-            </a>
-            
-            <a href="#culture" className={`px-8 py-4 rounded-xl font-semibold border-2 transition-all duration-300 flex items-center justify-center gap-2 ${hoverEffects.scale} ${
-              theme === 'day' 
-                ? 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white' 
-                : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900'
-            }`}>
-              <Users className="w-5 h-5" />
-              Working With Us
-            </a>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {[
-              { number: 'EPC', label: 'Industrial & Commercial', icon: <Award className="w-4 h-4" /> },
-              { number: 'MP', label: 'Indore, Madhya Pradesh', icon: <Users className="w-4 h-4" /> },
-              { number: 'B2B', label: 'Business Clients', icon: <Star className="w-4 h-4" /> },
-              { number: 'Growth', label: 'Learning & Field Exposure', icon: <Heart className="w-4 h-4" /> }
-            ].map((stat, index) => (
-              <div key={index} className={`text-center p-4 rounded-lg ${
-                theme === 'day' ? 'bg-white/50 border border-blue-200' : 'bg-slate-800/50 border border-slate-600'
-              }`}>
-                <div className={`inline-flex items-center justify-center w-8 h-8 rounded-full mb-2 ${
-                  theme === 'day' ? 'bg-blue-100 text-blue-600' : 'bg-blue-800 text-blue-300'
-                }`}>
-                  {stat.icon}
-                </div>
-                <div className={`text-2xl font-bold ${theme === 'day' ? 'text-blue-600' : 'text-blue-400'}`}>
-                  {stat.number}
-                </div>
-                <div className={`text-sm ${theme === 'day' ? 'text-slate-600' : 'text-slate-300'}`}>
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Compact Why Join Us Section */}
-      <section className={`py-16 transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-      }`}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <div className={`inline-block px-6 py-2 rounded-full mb-4 ${
-              theme === 'day' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900/50 text-blue-300'
-            }`}>
-              <span className="text-sm font-semibold tracking-wide">WHY CHOOSE US</span>
+        <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {QUICK_FACTS.map((fact) => (
+            <div key={fact.label} className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-sm sm:p-5">
+              <p className="text-lg font-black tracking-tight text-white sm:text-xl">{fact.value}</p>
+              <p className="mt-1 text-[13px] leading-snug text-slate-200">{fact.label}</p>
             </div>
-            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
-              theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-            }`}>
-              Experience Excellence in Every Aspect
-            </h2>
-            <p className={`text-lg max-w-3xl mx-auto leading-relaxed ${
-              theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Join a company that&apos;s not just creating jobs, but building a sustainable future. We invest in our people because they are our greatest asset.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((benefit, index) => (
-              <div 
-                key={index} 
-                className={`p-6 text-center group transition-all duration-300 rounded-xl border ${hoverEffects.scale} ${
-                  theme === 'day' ? 'bg-white border-blue-200 hover:border-blue-300 shadow-md hover:shadow-lg' : 'bg-slate-800 border-slate-600 hover:border-slate-500 shadow-lg hover:shadow-xl'
-                }`}
-              >
-                <div className="relative mb-4">
-                  <div className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ${
-                    theme === 'day' ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white' : 'bg-gradient-to-br from-blue-500 to-purple-600 text-white'
-                  }`}>
-                    {benefit.icon}
-                  </div>
-                </div>
-                <h3 className={`text-lg font-bold mb-3 transition-colors duration-300 ${
-                  theme === 'day' ? 'text-slate-900 group-hover:text-blue-600' : 'text-slate-100 group-hover:text-blue-400'
-                }`}>
-                  {benefit.title}
-                </h3>
-                <p className={`leading-relaxed ${
-                  theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                }`}>
-                  {benefit.description}
-                </p>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
-      </section>
+        <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-slate-300">
+          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          Openings change with project load — apply and we will confirm if the role is currently open.
+        </p>
+      </HeroBand>
 
-      {/* Compact Life at Autosys Sunergy Section */}
-      <section id="culture" className={`py-20 relative overflow-hidden transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 via-white to-blue-50' : 'bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900'
-      }`}>
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
-        </div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <div className={`inline-block px-6 py-2 rounded-full mb-4 ${
-              theme === 'day' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900/50 text-blue-300'
-            }`}>
-              <span className="text-sm font-semibold tracking-wide">LIFE AT AUTOSYS SUNERGY</span>
-            </div>
-            <h2 className={`text-2xl md:text-5xl font-bold mb-6 leading-tight ${
-              theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-            }`}>
-              Where Innovation
-              <span className={`block ${
-                theme === 'day' ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600'
-              }`}>
-                Meets Purpose
+      {/* Why join */}
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="Why join us"
+          title="Work that builds plants — and skills."
+          sub="We invest in our people because they are our greatest asset. Terms are stated plainly and confirmed at offer stage."
+          theme={t}
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {BENEFITS.map((benefit) => (
+            <article key={benefit.title} className={`${CARD} ${t.card} p-5 transition hover:shadow-lg sm:p-6`}>
+              <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${t.iconChip}`}>
+                <benefit.icon className="h-6 w-6" />
               </span>
-            </h2>
-            <p className={`text-lg max-w-3xl mx-auto leading-relaxed ${
-              theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Discover what makes Autosys Sunergy more than just a workplace. It&apos;s where passionate minds come together to create sustainable solutions for tomorrow.
-            </p>
+              <h3 className={`mt-4 text-lg font-bold leading-snug ${t.heading}`}>{benefit.title}</h3>
+              <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{benefit.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Working here — image cards */}
+      <section className={`border-y ${t.band}`}>
+        <div className={`${CONTAINER} ${SECTION}`}>
+          <SectionHead
+            eyebrow="Working with us"
+            title="Field-first, Indore-based."
+            sub="Engineering, sales, service and operations roles based in Indore, with site work at factories, warehouses and institutions across Madhya Pradesh."
+            theme={t}
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {WORKING_HERE.map((item) => (
+              <article key={item.title} className={`group overflow-hidden ${CARD} ${t.card} transition hover:shadow-lg`}>
+                <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h3 className={`text-lg font-bold leading-snug ${t.heading}`}>{item.title}</h3>
+                  <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+                </div>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
 
-          {/* Culture Highlights Grid */}
-          <div className="grid md:grid-cols-3 gap-6 mb-16">
-            {/* Innovation Hub */}
-            <div className={`group relative overflow-hidden rounded-2xl p-6 text-white transform transition-all duration-500 ${hoverEffects.scale} ${
-              theme === 'day' ? 'bg-gradient-to-br from-blue-500 to-blue-600' : 'bg-gradient-to-br from-blue-500 to-purple-600'
-            }`}>
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
-              <Rocket className="w-10 h-10 mb-4 text-white/90" />
-              <h3 className="text-xl font-bold mb-3">Field & Site Work</h3>
-              <p className="text-white/90 leading-relaxed text-sm">
-                Field-first work: site surveys, installation supervision, structure and inverter work at industrial sites across Madhya Pradesh.
-              </p>
-            </div>
-
-            {/* Learning Culture */}
-            <div className={`group relative overflow-hidden rounded-2xl p-6 text-white transform transition-all duration-500 ${hoverEffects.scale} ${
-              theme === 'day' ? 'bg-gradient-to-br from-emerald-500 to-teal-600' : 'bg-gradient-to-br from-emerald-500 to-teal-600'
-            }`}>
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
-              <GraduationCap className="w-10 h-10 mb-4 text-white/90" />
-              <h3 className="text-xl font-bold mb-3">Continuous Learning</h3>
-              <p className="text-white/90 leading-relaxed text-sm">
-                Training and certification support as per role and company policy.
-              </p>
-            </div>
-
-            {/* Work-Life Balance */}
-            <div className={`group relative overflow-hidden rounded-2xl p-6 text-white transform transition-all duration-500 ${hoverEffects.scale} ${
-              theme === 'day' ? 'bg-gradient-to-br from-orange-500 to-red-500' : 'bg-gradient-to-br from-orange-500 to-red-500'
-            }`}>
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full -translate-y-12 translate-x-12"></div>
-              <Coffee className="w-10 h-10 mb-4 text-white/90" />
-              <h3 className="text-xl font-bold mb-3">Clear Terms</h3>
-              <p className="text-white/90 leading-relaxed text-sm">
-                Work pattern, travel and leave as per role and company policy — confirmed at offer stage.
-              </p>
-            </div>
-          </div>
-
-          {/* Team & Culture Content */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            {/* Team Diversity */}
-            <div className={`relative rounded-2xl p-8 ${
-              theme === 'day' ? 'bg-white border border-blue-200 shadow-lg' : 'bg-slate-800 border border-slate-600 shadow-xl'
-            }`}>
-              <div className="flex items-center mb-6">
-                <Users className={`w-12 h-12 mr-4 ${
-                  theme === 'day' ? 'text-blue-600' : 'text-blue-400'
-                }`} />
-                <div>
-                  <h3 className={`text-2xl font-bold ${
-                    theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                  }`}>Diverse Team</h3>
-                  <p className={`${
-                    theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                  }`}>Engineering, sales, service and operations roles based in Indore</p>
+      {/* Work areas */}
+      <section id="work-areas" className={`${CONTAINER} ${SECTION} scroll-mt-24`}>
+        <SectionHead
+          eyebrow="Career opportunities"
+          title="Roles we hire for."
+          sub="These are the role areas we hire for in Indore. Openings change with project load — apply by email and we will confirm if the role is currently open."
+          theme={t}
+        />
+        <div className="grid gap-5 lg:grid-cols-2">
+          {WORK_AREAS.map((role) => (
+            <article key={role.title} className={`flex flex-col ${CARD} ${t.card} p-5 transition hover:shadow-lg sm:p-6`}>
+              <div className="flex items-start gap-4">
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${t.iconChip}`}>
+                  <role.icon className="h-6 w-6" />
+                </span>
+                <div className="min-w-0">
+                  <p className={`inline-flex rounded-full px-2.5 py-1 text-[13px] font-bold ${t.chip}`}>{role.area}</p>
+                  <h3 className={`mt-2 text-xl font-bold leading-snug ${t.heading}`}>{role.title}</h3>
+                  <p className={`mt-1 flex items-center gap-1.5 text-sm ${t.body}`}>
+                    <MapPin className="h-4 w-4 shrink-0 text-blue-600" /> Indore, MP · site travel as per role
+                  </p>
                 </div>
               </div>
-              <div className="flex -space-x-2 mb-4">
-                {[...Array(8)].map((_, i) => (
-                  <div key={i} className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border-2 ${
-                    theme === 'day' ? 'bg-blue-100 text-blue-600 border-white' : 'bg-blue-900 text-blue-300 border-slate-800'
-                  }`}>
-                    {String.fromCharCode(65 + i)}
-                  </div>
+              <p className={`mt-4 text-[15px] leading-relaxed ${t.body}`}>{role.desc}</p>
+              <ul className="mt-4 space-y-2">
+                {role.work.map((point) => (
+                  <li key={point} className={`flex gap-2 text-sm leading-snug ${t.body}`}>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" /> {point}
+                  </li>
                 ))}
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border-2 ${
-                  theme === 'day' ? 'bg-blue-200 text-blue-700 border-white' : 'bg-blue-800 text-blue-200 border-slate-800'
-                }`}>
-                  MP
-                </div>
-              </div>
-              <p className={`text-sm ${
-                theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-              }`}>
-                Most roles involve site visits to factories, warehouses and institutions in and around Indore and across Madhya Pradesh.
+              </ul>
+              <p className={`mt-4 rounded-xl p-3.5 text-sm leading-relaxed ${isDay ? 'bg-slate-50 text-slate-600' : 'bg-white/5 text-slate-300'}`}>
+                <span className={`font-bold ${t.heading}`}>Backgrounds that fit: </span>
+                {role.background}
               </p>
-            </div>
-
-            {/* Company Culture */}
-            <div className={`relative rounded-2xl p-8 ${
-              theme === 'day' ? 'bg-gradient-to-br from-blue-500 to-blue-600 text-white' : 'bg-gradient-to-br from-blue-600 to-cyan-600 text-white'
-            }`}>
-              <Zap className="w-12 h-12 mb-4 text-white/90" />
-              <h3 className="text-2xl font-bold mb-4">Innovation Culture</h3>
-              <p className="text-white/90 mb-6 leading-relaxed">
-                We foster an environment where creativity flourishes and bold ideas become breakthrough solutions. Every team member is empowered to contribute to India&apos;s renewable energy transformation.
-              </p>
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div className="flex items-center">
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Open Communication
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Innovation Time
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Team Collaboration
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Growth Mindset
-                </div>
+              <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row">
+                <a
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Application: ${role.title}`)}&body=${encodeURIComponent(`Hello Autosys Sunergy, I want to apply for ${role.title}. My name, city, experience and resume are attached / shared below.`)}`}
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                  <Mail className="h-4 w-4" /> Apply by Email
+                </a>
+                <a
+                  href={WHATSAPP_CAREERS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-green-600 px-5 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-600 hover:text-white"
+                >
+                  <MessageCircle className="h-4 w-4" /> Ask on WhatsApp
+                </a>
               </div>
-            </div>
-          </div>
-          {/* CTA Section */}
-          <div className="text-center">
-            <a href="#openings" className={`inline-flex items-center px-8 py-4 rounded-xl font-semibold transition-all duration-300 transform ${hoverEffects.scale} ${
-              theme === 'day' 
-                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
-                : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
-            }`}>
-              <Sparkles className="w-5 h-5 mr-2" />
-              See Roles & Apply
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </a>
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Compact Job Openings Section */}
-      <section id="openings" className={`py-16 transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-800'
-      }`}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <div className={`inline-block px-6 py-2 rounded-full mb-4 ${
-              theme === 'day' ? 'bg-blue-100 text-blue-800' : 'bg-blue-900/50 text-blue-300'
-            }`}>
-              <span className="text-sm font-semibold tracking-wide">CAREER OPPORTUNITIES</span>
+      {/* Hiring process */}
+      <section className={`border-y ${t.band}`}>
+        <div className={`${CONTAINER} ${SECTION}`}>
+          <SectionHead
+            eyebrow="Application process"
+            title="Simple, and confirmed at each step."
+            sub="A transparent hiring process — starting with confirming whether the role is currently open."
+            theme={t}
+          />
+          <ol className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <span aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-0.5 bg-gradient-to-r from-blue-200 via-blue-400 to-amber-400 lg:block" />
+            {PROCESS.map((item) => (
+              <li key={item.step} className={`relative ${CARD} ${t.card} p-5`}>
+                <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 text-amber-300 ring-4 ring-white">
+                  <item.icon className="h-5 w-5" />
+                </span>
+                <p className="mt-4 text-[13px] font-black tracking-widest text-blue-600">STEP {item.step}</p>
+                <h3 className={`mt-1 text-base font-bold leading-snug ${t.heading}`}>{item.title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${t.body}`}>{item.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
+          <div className="lg:col-span-2">
+            <SectionHead
+              eyebrow="Before you apply"
+              title="Questions, answered plainly."
+              sub="Anything else — ask us directly on WhatsApp at 8818880540 or by email."
+              theme={t}
+            />
+            <div className={`-mt-2 ${CARD} ${t.card} p-5 sm:p-6`}>
+              <h3 className={`text-base font-bold ${t.heading}`}>Office</h3>
+              <p className={`mt-1 flex items-start gap-2 text-[15px] leading-relaxed ${t.body}`}>
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-blue-600" /> {ADDRESS}
+              </p>
+              <p className={`mt-3 flex items-start gap-2 text-[15px] leading-relaxed ${t.body}`}>
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-blue-600" /> {EMAIL}
+              </p>
             </div>
-            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
-              theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-            }`}>
-              <span className={`${
-                theme === 'day' ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600'
-              }`}>
-                Roles We Hire For
-              </span>
-            </h2>
-            <p className={`text-lg max-w-3xl mx-auto leading-relaxed ${
-              theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              These are the roles we hire for in Indore. Openings change with project load — apply by email and we will confirm if the role is currently open.
-            </p>
           </div>
-
-          <div className="grid lg:grid-cols-2 gap-6">
-            {jobOpenings.map((job) => (
-              <div key={job.id} className={`rounded-xl p-6 transition-all duration-300 ${hoverEffects.scale} ${
-                theme === 'day' ? 'bg-white border border-blue-200 shadow-md hover:shadow-lg' : 'bg-slate-700 border border-slate-600 shadow-lg hover:shadow-xl'
-              }`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h3 className={`text-xl font-bold mb-2 ${
-                      theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                    }`}>
-                      {job.title}
-                    </h3>
-                    <div className="flex flex-wrap gap-3 text-sm">
-                      <span className={`flex items-center ${
-                        theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        <Briefcase className="w-4 h-4 mr-1" />
-                        {job.department}
-                      </span>
-                      <span className={`flex items-center ${
-                        theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        <MapPin className="w-4 h-4 mr-1" />
-                        {job.location}
-                      </span>
-                      <span className={`flex items-center ${
-                        theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                      }`}>
-                        <Clock className="w-4 h-4 mr-1" />
-                        {job.type}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className={`text-lg font-semibold ${
-                      theme === 'day' ? 'text-blue-600' : 'text-blue-400'
-                    }`}>
-                      {job.salary}
-                    </div>
-                    <div className={`text-sm ${
-                      theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                    }`}>
-                      {job.experience}
-                    </div>
-                  </div>
-                </div>
-
-                <p className={`mb-4 ${
-                  theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                }`}>
-                  {job.description}
-                </p>
-
-                <div className="space-y-3 mb-4">
-                  <div>
-                    <h4 className={`font-semibold mb-2 ${
-                      theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                    }`}>Key Requirements:</h4>
-                    <ul className="space-y-1">
-                      {job.requirements.slice(0, 2).map((req, index) => (
-                        <li key={index} className={`flex items-start text-sm ${
-                          theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                        }`}>
-                          <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                          {req}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <button 
-                    onClick={() => setSelectedJob(selectedJob === job.id ? null : job.id)}
-                    className={`flex-1 px-4 py-2 border rounded-lg transition-all duration-300 text-center text-sm font-medium ${
-                      theme === 'day' 
-                        ? 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white' 
-                        : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900'
-                    } ${hoverEffects.scale}`}
+          <div className="lg:col-span-3">
+            <div className={`divide-y ${t.divider} ${CARD} ${t.card} px-5 sm:px-6`}>
+              {FAQS.map((faq, i) => (
+                <div key={faq.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    aria-expanded={openFaq === i}
+                    className={`flex min-h-[52px] w-full items-center justify-between gap-4 py-4 text-left text-[15px] font-bold sm:text-base ${t.heading}`}
                   >
-                    {selectedJob === job.id ? 'Show Less' : 'View Details'}
+                    {faq.q}
+                    <ChevronDown className={`h-5 w-5 shrink-0 text-blue-600 transition ${openFaq === i ? 'rotate-180' : ''}`} />
                   </button>
-                  <a href={`mailto:social@autosyssunergy.com?subject=${encodeURIComponent('Application: ' + job.title)}&body=${encodeURIComponent('Hello Autosys Sunergy, I want to apply for ' + job.title + '. My name, city, experience and resume are attached / shared below.')}`} className={`px-6 py-2 font-semibold rounded-lg text-sm transition-all duration-300 text-center ${hoverEffects.scale} ${
-                    theme === 'day' 
-                      ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white' 
-                      : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white'
-                  }`}>
-                    Apply by Email
-                  </a>
+                  {openFaq === i ? <p className={`${BODY} pb-5 ${t.body}`}>{faq.a}</p> : null}
                 </div>
-
-                {/* Expanded Details */}
-                {selectedJob === job.id && (
-                  <div className={`mt-4 pt-4 border-t space-y-3 ${
-                    theme === 'day' ? 'border-blue-200' : 'border-slate-600'
-                  }`}>
-                    <div>
-                      <h4 className={`font-semibold mb-2 ${
-                        theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                      }`}>All Requirements:</h4>
-                      <ul className="space-y-1">
-                        {job.requirements.map((req, index) => (
-                          <li key={index} className={`flex items-start text-sm ${
-                            theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
-                            {req}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className={`font-semibold mb-2 ${
-                        theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                      }`}>Key Responsibilities:</h4>
-                      <ul className="space-y-1">
-                        {job.responsibilities.map((resp, index) => (
-                          <li key={index} className={`flex items-start text-sm ${
-                            theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                          }`}>
-                            <Zap className="w-4 h-4 text-yellow-500 mr-2 mt-0.5 flex-shrink-0" />
-                            {resp}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Compact Application Process Section */}
-      <section className={`py-16 transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
-      }`}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
-              theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-            }`}>
-              Application Process
-            </h2>
-            <p className={`text-lg ${
-              theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Simple and transparent hiring process designed to find the best talent.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              { step: '1', title: 'Apply by Email', description: 'Email your resume to social@autosyssunergy.com with the role in the subject', icon: <Send className="w-5 h-5" /> },
-              { step: '2', title: 'Initial Screening', description: 'Our team reviews your profile and confirms if the role is open', icon: <Users className="w-5 h-5" /> },
-              { step: '3', title: 'Technical Interview', description: 'Technical assessment with our engineering team', icon: <CheckCircle className="w-5 h-5" /> },
-              { step: '4', title: 'Final Interview', description: 'Meet with leadership team and get your offer', icon: <Award className="w-5 h-5" /> }
-            ].map((process, index) => (
-              <div key={index} className="text-center">
-                <div className={`w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center font-bold text-white ${
-                  theme === 'day' 
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-700' 
-                    : 'bg-gradient-to-r from-blue-600 to-blue-700'
-                }`}>
-                  {process.icon}
-                </div>
-                <h3 className={`text-xl font-semibold mb-3 ${
-                  theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-                }`}>
-                  {process.title}
-                </h3>
-                <p className={`${
-                  theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-                }`}>
-                  {process.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Compact CTA Section */}
-      <section className={`py-16 transition-all duration-500 ${
-        theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-800'
-      }`}>
-        <div className="container mx-auto px-6 text-center">
-          <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
-            theme === 'day' ? 'text-slate-900' : 'text-slate-100'
-          }`}>
-            Ready to Power Your Career?
-          </h2>
-          <p className={`text-lg mb-8 max-w-3xl mx-auto ${
-            theme === 'day' ? 'text-slate-600' : 'text-slate-300'
-          }`}>
-            Join Autosys Sunergy and be part of India&apos;s renewable energy transformation. 
-            Your career in solar energy starts here.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="mailto:social@autosyssunergy.com?subject=Resume%20-%20Autosys%20Sunergy&body=Hello%20Autosys%20Sunergy%2C%20my%20resume%20is%20attached.%20Role%20I%20am%20interested%20in%3A%20" className={`px-8 py-4 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
-              theme === 'day' 
-                ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl' 
-                : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl'
-            }`}>
-              <Upload className="w-5 h-5" />
-              <span>Email Your Resume</span>
-            </a>
-            <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20to%20ask%20about%20a%20job%20role." target="_blank" rel="noopener noreferrer" className={`px-8 py-4 border-2 font-semibold rounded-xl transition-all duration-300 inline-flex items-center justify-center space-x-2 ${hoverEffects.scale} ${
-              theme === 'day' 
-                ? 'border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white' 
-                : 'border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900'
-            }`}>
-              <Send className="w-5 h-5" />
-              <span>WhatsApp 8818880540</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title="Ready to power your career?"
+        sub="Send your resume with the role area in the subject — we will confirm if the role is currently open and take it from there."
+      >
+        <a
+          href={RESUME_MAILTO}
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          <Mail className="h-4 w-4" /> Email Your Resume
+        </a>
+        <a
+          href={WHATSAPP_CAREERS}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
+        >
+          <MessageCircle className="h-4 w-4" /> WhatsApp 8818880540
+        </a>
+      </CtaBand>
 
       <Footer />
     </div>
