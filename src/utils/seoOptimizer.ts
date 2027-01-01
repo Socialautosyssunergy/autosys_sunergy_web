@@ -61,9 +61,15 @@ export class SEOOptimizer {
       ],
       publisher: 'Midgrow Studio',
       
-      // Canonical URL
+      // Canonical URL + RSS feed discovery (industrial/commercial blog;
+      // home solar stays with sister company Autosys Indore)
       alternates: {
         canonical: canonicalUrl,
+        types: {
+          'application/rss+xml': [
+            { url: 'https://www.autosyssunergy.com/feed.xml', title: 'Autosys Sunergy — Industrial & Commercial Solar Blog' },
+          ],
+        },
       },
 
       // Open Graph with Midgrow attribution

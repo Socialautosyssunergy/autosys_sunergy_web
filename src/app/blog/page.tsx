@@ -42,6 +42,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://www.autosyssunergy.com/blog',
+    types: {
+      'application/rss+xml': [
+        { url: 'https://www.autosyssunergy.com/feed.xml', title: 'Autosys Sunergy — Industrial & Commercial Solar Blog' },
+      ],
+    },
   },
   robots: {
     index: true,
