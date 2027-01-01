@@ -95,7 +95,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 1, delay: 0.3 }}
           >
             <h1 className={`
-              text-3xl sm:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight
+              text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight
               ${isDay ? 'text-white drop-shadow-2xl' : 'text-white drop-shadow-2xl'}
             `}>
               <span className="block sm:inline">Industrial Solar </span>
@@ -118,7 +118,7 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.6 }}
-                className="group px-6 py-3 sm:px-8 sm:py-4 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 text-sm sm:text-base w-full sm:w-auto"
+                className="group px-6 py-3.5 sm:px-8 sm:py-4 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 text-base sm:text-base w-full sm:w-auto"
               >
                 WhatsApp Enquiry: 8818880540
               </motion.a>
@@ -127,7 +127,7 @@ const Hero: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
-                className="group px-6 py-3 sm:px-8 sm:py-4 border-2 border-white/80 text-white font-semibold rounded-full hover:bg-white/10 backdrop-blur-sm shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-sm sm:text-base w-full sm:w-auto"
+                className="group px-6 py-3.5 sm:px-8 sm:py-4 border-2 border-white/80 text-white font-semibold rounded-full hover:bg-white/10 backdrop-blur-sm shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-base sm:text-base w-full sm:w-auto"
               >
                 Industrial Services
               </motion.a>

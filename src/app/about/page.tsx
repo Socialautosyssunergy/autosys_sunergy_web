@@ -212,7 +212,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-100 to-blue-50">
+      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-100 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12">
             <motion.div
@@ -251,7 +251,7 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 via-blue-75 to-blue-100">
+      <section className="py-12 md:py-20 bg-gradient-to-br from-blue-50 via-blue-75 to-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -260,7 +260,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
+            <h2 className="text-2xl md:text-5xl font-bold text-gray-800 mb-6">
               How We <span className="text-blue-600">Work</span>
             </h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
@@ -332,7 +332,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-75 to-blue-100">
+      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-75 to-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -341,7 +341,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold text-gray-800 mb-6">Our Core Values</h2>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">Our Core Values</h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
               The principles that guide every decision and drive our commitment to excellence.
             </p>
@@ -369,7 +369,7 @@ export default function AboutPage() {
       </section>
 
       {/* Awards & Recognition */}
-      <section className="py-16 bg-gradient-to-br from-blue-100 to-blue-50">
+      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-100 to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -378,7 +378,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold text-gray-800 mb-6">Documents & References</h2>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">Documents & References</h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
               Company documents, distribution authorisations and project references are shared during proposal and vendor-registration stage. <a href="/certifications" className="font-semibold text-blue-700 underline">See certifications page</a> or WhatsApp +91 88188 80540.
             </p>
@@ -412,7 +412,7 @@ export default function AboutPage() {
       </section>
 
       {/* Unique Features */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-blue-100">
+      <section className="py-12 md:py-16 bg-gradient-to-br from-blue-50 to-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -421,7 +421,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold text-gray-800 mb-6">What Makes Us Unique</h2>
+            <h2 className="text-2xl md:text-4xl font-bold text-gray-800 mb-6">What Makes Us Unique</h2>
             <p className="text-xl text-gray-700 max-w-3xl mx-auto">
               Innovative features and services that set us apart in the solar industry.
             </p>
@@ -440,7 +440,7 @@ export default function AboutPage() {
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-3">{feature.title}</h3>
+                <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-3">{feature.title}</h3>
                 <p className="text-gray-700 leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
@@ -449,7 +449,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-800">
+      <section className="py-12 md:py-16 bg-gradient-to-r from-blue-600 to-blue-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -457,7 +457,7 @@ export default function AboutPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl font-bold text-white mb-6">
+            <h2 className="text-2xl md:text-4xl font-bold text-white mb-6">
               Planning a Plant for Your Facility?
             </h2>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">

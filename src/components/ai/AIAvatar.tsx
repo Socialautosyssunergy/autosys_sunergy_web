@@ -287,7 +287,7 @@ export default function AIAvatar({ className = '' }: AIAvatarProps) {
                 <Send className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
-            <p className={`text-[11px] mt-2 text-center ${isDay ? 'text-gray-400' : 'text-gray-500'}`}>
+            <p className={`text-xs mt-2 text-center ${isDay ? 'text-gray-400' : 'text-gray-500'}`}>
               Price survey ke baad confirm hoti hai • Home solar: autosyssolar.com
             </p>
           </form>

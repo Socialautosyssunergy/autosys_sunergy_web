@@ -261,7 +261,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
               }`}>
                 <span className="text-lg">📊</span>
               </div>
-              <h3 className={`text-xl font-bold ${
+              <h3 className={`text-lg md:text-xl font-bold ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
                 Article Information
@@ -384,7 +384,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
           isDay ? 'bg-slate-50' : 'bg-slate-800'
         }`}>
           <div className="w-full max-w-6xl mx-auto px-8">
-            <h2 className={`text-3xl font-black mb-12 text-center ${
+            <h2 className={`text-2xl md:text-3xl font-black mb-8 md:mb-12 text-center ${
               isDay ? 'text-slate-800' : 'text-white'
             }`}>
               Related Articles
@@ -422,7 +422,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
                   </div>
                   
                   <div className="p-6">
-                    <h3 className={`text-xl font-bold mb-3 leading-tight transition-colors duration-500 ${
+                    <h3 className={`text-lg md:text-xl font-bold mb-3 leading-tight transition-colors duration-500 ${
                       isDay ? 'text-slate-800' : 'text-white'
                     } group-hover:text-blue-600 dark:group-hover:text-blue-400`}>
                       {relatedPost.title}
@@ -468,7 +468,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
               ? 'bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200/30' 
               : 'bg-gradient-to-br from-blue-900/30 to-purple-900/30 border-2 border-blue-500/20'
           }`}>
-            <h3 className={`text-3xl font-black mb-4 ${
+            <h3 className={`text-2xl md:text-3xl font-black mb-4 ${
               isDay ? 'text-slate-800' : 'text-white'
             }`}>
               Planning a Plant for Your Facility?

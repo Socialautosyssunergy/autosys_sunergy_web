@@ -64,21 +64,21 @@ export default function ServicesPage() {
       <Link href={`/services/${service.id}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100">
         <img src={service.image} alt={service.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
         {(service.imageIsDemo ?? true) && (
-          <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">Demo image</span>
+          <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 text-xs font-semibold text-white">Demo image</span>
         )}
         {(service.isPopular || service.isFeatured) && (
-          <span className="absolute right-2 top-2 rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
+          <span className="absolute right-2 top-2 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold tracking-wide text-white">
             {service.isPopular ? 'POPULAR' : 'FEATURED'}
           </span>
         )}
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-blue-600">{service.subcategory}</p>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-blue-600">{service.subcategory}</p>
         <h3 className={`text-lg font-bold leading-snug ${t.heading}`}>{service.title}</h3>
         <p className={`mt-2 line-clamp-2 text-sm leading-relaxed ${t.body}`}>{service.shortDesc}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {service.features.slice(0, 3).map((f) => (
-            <span key={f} className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${t.chip}`}>{f}</span>
+            <span key={f} className={`rounded-full px-2 py-0.5 text-xs font-medium ${t.chip}`}>{f}</span>
           ))}
         </div>
         <div className="mt-auto pt-5">
@@ -166,8 +166,8 @@ export default function ServicesPage() {
 
       {/* Process */}
       <section className={`border-y ${isDay ? 'border-slate-200 bg-white' : 'border-white/10 bg-white/[0.03]'}`}>
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <h2 className={`text-3xl font-black tracking-tight sm:text-4xl ${t.heading}`}>One partner, survey to AMC.</h2>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
+          <h2 className={`text-2xl font-black tracking-tight sm:text-3xl lg:text-4xl ${t.heading}`}>One partner, survey to AMC.</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {PROCESS.map((p) => (
               <div key={p.step}>
@@ -192,8 +192,8 @@ export default function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-        <h2 className={`text-3xl font-black tracking-tight sm:text-4xl ${t.heading}`}>Questions, answered plainly.</h2>
+      <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+        <h2 className={`text-2xl font-black tracking-tight sm:text-3xl lg:text-4xl ${t.heading}`}>Questions, answered plainly.</h2>
         <div className="mt-8 divide-y divide-slate-200 dark:divide-white/10">
           {FAQS.map((faq, i) => (
             <div key={faq.question}>
@@ -214,7 +214,7 @@ export default function ServicesPage() {
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
         <div className="rounded-3xl bg-slate-900 px-6 py-12 text-center sm:px-12">
-          <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Share four things. We take it from there.</h2>
+          <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl lg:text-4xl">Share four things. We take it from there.</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
             Facility type, monthly electricity bill, roof area and city — enough for us to judge fit and size a plant.
           </p>

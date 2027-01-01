@@ -167,7 +167,7 @@ export default function CareersPage() {
       <Header isScrolled={isScrolled} />
       
       {/* Compact Hero Section */}
-      <section className={`relative py-20 overflow-hidden transition-all duration-500 ${
+      <section className={`relative py-12 md:py-20 overflow-hidden transition-all duration-500 ${
         theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
       }`}>
         {/* Background Pattern */}
@@ -260,7 +260,7 @@ export default function CareersPage() {
             }`}>
               <span className="text-sm font-semibold tracking-wide">WHY CHOOSE US</span>
             </div>
-            <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${
+            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
               theme === 'day' ? 'text-slate-900' : 'text-slate-100'
             }`}>
               Experience Excellence in Every Aspect
@@ -322,7 +322,7 @@ export default function CareersPage() {
             }`}>
               <span className="text-sm font-semibold tracking-wide">LIFE AT AUTOSYS SUNERGY</span>
             </div>
-            <h2 className={`text-4xl md:text-5xl font-bold mb-6 leading-tight ${
+            <h2 className={`text-2xl md:text-5xl font-bold mb-6 leading-tight ${
               theme === 'day' ? 'text-slate-900' : 'text-slate-100'
             }`}>
               Where Innovation
@@ -473,7 +473,7 @@ export default function CareersPage() {
             }`}>
               <span className="text-sm font-semibold tracking-wide">CAREER OPPORTUNITIES</span>
             </div>
-            <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${
+            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
               theme === 'day' ? 'text-slate-900' : 'text-slate-100'
             }`}>
               <span className={`${
@@ -629,7 +629,7 @@ export default function CareersPage() {
       }`}>
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${
+            <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
               theme === 'day' ? 'text-slate-900' : 'text-slate-100'
             }`}>
               Application Process
@@ -677,7 +677,7 @@ export default function CareersPage() {
         theme === 'day' ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-800'
       }`}>
         <div className="container mx-auto px-6 text-center">
-          <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${
+          <h2 className={`text-2xl md:text-4xl font-bold mb-4 ${
             theme === 'day' ? 'text-slate-900' : 'text-slate-100'
           }`}>
             Ready to Power Your Career?

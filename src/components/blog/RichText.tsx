@@ -71,7 +71,7 @@ const RichText: React.FC<RichTextProps> = ({ content, className }) => {
         </p>
       ),
       h2: ({ children }) => (
-        <h2 className={`text-3xl md:text-4xl font-bold mt-12 mb-6 ${
+        <h2 className={`text-2xl md:text-3xl md:text-4xl font-bold mt-12 mb-6 ${
           isDay ? 'text-slate-800' : 'text-white'
         } leading-tight`}>
           {children}

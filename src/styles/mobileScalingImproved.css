@@ -22,19 +22,19 @@
 
   /* Compact single-row card sizes */
   .hero-card-mobile {
-    min-height: 4rem; /* Compact height for single row */
-    max-height: 4rem;
+    min-height: 4.5rem;
+    max-height: 4.5rem;
     touch-action: manipulation;
   }
 
   /* Optimize text for compact mobile cards */
   .hero-card-title-mobile {
-    font-size: clamp(0.625rem, 2vw, 0.75rem);
+    font-size: 0.8125rem;
     line-height: 1.1;
   }
 
   .hero-card-description-mobile {
-    font-size: clamp(0.5rem, 1.5vw, 0.625rem);
+    font-size: 0.75rem;
     line-height: 1.2;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -85,10 +85,10 @@
 
   /* Compact card icon sizing */
   .hero-card-icon-mobile {
-    width: 1rem !important;
-    height: 1rem !important;
-    min-width: 1rem;
-    min-height: 1rem;
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
   }
 }
 
@@ -142,24 +142,24 @@
   }
 
   .hero-card-mobile {
-    min-height: 3.5rem;
-    max-height: 3.5rem;
-    padding: 0.375rem;
+    min-height: 4.25rem;
+    max-height: 4.25rem;
+    padding: 0.5rem;
   }
 
   .hero-card-icon-mobile {
-    width: 0.875rem !important;
-    height: 0.875rem !important;
-    min-width: 0.875rem;
-    min-height: 0.875rem;
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+    min-width: 1.125rem;
+    min-height: 1.125rem;
   }
 
   .hero-card-title-mobile {
-    font-size: 0.625rem;
+    font-size: 0.8125rem;
   }
 
   .hero-card-description-mobile {
-    font-size: 0.5rem;
+    font-size: 0.75rem;
   }
 
   /* Very small screen hero text */
@@ -187,7 +187,7 @@
   }
 
   .hero-card-title-mobile {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .hero-card-icon-mobile {

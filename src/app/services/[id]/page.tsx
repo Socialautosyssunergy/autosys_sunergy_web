@@ -299,7 +299,7 @@ export default function ServiceDetailPage() {
   const sectionHeading = (eyebrow: string, title: string) => (
     <div className="mb-4 sm:mb-5">
       <p
-        className={`text-[11px] font-bold uppercase tracking-[0.14em] ${accentText}`}
+        className={`text-xs font-bold uppercase tracking-[0.14em] ${accentText}`}
       >
         {eyebrow}
       </p>
@@ -350,12 +350,12 @@ export default function ServiceDetailPage() {
               className="h-full w-full object-cover"
             />
             {service.category && (
-              <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+              <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
                 {service.category}
               </span>
             )}
             {(service.imageIsDemo ?? true) && (
-              <span className="absolute bottom-3 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+              <span className="absolute bottom-3 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
                 Demo media
               </span>
             )}
@@ -364,7 +364,7 @@ export default function ServiceDetailPage() {
           <div className="min-w-0">
             {service.subcategory && (
               <p
-                className={`text-[11px] font-bold uppercase tracking-[0.14em] ${accentText}`}
+                className={`text-xs font-bold uppercase tracking-[0.14em] ${accentText}`}
               >
                 {service.subcategory}
               </p>
@@ -380,7 +380,7 @@ export default function ServiceDetailPage() {
 
             {/* Price + primary CTAs */}
             <div className={`mt-5 rounded-2xl border p-4 sm:p-5 ${card}`}>
-              <p className={`text-[11px] font-bold uppercase tracking-[0.14em] ${muted}`}>
+              <p className={`text-xs font-bold uppercase tracking-[0.14em] ${muted}`}>
                 Price
               </p>
               <p className={`mt-1 break-words text-xl font-bold sm:text-2xl ${accentText}`}>
@@ -431,7 +431,7 @@ export default function ServiceDetailPage() {
                         aria-hidden="true"
                       />
                       <p
-                        className={`text-[11px] font-bold uppercase tracking-wider ${muted}`}
+                        className={`text-xs font-bold uppercase tracking-wider ${muted}`}
                       >
                         {item.label}
                       </p>
@@ -680,7 +680,7 @@ export default function ServiceDetailPage() {
         {/* Final CTA + sister company */}
         <section className="mt-10 sm:mt-14">
           <div className="rounded-2xl bg-blue-700 px-5 py-7 text-white sm:px-8 sm:py-9">
-            <h2 className="break-words text-xl font-bold tracking-tight sm:text-2xl">
+            <h2 className="break-words text-2xl font-bold tracking-tight sm:text-2xl">
               Ready to size a plant for your facility?
             </h2>
             <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-blue-100">
@@ -751,7 +751,7 @@ export default function ServiceDetailPage() {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                     {(relatedService.imageIsDemo ?? true) && (
-                      <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                      <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
                         Demo media
                       </span>
                     )}
@@ -759,7 +759,7 @@ export default function ServiceDetailPage() {
                   <span className="flex flex-1 flex-col p-4 sm:p-5">
                     {relatedService.subcategory && (
                       <span
-                        className={`text-[11px] font-semibold uppercase tracking-wider ${muted}`}
+                        className={`text-xs font-semibold uppercase tracking-wider ${muted}`}
                       >
                         {relatedService.subcategory}
                       </span>

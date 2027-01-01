@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <Header isScrolled={false} />
     <main className="mx-auto max-w-5xl px-6 pb-20 pt-28">
       <Link href="/projects" className="text-sm font-semibold text-blue-700">← All solar projects</Link>
-      <h1 className="mt-4 text-4xl font-extrabold text-slate-900">{project.client} — {formatCapacity(project.capacityKw)} Solar Project, {project.city}</h1>
+      <h1 className="mt-4 text-[28px] leading-tight md:text-4xl font-extrabold text-slate-900">{project.client} — {formatCapacity(project.capacityKw)} Solar Project, {project.city}</h1>
       <p className="mt-4 text-lg text-slate-700">{formatCapacity(project.capacityKw)} {project.system.toLowerCase()} for a {project.sector.toLowerCase()} facility at {project.location}. Industrial and commercial solar EPC by Autosys Sunergy, Madhya Pradesh.</p>
       {project.featured && project.demoVideo && (
         <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-slate-900">
@@ -73,7 +73,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <Link href="/contact" className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white">Plan a similar plant</Link>
         <Link href="/services" className="rounded-lg border border-blue-700 px-6 py-3 font-semibold text-blue-700">Solar EPC services</Link>
       </div>
-      {related.length > 0 && (<><h2 className="mt-14 text-2xl font-bold text-slate-900">More {project.sector} / {project.city} projects</h2>
+      {related.length > 0 && (<><h2 className="mt-10 md:mt-14 text-2xl font-bold text-slate-900">More {project.sector} / {project.city} projects</h2>
         <ul className="mt-4 grid gap-4 md:grid-cols-2">{related.map(p => (
           <li key={p.slug} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <Link href={`/projects/${p.slug}`} className="font-bold text-slate-900 hover:text-blue-700">{p.client}</Link>

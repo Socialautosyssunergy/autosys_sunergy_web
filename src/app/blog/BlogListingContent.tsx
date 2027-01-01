@@ -49,7 +49,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
       <Header isScrolled={isScrolled} />
 
       {/* Hero Section */}
-      <section className={`pt-32 pb-20 relative overflow-hidden transition-all duration-500 ${
+      <section className={`pt-24 pb-12 md:pt-32 md:pb-20 relative overflow-hidden transition-all duration-500 ${
         isDay ? 'bg-gradient-to-br from-slate-50 to-blue-50' : 'bg-gradient-to-br from-slate-900 to-blue-900'
       }`}>
         {/* Background Effects */}
@@ -63,7 +63,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
           <div className="absolute bottom-20 right-20 w-80 h-80 border border-purple-300/10 rounded-full animate-spin" style={{ animationDuration: '45s', animationDirection: 'reverse' }} />
         </div>
 
-        <div className="relative w-full max-w-7xl mx-auto px-8 text-center">
+        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-block relative mb-8">
             <div className={`absolute inset-0 blur-3xl ${
               isDay 
@@ -71,7 +71,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
                 : 'bg-gradient-to-r from-blue-500/30 via-purple-500/30 to-blue-500/30'
             } rounded-full scale-150`} />
             
-            <h1 className={`relative text-5xl md:text-6xl lg:text-7xl font-black mb-6 transition-colors duration-500 ${
+            <h1 className={`relative text-4xl md:text-6xl lg:text-7xl font-black mb-6 transition-colors duration-500 ${
               isDay ? 'text-slate-800' : 'text-white'
             } tracking-tight leading-none`}>
               Industrial Solar 
@@ -141,12 +141,12 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
 
       {/* Featured Articles */}
       {selectedCategory === 'All' && searchTerm === '' && featuredPosts.length > 0 && (
-        <section className={`py-20 relative transition-all duration-500 ${
+        <section className={`py-12 md:py-20 relative transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
         }`}>
-          <div className="w-full max-w-7xl mx-auto px-8">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className={`text-4xl md:text-5xl font-black mb-6 transition-colors duration-500 ${
+              <h2 className={`text-2xl md:text-5xl font-black mb-6 transition-colors duration-500 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
                 Featured Articles
@@ -187,12 +187,12 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
       )}
 
       {/* All Articles */}
-      <section className={`py-20 relative transition-all duration-500 ${
+      <section className={`py-12 md:py-20 relative transition-all duration-500 ${
         isDay ? 'bg-slate-50' : 'bg-slate-800'
       }`}>
-        <div className="w-full max-w-7xl mx-auto px-8">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className={`text-4xl md:text-5xl font-black mb-6 transition-colors duration-500 ${
+            <h2 className={`text-2xl md:text-5xl font-black mb-6 transition-colors duration-500 ${
               isDay ? 'text-slate-800' : 'text-white'
             }`}>
               {selectedCategory === 'All' && searchTerm === '' ? 'Latest Articles' : 'Search Results'}
@@ -212,7 +212,7 @@ const BlogListingContent: React.FC<BlogListingContentProps> = ({
           {filteredPosts.length === 0 ? (
             <div className="text-center py-20">
               <div className="text-6xl mb-4">📝</div>
-              <h3 className={`text-2xl font-bold mb-4 ${
+              <h3 className={`text-lg md:text-2xl font-bold mb-4 ${
                 isDay ? 'text-slate-800' : 'text-white'
               }`}>
                 No articles found

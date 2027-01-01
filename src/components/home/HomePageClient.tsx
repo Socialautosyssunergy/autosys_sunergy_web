@@ -128,13 +128,13 @@ export default function HomePageClient() {
       {/* Product Highlight Section */}
       <section 
         aria-labelledby="products-heading"
-        className={`py-6 sm:py-8 lg:py-12 transition-all duration-500 ${
+        className={`py-10 sm:py-12 lg:py-12 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-gradient-to-br from-slate-900 to-slate-800'
         }`}
         data-aos="fade-up"
         data-aos-duration="1000"
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-12 items-center">
             {/* Left Column - Visual */}
             <div className="relative order-1" data-aos="fade-right" data-aos-duration="1200">
@@ -183,7 +183,7 @@ export default function HomePageClient() {
             {/* Right Column - Content */}
             <div className="space-y-3 sm:space-y-4 lg:space-y-6 order-2" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
               <div className="space-y-1 sm:space-y-2 lg:space-y-3">
-                <h2 id="products-heading" className={`text-xl sm:text-2xl lg:text-4xl font-bold leading-tight ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
+                <h2 id="products-heading" className={`text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
                   Solar EPC & Supply for{' '}
                   <span className={`${isDay ? 'text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-800' : 'text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600'}`}>
                     Factories & Businesses
@@ -256,7 +256,7 @@ export default function HomePageClient() {
                       </div>
                       
                       <div className="text-center">
-                        <h3 className={`font-bold text-xs sm:text-sm lg:text-sm ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors} group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-blue-700 transition-all duration-300 leading-tight`}>
+                        <h3 className={`font-bold text-sm sm:text-sm lg:text-sm ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors} group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-blue-700 transition-all duration-300 leading-tight`}>
                           {product.name}
                         </h3>
                         <p className={`text-xs sm:text-xs ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors} leading-tight mt-0.5`}>
@@ -360,7 +360,7 @@ export default function HomePageClient() {
       {/* Visual-First Solar Services Section */}
       <section 
         aria-labelledby="services-heading"
-        className={`relative py-8 sm:py-12 lg:py-20 overflow-hidden transition-all duration-500 ${
+        className={`relative py-10 sm:py-12 lg:py-20 overflow-hidden transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 via-blue-100 to-blue-150' : 'bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900'
         }`}
         data-aos="fade-up"
@@ -475,12 +475,12 @@ export default function HomePageClient() {
                         </div>
                         <span className="hidden sm:inline">{service.tag}</span>
                       </div>
-                      <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-white">DEMO</span>
+                      <span className="rounded bg-amber-500 px-1.5 py-0.5 text-xs font-bold text-white">DEMO</span>
                     </div>
 
                     {/* Bottom section with service type */}
                     <div className="space-y-1 sm:space-y-2">
-                      <h3 className="text-sm sm:text-xl lg:text-2xl font-bold text-white leading-tight">
+                      <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-white leading-tight">
                         {service.type}
                         <span className="block text-xs sm:text-sm lg:text-base font-normal text-white/80">Solar Solutions</span>
                       </h3>
@@ -547,7 +547,7 @@ export default function HomePageClient() {
 
             <div className="absolute bottom-0 left-0 right-0 p-2 sm:p-3 lg:p-6">
               <div className="max-w-xl lg:max-w-2xl">
-                <h3 className="text-sm sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
+                <h3 className="text-base sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
                   Solar Panels <span className="font-light text-blue-300">for Projects</span>
                 </h3>
                 
@@ -632,7 +632,7 @@ export default function HomePageClient() {
 
             <div className="absolute bottom-0 right-0 p-2 sm:p-3 lg:p-6 text-right">
               <div className="max-w-xl lg:max-w-2xl">
-                <h3 className="text-sm sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
+                <h3 className="text-base sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
                   Smart Solar <span className="font-light text-blue-300">Inverter</span>
                 </h3>
                 
@@ -708,7 +708,7 @@ export default function HomePageClient() {
 
             <div className="absolute bottom-0 right-0 p-2 sm:p-3 lg:p-6 text-right">
               <div className="max-w-xl lg:max-w-2xl">
-                <h3 className="text-sm sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
+                <h3 className="text-base sm:text-lg lg:text-3xl font-bold text-white leading-tight mb-1">
                   Mounting & <span className="font-light text-blue-300">Accessories</span>
                 </h3>
                 
@@ -761,7 +761,7 @@ export default function HomePageClient() {
       {/* Project Videos */}
       <section 
         aria-labelledby="project-videos-heading"
-        className={`py-8 sm:py-16 transition-all duration-500 ${
+        className={`py-10 sm:py-16 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
         }`}
         data-aos="fade-up"
@@ -774,7 +774,7 @@ export default function HomePageClient() {
             }`}>
               <span className="text-xs sm:text-sm font-semibold tracking-wide">PROJECT VIDEOS</span>
             </div>
-            <h2 id="project-videos-heading" className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
+            <h2 id="project-videos-heading" className={`text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
               Verified Project Videos
             </h2>
             <p className={`text-sm sm:text-base lg:text-lg max-w-3xl mx-auto ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>
@@ -793,7 +793,7 @@ export default function HomePageClient() {
         data-animate="projects"
         id="projects" 
         aria-labelledby="projects-heading"
-        className={`py-8 sm:py-16 transition-all duration-500 ${
+        className={`py-10 sm:py-16 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-800'
         }`}
         data-aos="fade-up"
@@ -801,7 +801,7 @@ export default function HomePageClient() {
       >
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={getAnimationClass('projects', 'text-center mb-6 sm:mb-8 lg:mb-12')}>
-            <h2 id="projects-heading" className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 transition-colors duration-500 ${
+            <h2 id="projects-heading" className={`text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-bold mb-2 sm:mb-4 transition-colors duration-500 ${
               isDay ? 'text-slate-800' : 'text-slate-100'
             }`}>
               Industrial & Commercial Projects
@@ -908,7 +908,7 @@ export default function HomePageClient() {
                       </div>
                     </div>
                     
-                    <h3 className={`text-sm font-semibold mb-1 line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r ${
+                    <h3 className={`text-base font-semibold mb-1 line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r ${
                       isDay ? 'group-hover:from-blue-600 group-hover:to-blue-700' : 'group-hover:from-blue-400 group-hover:to-blue-600'
                     } transition-all duration-300 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
                       {project.title}
@@ -1097,7 +1097,7 @@ export default function HomePageClient() {
         data-animate="contact"
         id="contact" 
         aria-labelledby="contact-heading"
-        className={`py-6 sm:py-12 lg:py-20 transition-all duration-500 ${
+        className={`py-10 sm:py-12 lg:py-20 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 via-blue-100 to-cyan-50' : 'bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900'
         }`}
         data-aos="fade-up"
@@ -1334,7 +1334,7 @@ export default function HomePageClient() {
       {/* FAQ Section */}
       <section 
         aria-labelledby="faq-heading"
-        className={`py-8 sm:py-12 transition-all duration-500 ${
+        className={`py-10 sm:py-12 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-gradient-to-br from-slate-800 to-slate-700'
         }`}
         data-aos="fade-up"
@@ -1342,7 +1342,7 @@ export default function HomePageClient() {
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-4 sm:mb-6" data-aos="fade-up" data-aos-duration="800">
-            <h2 id="faq-heading" className={`text-xl sm:text-2xl md:text-3xl font-bold mb-2 sm:mb-3 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
+            <h2 id="faq-heading" className={`text-2xl sm:text-3xl md:text-3xl font-bold mb-2 sm:mb-3 ${themeClasses.textPrimary} ${TRANSITION_CLASSES.colors}`}>
               Frequently Asked Questions
             </h2>
             <p className={`text-sm sm:text-base ${themeClasses.textSecondary} ${TRANSITION_CLASSES.colors}`}>

@@ -257,17 +257,17 @@ export default function ProductDetailPage() {
   const badges = (item: Product) => (
     <>
       {isRealText(item.brand) && (
-        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
           {item.brand}
         </span>
       )}
       {item.isFeatured && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
           <BadgeCheck className="h-3 w-3" /> Featured
         </span>
       )}
       {(item.imageIsDemo ?? true) && (
-        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white">
+        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium uppercase tracking-wide text-white">
           Demo media
         </span>
       )}
@@ -366,7 +366,7 @@ export default function ProductDetailPage() {
               {badges(product)}
               {images.length > 1 && (
                 <>
-                  <span className="absolute bottom-2 right-3 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-medium text-white">
+                  <span className="absolute bottom-2 right-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-white">
                     {activeImage + 1} / {images.length}
                   </span>
                   <button
@@ -442,7 +442,7 @@ export default function ProductDetailPage() {
             )}
 
             {isRealText(product.imageCredit) && (
-              <p className={`mt-2.5 text-[11px] leading-relaxed ${muted}`}>
+              <p className={`mt-2.5 text-xs leading-relaxed ${muted}`}>
                 {product.imageCredit}
               </p>
             )}
@@ -450,11 +450,11 @@ export default function ProductDetailPage() {
 
           {/* Summary */}
           <div className="min-w-0">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-700">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
               {categoryLabel}
               {isRealText(product.brand) ? ` · ${product.brand}` : ''}
             </p>
-            <h1 className="mt-2 break-words text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+            <h1 className="mt-2 break-words text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
               {product.title}
             </h1>
             {isRealText(product.shortDesc) && (
@@ -470,7 +470,7 @@ export default function ProductDetailPage() {
                     key={spec.label}
                     className={`rounded-lg px-3 py-2 ${chip}`}
                   >
-                    <dt className={`text-[10px] font-bold uppercase tracking-wider ${muted}`}>
+                    <dt className={`text-xs font-bold uppercase tracking-wider ${muted}`}>
                       {spec.label}
                     </dt>
                     <dd className="break-words text-sm font-semibold leading-snug">
@@ -566,7 +566,7 @@ export default function ProductDetailPage() {
                       className="grid gap-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
                     >
                       <dt
-                        className={`break-words text-[11px] font-bold uppercase tracking-wider sm:pt-0.5 sm:text-xs ${muted}`}
+                        className={`break-words text-xs font-bold uppercase tracking-wider sm:pt-0.5 sm:text-xs ${muted}`}
                       >
                         {key}
                       </dt>
@@ -613,7 +613,7 @@ export default function ProductDetailPage() {
               )}
 
             {(isRealText(product.sourceCredit) || datasheet || additionalDocs.length > 0) && (
-              <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-relaxed ${muted}`}>
+              <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed ${muted}`}>
                 <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {isRealText(product.sourceCredit) && <span>{product.sourceCredit}</span>}
                 {datasheet && (
@@ -696,7 +696,7 @@ export default function ProductDetailPage() {
         {relatedProducts.length > 0 && (
           <section className="mt-12 sm:mt-14" aria-label="Related products">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-2xl">
                 Related Products
               </h2>
               <Link
@@ -735,7 +735,7 @@ export default function ProductDetailPage() {
                     {badges(related)}
                   </Link>
                   <div className="flex flex-1 flex-col p-4">
-                    <p className={`truncate text-[11px] font-semibold uppercase tracking-wider ${muted}`}>
+                    <p className={`truncate text-xs font-semibold uppercase tracking-wider ${muted}`}>
                       {CATEGORY_LABELS[related.category] ?? related.category}
                       {isRealText(related.model) ? ` · ${related.model}` : ''}
                     </p>
@@ -752,7 +752,7 @@ export default function ProductDetailPage() {
                       >
                         {isRealText(related.price) ? related.price : 'Price on request'}
                       </span>
-                      <span className={`shrink-0 text-[11px] ${muted}`}>Stock on enquiry</span>
+                      <span className={`shrink-0 text-xs ${muted}`}>Stock on enquiry</span>
                     </div>
                   </div>
                 </article>

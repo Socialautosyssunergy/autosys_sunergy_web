@@ -231,16 +231,16 @@ export default function ProductsPage() {
 
   const badges = (product: Product) => (
     <>
-      <span className="absolute left-3 top-3 rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+      <span className="absolute left-3 top-3 rounded-md bg-blue-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
         {product.brand}
       </span>
       {product.isFeatured && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
           <BadgeCheck className="h-3 w-3" /> Featured
         </span>
       )}
       {(product.imageIsDemo ?? true) && (
-        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white">
+        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-white">
           Demo media
         </span>
       )}
@@ -249,7 +249,7 @@ export default function ProductsPage() {
 
   const cardBody = (product: Product) => (
     <>
-      <p className={`text-[11px] font-semibold uppercase tracking-wider ${muted}`}>
+      <p className={`text-xs font-semibold uppercase tracking-wider ${muted}`}>
         {CATEGORY_LABELS[product.category] ?? product.category}
         {product.model ? ` · ${product.model}` : ''}
       </p>
@@ -260,7 +260,7 @@ export default function ProductsPage() {
       </h3>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {specChips(product).map((spec) => (
-          <span key={spec} className={`rounded-md px-2 py-1 text-[11px] font-medium ${chip}`}>
+          <span key={spec} className={`rounded-md px-2 py-1 text-xs font-medium ${chip}`}>
             {spec}
           </span>
         ))}
@@ -273,7 +273,7 @@ export default function ProductsPage() {
         <span className={`text-[15px] font-bold ${isDay ? 'text-blue-700' : 'text-blue-400'}`}>
           {product.price}
         </span>
-        <span className={`text-[11px] ${muted}`}>Stock on enquiry</span>
+        <span className={`text-xs ${muted}`}>Stock on enquiry</span>
       </div>
     </>
   );
@@ -349,10 +349,10 @@ export default function ProductsPage() {
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-2xl">
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-blue-700">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
                 Authorised Distributor · Madhya Pradesh
               </p>
-              <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-4xl">
                 Solar Product Catalogue
               </h1>
               <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>

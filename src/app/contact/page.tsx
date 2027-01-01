@@ -72,7 +72,7 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className={`text-2xl md:text-4xl font-bold ${themeClasses.text} mb-3`}>
+              <h1 className={`text-[28px] leading-tight md:text-4xl font-bold ${themeClasses.text} mb-3`}>
                 Industrial / Dealer Enquiry
               </h1>
               <p className={`text-sm md:text-lg ${themeClasses.textSecondary} max-w-2xl mx-auto`}>
@@ -151,7 +151,7 @@ export default function ContactPage() {
               <div className={`${themeClasses.card} ${themeClasses.border} border rounded-xl p-4 shadow-lg`}>
                 <div className="flex items-center space-x-2 mb-3">
                   <Clock className="w-4 h-4 text-blue-600" />
-                  <h2 className={`text-sm font-bold ${themeClasses.text}`}>
+                  <h2 className={`text-base font-bold ${themeClasses.text}`}>
                     Business Hours
                   </h2>
                 </div>
@@ -169,7 +169,7 @@ export default function ContactPage() {
 
               {/* Why Choose Us - Compact */}
               <div className={`${themeClasses.card} ${themeClasses.border} border rounded-xl p-4 shadow-lg`}>
-                <h2 className={`text-sm font-bold ${themeClasses.text} mb-3`}>
+                <h2 className={`text-base font-bold ${themeClasses.text} mb-3`}>
                   Why Choose Us?
                 </h2>
                 <div className="space-y-2">

@@ -37,7 +37,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
           ))}
         </div>
 
-        <h2 className="mt-14 text-3xl font-bold text-slate-900">Featured projects</h2>
+        <h2 className="mt-10 md:mt-14 text-2xl md:text-3xl font-bold text-slate-900">Featured projects</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map(p => (
             <article key={p.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -47,7 +47,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
                 <span className="absolute bottom-3 right-3 rounded bg-blue-700 px-2 py-1 text-sm font-bold text-white">{formatCapacity(p.capacityKw)}</span>
               </div>
               <div className="p-5">
-                <h3 className="text-xl font-bold text-slate-900"><Link href={`/projects/${p.slug}`} className="hover:text-blue-700">{p.client}</Link></h3>
+                <h3 className="text-lg md:text-xl font-bold text-slate-900"><Link href={`/projects/${p.slug}`} className="hover:text-blue-700">{p.client}</Link></h3>
                 <p className="mt-1 text-sm text-slate-600">{p.sector} · {p.location}</p>
                 <p className="mt-2 text-sm text-slate-700">{formatCapacity(p.capacityKw)} {p.system.toLowerCase()} for a {p.sector.toLowerCase()} facility in {p.city}.</p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
@@ -60,7 +60,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
           ))}
         </div>
 
-        <h2 className="mt-16 text-3xl font-bold text-slate-900">All projects</h2>
+        <h2 className="mt-10 md:mt-16 text-2xl md:text-3xl font-bold text-slate-900">All projects</h2>
         <div className="mt-5 flex flex-wrap gap-3" aria-label="Project filters">
           <select aria-label="Filter by sector" className={sel} value={sector} onChange={e => setSector(e.target.value)}>{sectors.map(s => <option key={s}>{s}</option>)}</select>
           <select aria-label="Filter by city" className={sel} value={city} onChange={e => setCity(e.target.value)}>{cities.map(s => <option key={s}>{s}</option>)}</select>
@@ -80,7 +80,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
           ))}
         </ul>
 
-        <section className="mt-16 rounded-2xl bg-blue-800 p-8 text-white">
+        <section className="mt-10 md:mt-16 rounded-2xl bg-blue-800 p-6 md:p-8 text-white">
           <h2 className="text-2xl font-bold">Planning a factory, hospital, school or warehouse solar plant?</h2>
           <p className="mt-2 text-blue-100">Share your facility type, monthly bill, roof area and city — quote after survey, no invented savings.</p>
           <div className="mt-5 flex flex-wrap gap-4">
