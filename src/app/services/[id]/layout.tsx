@@ -18,7 +18,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { id } = await params;
   const service = getServiceById(id);
-  if (!service) return { title: 'Service | Autosys Sunergy' };
+  // Unknown slug = soft-404 shell (generic title, no catalogue content).
+  // Keep it out of the index so junk/renamed URLs never dilute the real
+  // industrial/commercial service pages; valid catalogue slugs unaffected.
+  if (!service) return { title: 'Service | Autosys Sunergy', robots: { index: false, follow: false } };
   const title = `${service.title} in Indore | Autosys Sunergy`;
   const description = `${service.shortDesc} — Autosys Sunergy, Indore (industrial/commercial EPC, MP). Call 8818880540.`;
   return {

@@ -16,7 +16,10 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { id } = await params;
   const product = getProductById(id);
-  if (!product) return { title: 'Product | Autosys Sunergy' };
+  // Unknown slug = soft-404 shell (generic title, no catalogue content).
+  // Keep it out of the index so junk/renamed URLs never dilute the real
+  // dealer/bulk product pages; valid catalogue slugs unaffected.
+  if (!product) return { title: 'Product | Autosys Sunergy', robots: { index: false, follow: false } };
   const title = `${product.title} — Dealer & Bulk Supply | Autosys Sunergy`;
   const description = `${product.shortDesc} Dealer/bulk supply in MP — rate on enquiry: 8818880540.`;
   return {
