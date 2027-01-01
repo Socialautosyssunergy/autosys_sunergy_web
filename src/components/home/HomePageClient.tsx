@@ -42,6 +42,20 @@ const FloatingActionButton = dynamic(() => import('@/components/ui/FloatingActio
 // section when verified videos with client permission are available.
 const SHOW_PROJECT_VIDEOS = false;
 
+// Approved AI-generated generic industrial solar imagery (Nitin, 2027-01-01),
+// hosted on Sanity CDN. Generic scenes only — never captioned as real
+// client sites. Real client-facility photos elsewhere stay labelled.
+const HOME_MEDIA = {
+  factory: 'https://cdn.sanity.io/images/qwykrhsh/production/6ee99f328f23901ef629634c9ebb2948971d1bb4-1600x900.webp',
+  engineers: 'https://cdn.sanity.io/images/qwykrhsh/production/6b54eb5ecbb4648a6a1c37b05afeb6865d273b98-1600x900.webp',
+  warehouse: 'https://cdn.sanity.io/images/qwykrhsh/production/c891ef057f9221a25c968295ba73d432b41048bf-1600x900.webp',
+  panel: 'https://cdn.sanity.io/images/qwykrhsh/production/ae208de5f06bc29f4428fdbe978672d4ee8ca13c-1600x900.webp',
+  om: 'https://cdn.sanity.io/images/qwykrhsh/production/4ff5cf36e8f6e2f48fb65d6f9ed99ff5ef4d7590-1600x900.webp',
+  inverter: 'https://cdn.sanity.io/images/qwykrhsh/production/7d06600c739d3f1d97cedabd44a36e3679130e01-1600x900.webp',
+  mounting: 'https://cdn.sanity.io/images/qwykrhsh/production/7af59dca941ad5ddb6df9e49b87fff8cb888f015-1600x900.webp',
+  institutional: 'https://cdn.sanity.io/images/qwykrhsh/production/f532c19402609e6e4dd6d34c601912103849c760-1600x900.webp',
+};
+
 // Video Review Section - Heavy component, far below fold
 const VideoReviewSection = dynamic(() => import('@/components/home/VideoReviewSection'), {
   ssr: false,
@@ -158,12 +172,13 @@ export default function HomePageClient() {
                     isDay ? 'from-blue-500 to-blue-600' : 'from-blue-700 to-blue-600'
                   } opacity-10`} />
                   <OptimizedImage 
-                    src="about_hero_section_images/About_herosection_image1.png" 
-                    alt="DEMO image — industrial rooftop solar (placeholder)"
+                    src={HOME_MEDIA.engineers} 
+                    alt="Engineers inspecting rooftop solar panels at an industrial facility"
                     fill={true}
                     className="object-cover"
                     sizes="(max-width: 768px) 80vw, 480px"
-                    useSupabase={true}
+                    useSupabase={false}
+                    fallbackSrc={HOME_MEDIA.engineers}
                   />
                   
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
@@ -391,7 +406,7 @@ export default function HomePageClient() {
               {
                 type: "O&M / AMC",
                 tag: "Maintenance",
-                image: "Solar_services_sample_image.jpg",
+                image: HOME_MEDIA.om,
                 video: MEDIA_CONFIG.services.residential,
                 gradient: "from-blue-500/20 to-blue-600/20",
                 borderGradient: "from-blue-500 to-blue-600",
@@ -401,7 +416,7 @@ export default function HomePageClient() {
               {
                 type: "Commercial", 
                 tag: "For Business",
-                image: "sample_solar_image.jpg",
+                image: HOME_MEDIA.warehouse,
                 video: MEDIA_CONFIG.services.commercial,
                 gradient: "from-blue-600/20 to-blue-700/20",
                 borderGradient: "from-blue-600 to-blue-700",
@@ -411,7 +426,7 @@ export default function HomePageClient() {
               {
                 type: "Industrial",
                 tag: "For Industry",
-                image: "Solar_product_sample_image.jpg", 
+                image: HOME_MEDIA.factory, 
                 video: MEDIA_CONFIG.services.industrial,
                 gradient: "from-blue-700/20 to-blue-800/20",
                 borderGradient: "from-blue-700 to-blue-800",
@@ -434,34 +449,16 @@ export default function HomePageClient() {
                 }`}>
                   
                   <div className="absolute inset-0">
-                    {service.video ? (
-                      <OptimizedVideo
-                        src={service.video}
-                        fallbackSrc={`/Solar_services_video/${service.type.toLowerCase()}_solar.mp4`}
-                        poster={supabaseMedia.getOptimizedUrl(service.image)}
-                        autoPlay={true}
-                        muted={true}
-                        loop={true}
-                        playsInline={true}
-                        preload="metadata"
-                        className="w-full h-full object-cover"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover'
-                        }}
-                      />
-                    ) : (
-                      <OptimizedImage 
-                        src={service.image} 
-                        alt={`${service.type} solar panel installation`}
+                    <OptimizedImage
+                        src={service.image}
+                        alt={`${service.type} rooftop solar`}
                         fill={true}
                         className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        useSupabase={true}
+                        sizes="(max-width: 768px) 33vw, 400px"
+                        useSupabase={false}
+                        fallbackSrc={service.image}
                       />
-                    )}
-                  </div>
+                    </div>
 
                   {/* Simple light overlay on hover */}
                   <div className={`absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent group-hover:from-black/40 transition-all duration-300`} />
@@ -480,7 +477,7 @@ export default function HomePageClient() {
                         </div>
                         <span className="hidden sm:inline">{service.tag}</span>
                       </div>
-                      <span className="rounded bg-amber-500 px-1.5 py-0.5 text-xs font-bold text-white">DEMO</span>
+                      
                     </div>
 
                     {/* Bottom section with service type */}
@@ -518,7 +515,7 @@ export default function HomePageClient() {
 
       {/* Cinematic Solar Technology Showcase */}
       <section className="relative overflow-hidden w-full" aria-label="Solar Technology Showcase">
-        <span className="absolute left-3 top-3 z-20 rounded bg-amber-500 px-2 py-1 text-xs font-bold text-white">DEMO MEDIA</span>
+        
         <div className="relative w-full">
           
           <div 
@@ -528,23 +525,14 @@ export default function HomePageClient() {
             data-aos-duration="1500"
           >
             <div className="absolute inset-0 w-full h-full" style={{ top: '40px' }}>
-              <OptimizedVideo
-                src={MEDIA_CONFIG.products.novasys_panels}
-                fallbackSrc="/solar_product_video/Novasys_panels_video.mp4"
-                poster="/sample_solar_image.jpg"
-                autoPlay={true}
-                muted={true}
-                loop={true}
-                playsInline={true}
-                preload="metadata"
-                className="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105 cinematic-video product-showcase-video"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  maxWidth: '100%'
-                }}
-                id="solar-panel-video"
+              <OptimizedImage
+                src={HOME_MEDIA.panel}
+                alt="Solar panels on an industrial rooftop"
+                fill={true}
+                className="object-cover transition-transform duration-[3000ms] group-hover:scale-105"
+                sizes="100vw"
+                useSupabase={false}
+                fallbackSrc={HOME_MEDIA.panel}
               />
             </div>
 
@@ -573,26 +561,7 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Click to play overlay */}
-            <div 
-              className="absolute inset-0 bg-transparent cursor-pointer group/play"
-              onClick={(event) => {
-                const video = document.getElementById('solar-panel-video') as HTMLVideoElement;
-                if (video) {
-                  video.muted = false;
-                  video.play();
-                  // Track video interaction
-                  trackServiceInteraction('solar_installation', 'video_play');
-                }
-              }}
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover/play:bg-black/10 transition-all duration-300" />
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover/play:opacity-100 transition-all duration-300">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
-                  <div className="w-0 h-0 border-l-[8px] sm:border-l-[12px] border-l-white border-y-[6px] sm:border-y-[8px] border-y-transparent ml-1"></div>
-                </div>
-              </div>
-            </div>
+            
 
             <div className="absolute bottom-2 sm:bottom-4 lg:bottom-8 left-1/2 transform -translate-x-1/2">
               <div className="flex flex-col items-center space-y-1 text-white/60">
@@ -613,23 +582,14 @@ export default function HomePageClient() {
             data-aos-duration="1500"
           >
             <div className="absolute inset-0" style={{ top: '40px' }}>
-              <OptimizedVideo
-                src={MEDIA_CONFIG.products.microtek_inverter}
-                fallbackSrc="/solar_product_video/Microtek_solar_inverter_video.mp4"
-                poster="/sample_solar_image.jpg"
-                autoPlay={true}
-                muted={true}
-                loop={true}
-                playsInline={true}
-                preload="metadata"
-                className="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105 cinematic-video product-showcase-video"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  maxWidth: '100%'
-                }}
-                id="inverter-video"
+              <OptimizedImage
+                src={HOME_MEDIA.inverter}
+                alt="Solar inverter room at an industrial facility"
+                fill={true}
+                className="object-cover transition-transform duration-[3000ms] group-hover:scale-105"
+                sizes="100vw"
+                useSupabase={false}
+                fallbackSrc={HOME_MEDIA.inverter}
               />
             </div>
 
@@ -658,26 +618,7 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Click to play overlay */}
-            <div 
-              className="absolute inset-0 bg-transparent cursor-pointer group/play"
-              onClick={(event) => {
-                const video = document.getElementById('inverter-video') as HTMLVideoElement;
-                if (video) {
-                  video.muted = false;
-                  video.play();
-                  // Track video interaction
-                  trackProductInterest('solar_inverter', 'video_play');
-                }
-              }}
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover/play:bg-black/10 transition-all duration-300" />
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover/play:opacity-100 transition-all duration-300">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
-                  <div className="w-0 h-0 border-l-[8px] sm:border-l-[12px] border-l-white border-y-[6px] sm:border-y-[8px] border-y-transparent ml-1"></div>
-                </div>
-              </div>
-            </div>
+            
           </div>
 
           <div className="w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
@@ -689,23 +630,14 @@ export default function HomePageClient() {
             data-aos-duration="1500"
           >
             <div className="absolute inset-0" style={{ top: '40px' }}>
-              <OptimizedVideo
-                src={MEDIA_CONFIG.products.gi_structure}
-                fallbackSrc="/solar_product_video/Gi_structure.mp4"
-                poster="/Solar_services_sample_image.jpg"
-                autoPlay={true}
-                muted={true}
-                loop={true}
-                playsInline={true}
-                preload="metadata"
-                className="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-105 cinematic-video product-showcase-video"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  maxWidth: '100%'
-                }}
-                id="accessories-video"
+              <OptimizedImage
+                src={HOME_MEDIA.mounting}
+                alt="Workers installing solar mounting structure on a warehouse rooftop"
+                fill={true}
+                className="object-cover transition-transform duration-[3000ms] group-hover:scale-105"
+                sizes="100vw"
+                useSupabase={false}
+                fallbackSrc={HOME_MEDIA.mounting}
               />
             </div>
 
@@ -740,24 +672,7 @@ export default function HomePageClient() {
               </div>
             </div>
 
-            {/* Click to play overlay */}
-            <div 
-              className="absolute inset-0 bg-transparent cursor-pointer group/play"
-              onClick={(event) => {
-                const video = document.getElementById('accessories-video') as HTMLVideoElement;
-                if (video) {
-                  video.muted = false;
-                  video.play();
-                }
-              }}
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover/play:bg-black/10 transition-all duration-300" />
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover/play:opacity-100 transition-all duration-300">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
-                  <div className="w-0 h-0 border-l-[8px] sm:border-l-[12px] border-l-white border-y-[6px] sm:border-y-[8px] border-y-transparent ml-1"></div>
-                </div>
-              </div>
-            </div>
+            
           </div>
 
         </div>
@@ -832,8 +747,8 @@ export default function HomePageClient() {
                   savings: 'Sized from your bill',
                   carbonReduction: 'Net-metering support',
                   paybackPeriod: 'in proposal',
-                  image: 'sample_solar_image.jpg',
-                  status: 'DEMO IMAGE',
+                  image: HOME_MEDIA.factory,
+                  status: '',
                   description: 'Rooftop and ground-mounted plants sized from your electricity bill and available area.'
                 },
                 {
@@ -844,8 +759,8 @@ export default function HomePageClient() {
                   savings: 'Sized from your bill',
                   carbonReduction: 'Net-metering support',
                   paybackPeriod: 'in proposal',
-                  image: 'sample_solar_image.jpg',
-                  status: 'DEMO IMAGE',
+                  image: HOME_MEDIA.institutional,
+                  status: '',
                   description: 'Grid-tied plants for institutions, with net-metering liaison and AMC support.'
                 },
                 {
@@ -856,8 +771,8 @@ export default function HomePageClient() {
                   savings: 'Sized from your bill',
                   carbonReduction: 'Net-metering support',
                   paybackPeriod: 'in proposal',
-                  image: 'sample_solar_image.jpg',
-                  status: 'DEMO IMAGE',
+                  image: HOME_MEDIA.warehouse,
+                  status: '',
                   description: 'Commercial rooftop systems with structure, installation and maintenance support.'
                 }
               ].map((project, index) => (
@@ -871,20 +786,21 @@ export default function HomePageClient() {
                   <div className="relative h-24 overflow-hidden">
                     <OptimizedImage 
                       src={project.image} 
-                      alt={`DEMO image — ${project.title} (placeholder)`}
+                      alt={`${project.title} — rooftop solar`}
                       fill={true}
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
                       sizes="256px"
-                      useSupabase={true}
+                      useSupabase={false}
+                      fallbackSrc={project.image}
                     />
                     <div className="absolute top-2 left-2">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                      {project.status && (<span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                         project.status === 'Operational' 
                           ? 'bg-blue-100 text-blue-800' 
                           : 'bg-yellow-100 text-yellow-800'
                       }`}>
                         {project.status}
-                      </span>
+                      </span>)}
                     </div>
                     <div className="absolute top-2 right-2">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
@@ -963,8 +879,8 @@ export default function HomePageClient() {
                 savings: 'Sized from your bill',
                 carbonReduction: 'Net-metering support',
                 paybackPeriod: 'in proposal',
-                image: 'sample_solar_image.jpg',
-                status: 'DEMO IMAGE',
+                image: HOME_MEDIA.factory,
+                status: '',
                 description: 'Rooftop and ground-mounted plants sized from your electricity bill and available area.'
               },
               {
@@ -975,8 +891,8 @@ export default function HomePageClient() {
                 savings: 'Sized from your bill',
                 carbonReduction: 'Net-metering support',
                 paybackPeriod: 'in proposal',
-                image: 'sample_solar_image.jpg',
-                status: 'DEMO IMAGE',
+                image: HOME_MEDIA.institutional,
+                status: '',
                 description: 'Grid-tied plants for institutions, with net-metering liaison and AMC support.'
               },
               {
@@ -987,8 +903,8 @@ export default function HomePageClient() {
                 savings: 'Sized from your bill',
                 carbonReduction: 'Net-metering support',
                 paybackPeriod: 'in proposal',
-                image: 'sample_solar_image.jpg',
-                status: 'DEMO IMAGE',
+                image: HOME_MEDIA.warehouse,
+                status: '',
                 description: 'Commercial rooftop systems with structure, installation and maintenance support.'
               }
             ].map((project, index) => (
@@ -1002,20 +918,21 @@ export default function HomePageClient() {
                 <div className="relative h-40 sm:h-48 overflow-hidden">
                   <OptimizedImage 
                     src={project.image} 
-                    alt={`DEMO image — ${project.title} (placeholder)`}
+                    alt={`${project.title} — rooftop solar`}
                     fill={true}
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    useSupabase={true}
+                    useSupabase={false}
+                    fallbackSrc={project.image}
                   />
                   <div className="absolute top-3 sm:top-4 left-3 sm:left-4">
-                    <span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-semibold ${
+                    {project.status && (<span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-semibold ${
                       project.status === 'Operational' 
                         ? 'bg-blue-100 text-blue-800' 
                         : 'bg-yellow-100 text-yellow-800'
                     }`}>
                       {project.status}
-                    </span>
+                    </span>)}
                   </div>
                   <div className="absolute top-3 sm:top-4 right-3 sm:right-4">
                     <span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-semibold ${

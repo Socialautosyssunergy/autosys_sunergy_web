@@ -130,17 +130,13 @@ const Footer = () => {
     <footer ref={footerRef} className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
-        <video
-          ref={videoRef}
-          muted
-          loop
-          playsInline
-          preload="none"
+        <img
+          src="https://cdn.sanity.io/images/qwykrhsh/production/c891ef057f9221a25c968295ba73d432b41048bf-1600x900.webp"
+          alt=""
           aria-hidden="true"
+          loading="lazy"
           className="w-full h-full object-cover opacity-60"
-        >
-          <source src={MEDIA_CONFIG.footer.background} type="video/mp4" />
-        </video>
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/60 to-slate-900/40" />
       </div>
 
