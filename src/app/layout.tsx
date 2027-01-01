@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   ...enhanceMetadataWithMidgrow(
     generatePageMetadata('home', {
       title: "Industrial & Commercial Solar EPC Company in Madhya Pradesh | Autosys Sunergy",
-      description: "Autosys Sunergy Pvt. Ltd. builds industrial and commercial solar plants in Indore and Madhya Pradesh — factory, warehouse, hospital and school rooftop EPC, O&M, and solar panel/inverter distribution. Call +91 88188 80540.",
+      description: "Industrial and commercial solar EPC in Indore, Madhya Pradesh — factory, warehouse, hospital and school rooftop plants, O&M and distribution. Call 8818880540.",
       keywords: [
         "industrial solar EPC Madhya Pradesh",
         "commercial rooftop solar Indore",

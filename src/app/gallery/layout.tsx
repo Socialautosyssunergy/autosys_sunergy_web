@@ -5,15 +5,15 @@ import PageSchema from "@/components/seo/PageSchema";
 // duplicate of the homepage and suppresses its indexing.
 export const metadata: Metadata = {
   title: 'Project Gallery | Autosys Sunergy',
-  description: 'Industrial and commercial solar project photos by Autosys Sunergy Pvt. Ltd., Madhya Pradesh.',
+  description: '28 industrial and commercial solar projects by Autosys Sunergy Pvt. Ltd. across Madhya Pradesh — factory, warehouse and institution photos. Call 8818880540.',
   alternates: { canonical: 'https://www.autosyssunergy.com/gallery' },
-  openGraph: { title: 'Project Gallery | Autosys Sunergy', description: 'Industrial and commercial solar project photos by Autosys Sunergy Pvt. Ltd., Madhya Pradesh.', url: 'https://www.autosyssunergy.com/gallery', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
-  twitter: { card: 'summary_large_image', title: 'Project Gallery | Autosys Sunergy', description: 'Industrial and commercial solar project photos by Autosys Sunergy Pvt. Ltd., Madhya Pradesh.', images: ['/opengraph-image'] },
+  openGraph: { title: 'Project Gallery | Autosys Sunergy', description: '28 industrial and commercial solar projects by Autosys Sunergy Pvt. Ltd. across Madhya Pradesh — factory, warehouse and institution photos. Call 8818880540.', url: 'https://www.autosyssunergy.com/gallery', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Project Gallery | Autosys Sunergy', description: '28 industrial and commercial solar projects by Autosys Sunergy Pvt. Ltd. across Madhya Pradesh — factory, warehouse and institution photos. Call 8818880540.', images: ['/opengraph-image'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageSchema name='Project Gallery | Autosys Sunergy' description='Industrial and commercial solar project photos by Autosys Sunergy Pvt. Ltd., Madhya Pradesh.' path="/gallery" type="CollectionPage" />
+      <PageSchema name='Project Gallery | Autosys Sunergy' description='28 industrial and commercial solar projects by Autosys Sunergy Pvt. Ltd. across Madhya Pradesh — factory, warehouse and institution photos. Call 8818880540.' path="/gallery" type="CollectionPage" />
       {children}
     </>
   );

@@ -5,15 +5,15 @@ import PageSchema from "@/components/seo/PageSchema";
 // duplicate of the homepage and suppresses its indexing.
 export const metadata: Metadata = {
   title: 'Certifications & Empanelments | Autosys Sunergy',
-  description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.',
+  description: 'Vendor-registration documents and certification status of Autosys Sunergy Pvt. Ltd., industrial solar EPC, Indore — verified documents only. Call 8818880540.',
   alternates: { canonical: 'https://www.autosyssunergy.com/certifications' },
-  openGraph: { title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.', url: 'https://www.autosyssunergy.com/certifications', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
-  twitter: { card: 'summary_large_image', title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.', images: ['/opengraph-image'] },
+  openGraph: { title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Vendor-registration documents and certification status of Autosys Sunergy Pvt. Ltd., industrial solar EPC, Indore — verified documents only. Call 8818880540.', url: 'https://www.autosyssunergy.com/certifications', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Certifications & Empanelments | Autosys Sunergy', description: 'Vendor-registration documents and certification status of Autosys Sunergy Pvt. Ltd., industrial solar EPC, Indore — verified documents only. Call 8818880540.', images: ['/opengraph-image'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageSchema name='Certifications & Empanelments | Autosys Sunergy' description='Certifications and empanelments of Autosys Sunergy Pvt. Ltd., industrial solar EPC company, Indore.' path="/certifications" type="WebPage" />
+      <PageSchema name='Certifications & Empanelments | Autosys Sunergy' description='Vendor-registration documents and certification status of Autosys Sunergy Pvt. Ltd., industrial solar EPC, Indore — verified documents only. Call 8818880540.' path="/certifications" type="WebPage" />
       {children}
     </>
   );

@@ -5,15 +5,15 @@ import PageSchema from "@/components/seo/PageSchema";
 // duplicate of the homepage and suppresses its indexing.
 export const metadata: Metadata = {
   title: 'Why Businesses Choose Autosys Sunergy',
-  description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.',
+  description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.',
   alternates: { canonical: 'https://www.autosyssunergy.com/unique' },
-  openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
-  twitter: { card: 'summary_large_image', title: 'Why Businesses Choose Autosys Sunergy', description: 'Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.', images: ['/opengraph-image'] },
+  openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
+  twitter: { card: 'summary_large_image', title: 'Why Businesses Choose Autosys Sunergy', description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.', images: ['/opengraph-image'] },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageSchema name='Why Businesses Choose Autosys Sunergy' description='Industrial solar EPC, mounting structures, distribution and AMC support for businesses in Madhya Pradesh.' path="/unique" type="WebPage" />
+      <PageSchema name='Why Businesses Choose Autosys Sunergy' description='Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.' path="/unique" type="WebPage" />
       {children}
     </>
   );
