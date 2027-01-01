@@ -57,6 +57,8 @@ export default function ContactForm({
   isDay = true
 }: ContactFormProps) {
   const { trackFormStart, trackFormError, trackFormSuccess } = useFormTracking();
+  // Homepage quick enquiry: only name, mobile and requirement (Nitin, 1 Jan 2027)
+  const isQuick = formType === 'homepage';
   
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
@@ -86,6 +88,7 @@ export default function ContactForm({
     }
   }, []);
 
+  const [requirement, setRequirement] = useState('industrial');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -129,8 +132,22 @@ export default function ContactForm({
     setError(null);
 
     try {
+      const requirementLabel = {
+        industrial: 'Factory / industrial solar plant',
+        commercial: 'Commercial solar plant',
+        trading: 'Dealer / bulk supply',
+        other: 'Other solar requirement',
+      }[requirement] || requirement;
       const submissionData = {
         ...formData,
+        ...(isQuick ? {
+          email: '',
+          company: '',
+          location: '',
+          user_type: requirement === 'other' ? 'industrial' : requirement,
+          subject: `Homepage quick enquiry: ${requirementLabel}`,
+          message: `Requirement: ${requirementLabel}. Homepage quick enquiry — please call/WhatsApp ${formData.phone}.`,
+        } : {}),
         subject: formData.subject || `${formData.user_type} Solar Inquiry from ${formData.name}`,
         form_type: formType,
         source: formData.source === 'product_enquiry' ? 'product_enquiry' : `${formType}_form`,
@@ -326,9 +343,9 @@ export default function ContactForm({
   }
 
   return (
-    <div className={`${themeClasses.bg} ${themeClasses.border} border rounded-xl ${isCompact ? 'p-4' : 'p-6'} shadow-lg ${className}`}>
+    <div className={`${themeClasses.bg} ${themeClasses.border} border rounded-xl ${isQuick || isCompact ? 'p-4 sm:p-5' : 'p-6'} shadow-lg ${className}`}>
       {/* Header */}
-      <div className={`${isCompact ? 'mb-4' : 'mb-6'}`}>
+      <div className={`${isQuick || isCompact ? 'mb-3' : 'mb-6'}`}>
         <div className="flex items-center space-x-2 mb-2">
           <Calculator className="w-5 h-5 text-blue-600" />
           <h2 className={`${isCompact ? 'text-lg' : 'text-xl'} font-bold ${themeClasses.text}`}>
@@ -365,7 +382,52 @@ export default function ContactForm({
         )}
       </AnimatePresence>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className={isQuick ? "space-y-3" : "space-y-4"}>
+        {isQuick ? (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Your Name *</label>
+                <input type="text" required autoComplete="name"
+                  className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+                  placeholder="Enter your name" value={formData.name}
+                  onChange={(e) => handleInputChange('name', e.target.value)} />
+              </div>
+              <div>
+                <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Mobile / WhatsApp *</label>
+                <input type="tel" required autoComplete="tel" inputMode="tel"
+                  className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+                  placeholder="98XXXXXXXX" value={formData.phone}
+                  onChange={(e) => handleInputChange('phone', e.target.value)} />
+              </div>
+            </div>
+            <div>
+              <label className={`block text-xs font-medium mb-1 ${themeClasses.text}`}>Requirement</label>
+              <div className="relative">
+                <select
+                  className={`w-full px-3 py-3 min-h-[48px] text-base rounded-lg border appearance-none transition-all duration-300 focus:ring-2 focus:outline-none ${themeClasses.input}`}
+                  value={requirement} onChange={(e) => setRequirement(e.target.value)}>
+                  <option value="industrial">Factory / industrial solar plant</option>
+                  <option value="commercial">Commercial solar plant</option>
+                  <option value="trading">Dealer / bulk supply</option>
+                  <option value="other">Other</option>
+                </select>
+                <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+              </div>
+            </div>
+            <button type="submit" disabled={isSubmitting}
+              className={`w-full py-3 min-h-[48px] ${themeClasses.button} text-white font-bold rounded-lg transition-all duration-300 hover:shadow-lg flex items-center justify-center space-x-2 group text-base disabled:opacity-50 disabled:cursor-not-allowed`}>
+              {isSubmitting ? (<><Loader2 className="w-4 h-4 animate-spin" /><span>Submitting...</span></>)
+                : (<><Send className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" /><span>Request a Callback</span></>)}
+            </button>
+            <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20to%20enquire%20about%20solar%20for%20my%20facility."
+              target="_blank" rel="noopener noreferrer"
+              className={`w-full py-3 min-h-[48px] rounded-lg border font-semibold text-base flex items-center justify-center ${isDay ? 'border-green-600 text-green-700 hover:bg-green-50' : 'border-green-500 text-green-400 hover:bg-green-900/20'}`}>
+              WhatsApp: +91 88188 80540
+            </a>
+          </>
+        ) : (
+          <>
         {/* User Type Selection */}
         {showUserTypeSelection && (
           <div>
@@ -529,6 +591,8 @@ export default function ContactForm({
             ))}
           </div>
         </div>
+          </>
+        )}
       </form>
     </div>
   );

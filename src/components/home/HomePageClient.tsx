@@ -1257,8 +1257,8 @@ export default function HomePageClient() {
             <div className="lg:col-span-5" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
               <ContactForm
                 formType="homepage"
-                title="Industrial / Dealer Enquiry"
-                subtitle="Share facility type, monthly bill and roof area — or your dealer supply requirement."
+                title="Quick Enquiry"
+                subtitle="Name, mobile number and requirement — we will call you back."
                 showUserTypeSelection={true}
                 isCompact={false}
                 isDay={isDay}
