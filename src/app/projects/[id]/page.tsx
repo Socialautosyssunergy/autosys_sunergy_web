@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     description,
     alternates: { canonical: url },
     // Without OG here the root layout's homepage OG title/url is inherited.
-    openGraph: { title, description, url, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+    openGraph: { title, description, url, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/Autosys_sunergy_logo_v2.jpg'] },
   };
 }
 

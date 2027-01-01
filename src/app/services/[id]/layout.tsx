@@ -18,7 +18,8 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical: `https://www.autosyssunergy.com/services/${service.id}` },
-    openGraph: { title, description, url: `https://www.autosyssunergy.com/services/${service.id}`, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN' },
+    openGraph: { title, description, url: `https://www.autosyssunergy.com/services/${service.id}`, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/Autosys_sunergy_logo_v2.jpg', alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/Autosys_sunergy_logo_v2.jpg'] },
   };
 }
 
