@@ -158,6 +158,25 @@ export default function RootLayout({
             __html: generateStructuredData('LocalBusiness', organizationData)
           }}
         />
+
+        {/* WebSite entity: static pages reference #website via PageSchema;
+            without this node the reference dangled and only Midgrow's
+            WebSite schema existed on the site. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              '@id': 'https://www.autosyssunergy.com/#website',
+              url: 'https://www.autosyssunergy.com',
+              name: 'Autosys Sunergy',
+              description: 'Industrial and commercial solar EPC in Indore and Madhya Pradesh. Home rooftop solar: sister company Autosys Indore (autosyssolar.com). Call +91 88188 80540.',
+              inLanguage: 'en-IN',
+              publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+            }),
+          }}
+        />
         
         {/* Theme initialization script */}
         <script
