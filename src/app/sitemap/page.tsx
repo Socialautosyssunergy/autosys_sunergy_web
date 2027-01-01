@@ -1,249 +1,171 @@
 'use client';
+
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Briefcase, FileText, Home, Images, Map, Newspaper, Package, Users } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeClasses } from '@/utils/themeUtils';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import { Map, Home, Briefcase, Users, Calendar, FileText, Phone, Mail } from 'lucide-react';
-import Link from 'next/link';
+import {
+  BODY, CARD, CONTAINER, CallButton, CtaBand, HeroBand, OutlineLink, PAGE_MEDIA,
+  SECTION, SectionHead, WhatsAppButton, pageTheme,
+} from '@/components/pages/design';
+
+/** HTML sitemap (redesign batch 3, 2027-01-01): grouped link cards. */
+const GROUPS = [
+  {
+    category: 'Main Pages', icon: Home,
+    links: [
+      { name: 'Home', href: '/', description: 'Industrial & commercial solar EPC in Madhya Pradesh' },
+      { name: 'About Us', href: '/about', description: 'Who we are and how we work' },
+      { name: 'Why Us', href: '/unique', description: 'Why businesses choose Autosys Sunergy' },
+      { name: 'Contact', href: '/contact', description: 'Industrial / dealer enquiry' },
+    ],
+  },
+  {
+    category: 'Services & Projects', icon: Briefcase,
+    links: [
+      { name: 'All Services', href: '/services', description: 'Industrial & commercial solar services' },
+      { name: 'Projects', href: '/projects', description: '28 listed projects, 8.59 MW combined' },
+      { name: 'Gallery', href: '/gallery', description: 'Client facilities & work areas, labelled' },
+    ],
+  },
+  {
+    category: 'Products & Supply', icon: Package,
+    links: [
+      { name: 'All Products', href: '/products', description: 'Panels, inverters, structures & accessories' },
+      { name: 'Dealer Enquiry', href: '/contact', description: 'Bulk supply for dealers and vendors' },
+    ],
+  },
+  {
+    category: 'Company', icon: Users,
+    links: [
+      { name: 'Careers', href: '/careers', description: 'Roles we hire for in Indore' },
+      { name: 'Responsibility & Community', href: '/csr', description: 'Safe work, local employment, awareness' },
+      { name: 'Certifications', href: '/certifications', description: 'Documents shared on request' },
+    ],
+  },
+  {
+    category: 'Resources', icon: Newspaper,
+    links: [
+      { name: 'Blog', href: '/blog', description: 'Industrial solar guides and updates' },
+      { name: 'Privacy Policy', href: '/privacy', description: 'How we protect your data' },
+      { name: 'Terms of Service', href: '/terms', description: 'Terms and conditions' },
+      { name: 'Sitemap', href: '/sitemap', description: 'Site navigation overview' },
+    ],
+  },
+  {
+    category: 'Sister Company', icon: Map,
+    links: [
+      { name: 'AutoSys Indore (Home Solar)', href: 'https://www.autosyssolar.com', description: 'Home rooftop solar & PM Surya Ghar subsidy' },
+    ],
+  },
+];
+
+const QUICK = [
+  { value: 'EPC', label: 'Industrial enquiry', href: '/services' },
+  { value: 'B2B', label: 'Dealer supply', href: '/products' },
+  { value: 'O&M', label: 'AMC support', href: '/services/industrial-solar-maintenance' },
+  { value: 'MP', label: 'Madhya Pradesh', href: '/projects' },
+];
 
 export default function SitemapPage() {
-  const { theme, isDay, isNight } = useTheme();
-  const themeClasses = getThemeClasses(theme);
   const [isScrolled, setIsScrolled] = useState(false);
-
+  const { isDay } = useTheme();
+  const t = pageTheme(isDay);
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const siteMap = [
-    {
-      category: 'Main Pages',
-      icon: Home,
-      links: [
-        { name: 'Home', href: '/', description: 'Industrial & commercial solar EPC in Madhya Pradesh' },
-        { name: 'About Us', href: '/about', description: 'Who we are and how we work' },
-        { name: 'Why Us', href: '/unique', description: 'Why businesses choose Autosys Sunergy' },
-        { name: 'Contact', href: '/contact', description: 'Industrial / dealer enquiry' },
-      ]
-    },
-    {
-      category: 'Services',
-      icon: Briefcase,
-      links: [
-        { name: 'All Services', href: '/services', description: 'Industrial & commercial solar services' },
-        { name: 'Projects', href: '/projects', description: 'Project references on request' },
-        { name: 'Gallery', href: '/gallery', description: 'Project gallery (demo media labelled)' },
-      ]
-    },
-    {
-      category: 'Products & Supply',
-      icon: FileText,
-      links: [
-        { name: 'All Products', href: '/products', description: 'Panels, inverters, structures & accessories' },
-        { name: 'Dealer Enquiry', href: '/contact', description: 'Bulk supply for dealers and vendors' },
-      ]
-    },
-    {
-      category: 'Company',
-      icon: Users,
-      links: [
-        { name: 'Careers', href: '/careers', description: 'Roles we hire for in Indore' },
-        { name: 'CSR', href: '/csr', description: 'Responsibility & community' },
-        { name: 'Certifications', href: '/certifications', description: 'Documents shared on request' },
-      ]
-    },
-    {
-      category: 'Resources',
-      icon: Calendar,
-      links: [
-        { name: 'Blog', href: '/blog', description: 'Industrial solar guides and updates' },
-        { name: 'Privacy Policy', href: '/privacy', description: 'How we protect your data' },
-        { name: 'Terms of Service', href: '/terms', description: 'Terms and conditions' },
-        { name: 'Sitemap', href: '/sitemap', description: 'Site navigation overview' },
-      ]
-    },
-    {
-      category: 'Sister Company',
-      icon: Map,
-      links: [
-        { name: 'Autosys Indore (Home Solar)', href: 'https://www.autosyssolar.com', description: 'Home rooftop solar & PM Surya Ghar subsidy' },
-      ]
-    }
-  ];
-
-
   return (
-    <div className={`min-h-screen transition-all duration-500 ${themeClasses.background}`}>
-      <Header isScrolled={isScrolled} />
-      
-      {/* Hero Section */}
-      <section className={`pt-20 pb-16 transition-all duration-500 ${
-        isDay 
-          ? 'bg-gradient-to-br from-blue-50 via-white to-blue-50/30' 
-          : 'bg-gradient-to-br from-slate-900 via-blue-900/50 to-slate-800'
-      }`}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <Map className={`w-16 h-16 mx-auto mb-6 ${
-              isDay ? 'text-blue-600' : 'text-blue-400'
-            }`} />
-            <h1 className={`text-4xl md:text-5xl font-bold mb-6 transition-colors duration-500 ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Sitemap
-            </h1>
-            <p className={`text-xl transition-colors duration-500 ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Navigate through all pages and sections of our website
-            </p>
-          </div>
+    <div className={`min-h-screen ${t.bg}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
+      <HeroBand
+        eyebrow="Sitemap"
+        title={<>Every page, <span className="text-amber-300">one map.</span></>}
+        sub="Navigate through all pages and sections of our website — services, projects, products, company pages and resources."
+        image={PAGE_MEDIA.monitoring}
+        imageAlt="Solar generation monitoring screens in a control room"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton />
+          <OutlineLink href="/contact">Contact Autosys Sunergy</OutlineLink>
         </div>
-      </section>
+      </HeroBand>
 
-      {/* Site Map Grid */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {siteMap.map((section, index) => (
-              <div 
-                key={index}
-                className={`rounded-2xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl ${
-                  isDay ? 'bg-white border border-gray-200' : 'bg-slate-800 border border-slate-700'
-                }`}
-              >
-                {/* Section Header */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div className={`p-2 rounded-lg ${
-                    isDay ? 'bg-blue-100 text-blue-600' : 'bg-blue-900/30 text-blue-400'
-                  }`}>
-                    <section.icon className="w-5 h-5" />
-                  </div>
-                  <h2 className={`text-lg font-bold ${themeClasses.textPrimary}`}>
-                    {section.category}
-                  </h2>
-                </div>
-
-                {/* Links */}
-                <div className="space-y-3">
-                  {section.links.map((link, linkIndex) => (
-                    <Link 
-                      key={linkIndex}
-                      href={link.href}
-                      className={`block p-3 rounded-lg transition-all duration-300 hover:scale-105 ${
-                        isDay 
-                          ? 'hover:bg-blue-50 border border-gray-100 hover:border-blue-200' 
-                          : 'hover:bg-slate-700 border border-slate-600 hover:border-blue-400'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <h3 className={`font-medium mb-1 ${themeClasses.textPrimary}`}>
-                            {link.name}
-                          </h3>
-                          <p className={`text-sm ${themeClasses.textSecondary}`}>
-                            {link.description}
-                          </p>
-                        </div>
-                        <div className={`text-sm font-medium ${
-                          isDay ? 'text-blue-600' : 'text-blue-400'
-                        }`}>
-                          →
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="Site map"
+          title="Browse by section"
+          sub="Industrial and commercial solar for factories, warehouses, hospitals and schools — plus dealer supply across Madhya Pradesh."
+          theme={t}
+        />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {GROUPS.map((g) => (
+            <div key={g.category} className={`${CARD} ${t.card} p-6`}>
+              <div className="flex items-center gap-3">
+                <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
+                  <g.icon className="h-5 w-5" />
+                </span>
+                <h2 className={`text-lg font-black tracking-tight ${t.heading}`}>{g.category}</h2>
               </div>
+              <div className="mt-5 space-y-2">
+                {g.links.map((l) => (
+                  <Link
+                    key={l.name}
+                    href={l.href}
+                    className={`group flex min-h-[56px] items-center justify-between gap-3 rounded-xl border px-4 py-3 transition ${isDay ? 'border-slate-200 hover:border-blue-300 hover:bg-blue-50' : 'border-white/10 hover:border-blue-400/50 hover:bg-white/5'}`}
+                  >
+                    <span>
+                      <span className={`block text-[15px] font-bold ${t.heading}`}>{l.name}</span>
+                      <span className={`mt-0.5 block text-[13px] leading-relaxed ${t.body}`}>{l.description}</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-blue-600 transition group-hover:translate-x-0.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className={`mt-10 ${CARD} ${t.card} p-6 sm:p-8`}>
+          <div className="flex items-center gap-3">
+            <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
+              <Images className="h-5 w-5" />
+            </span>
+            <h2 className={`text-xl font-black tracking-tight sm:text-2xl ${t.heading}`}>Quick enquiry routes</h2>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {QUICK.map((q) => (
+              <Link
+                key={q.value}
+                href={q.href}
+                className={`flex min-h-[96px] flex-col justify-center rounded-2xl border px-5 py-4 text-center transition ${isDay ? 'border-slate-200 hover:border-blue-300 hover:bg-blue-50' : 'border-white/10 hover:border-blue-400/50 hover:bg-white/5'}`}
+              >
+                <span className="text-2xl font-black tracking-tight text-blue-600">{q.value}</span>
+                <span className={`mt-1 text-[13px] font-semibold ${t.body}`}>{q.label}</span>
+              </Link>
             ))}
           </div>
-
-          {/* Quick Stats */}
-          <div className={`mt-12 rounded-2xl shadow-lg p-8 ${
-            isDay ? 'bg-white border border-gray-200' : 'bg-slate-800 border border-slate-700'
-          }`}>
-            <h2 className={`text-2xl font-bold text-center mb-8 ${themeClasses.textPrimary}`}>
-              Quick Enquiry
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-blue-600' : 'text-blue-400'
-                }`}>
-                  EPC
-                </div>
-                <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Industrial Enquiry
-                </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-green-600' : 'text-green-400'
-                }`}>
-                  B2B
-                </div>
-                <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Dealer Supply
-                </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-purple-600' : 'text-purple-400'
-                }`}>
-                  O&M
-                </div>
-                <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  AMC Support
-                </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-3xl font-bold mb-2 ${
-                  isDay ? 'text-amber-600' : 'text-amber-400'
-                }`}>
-                  MP
-                </div>
-                <div className={`text-sm ${themeClasses.textSecondary}`}>
-                  Madhya Pradesh
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Section */}
-          <div className={`mt-8 rounded-2xl shadow-lg p-8 text-center ${
-            isDay 
-              ? 'bg-gradient-to-r from-blue-600 to-purple-600' 
-              : 'bg-gradient-to-r from-blue-500 to-purple-500'
-          }`}>
-            <h2 className="text-2xl font-bold text-white mb-4">
-              Can&apos;t Find What You&apos;re Looking For?
-            </h2>
-            <p className="text-white/90 mb-6">
-              WhatsApp your electricity bill and roof area, or send an industrial / dealer enquiry.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link 
-                href="/contact"
-                className="flex items-center justify-center gap-2 px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-all duration-300"
-              >
-                <Mail className="w-4 h-4" />
-                Contact Us
-              </Link>
-              <a 
-                href="tel:+918818880540"
-                className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-all duration-300"
-              >
-                <Phone className="w-4 h-4" />
-                Call Now
-              </a>
-            </div>
-          </div>
+          <p className={`mt-5 flex items-start gap-2 ${BODY} ${t.body}`}>
+            <FileText className="mt-1 h-4 w-4 shrink-0 text-blue-600" />
+            Looking for a specific service or product page? Start from All Services or All Products above — every
+            detail page is linked from those listings.
+          </p>
         </div>
       </section>
 
+      <CtaBand
+        title="Can't find what you're looking for?"
+        sub="WhatsApp your electricity bill and roof area, or send an industrial / dealer enquiry — we will point you to the right page and the right team."
+        footnote="Autosys Sunergy · A-1/C, Pologround Industrial Area, Indore 452015"
+      >
+        <WhatsAppButton />
+        <CallButton outline />
+        <OutlineLink href="/contact">Contact us</OutlineLink>
+      </CtaBand>
       <Footer />
     </div>
   );

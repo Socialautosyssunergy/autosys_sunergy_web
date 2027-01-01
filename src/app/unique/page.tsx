@@ -1,26 +1,148 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ArrowRight, Calculator, CheckCircle2, Factory, Landmark, Package, Wrench } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-export default function Page() {
+import {
+  BODY, CARD, CONTAINER, CallButton, CtaBand, HeroBand, OutlineLink, PAGE_MEDIA,
+  SECTION, SectionHead, SisterCompanyBlock, WhatsAppButton, pageTheme,
+} from '@/components/pages/design';
+
+/**
+ * Why Us (redesign batch 3, 2027-01-01). Claims kept to the existing page
+ * and About-page facts: verified 28 projects / 8.59 MW only.
+ */
+const REASONS = [
+  { icon: Factory, image: PAGE_MEDIA.factory, alt: 'Rooftop solar panels on an industrial factory building', title: 'Industrial & commercial rooftop EPC', desc: 'One team for design, structure, installation, net-metering support and maintenance — built for factories, warehouses, hospitals, schools and commercial buildings.', href: '/services', label: 'See services' },
+  { icon: Wrench, image: PAGE_MEDIA.mounting, alt: 'Mounting structure being installed for an industrial solar plant', title: 'In-house structure focus', desc: 'Mounting-structure fabrication focus with 3-purlin design and anti-wind clamping for stability on industrial roofs.', href: '/gallery', label: 'See work areas' },
+  { icon: Package, image: PAGE_MEDIA.inverter, alt: 'Solar inverter and electrical equipment in an industrial plant room', title: 'Panel & inverter distribution', desc: 'Solar panel and inverter distribution for projects and dealer partners, with rate and stock confirmed on enquiry.', href: '/products', label: 'See products' },
+  { icon: CheckCircle2, image: PAGE_MEDIA.om, alt: 'Technician maintaining solar panels on a rooftop plant', title: 'O&M and AMC after commissioning', desc: 'Cleaning, generation monitoring, preventive maintenance and fault response — with scope fixed in the agreement, not left vague.', href: '/services/industrial-solar-maintenance', label: 'Maintenance services' },
+];
+
+const PROOF = [
+  { value: '28', label: 'Projects on our client list', note: 'Factories, institutions & businesses' },
+  { value: '8.59 MW', label: 'Combined listed capacity', note: 'Computed from the project list*' },
+  { value: 'Indore, MP', label: 'Pologround Industrial Area', note: 'Serving Madhya Pradesh' },
+  { value: 'EPC + O&M', label: 'Design to maintenance', note: 'Plus panel & inverter distribution' },
+];
+
+const DEALER_WA =
+  'https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20am%20a%20solar%20dealer%2Fvendor%20and%20want%20panel%2Finverter%20supply%20details.';
+
+export default function UniquePage() {
   const [isScrolled, setIsScrolled] = useState(false);
-  useEffect(() => { const f=()=>setIsScrolled(window.scrollY>50); window.addEventListener('scroll',f); return ()=>window.removeEventListener('scroll',f); },[]);
-  return (<div className="min-h-screen bg-blue-50"><Header isScrolled={isScrolled} />
-    <main className="mx-auto max-w-5xl px-6 pb-20 pt-28">
-      <h1 className="text-4xl font-bold text-slate-900">Why Businesses Choose Autosys Sunergy</h1>
-      <p className="mt-5 text-lg leading-relaxed text-slate-700">One team for design, structure, installation, net-metering support and maintenance — built for factories, warehouses, hospitals, schools and commercial buildings.</p>
-      <ul className="mt-10 grid gap-4 md:grid-cols-2">
-            <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">Industrial and commercial rooftop EPC</li>
-            <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">In-house mounting-structure fabrication focus</li>
-            <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">Solar panel and inverter distribution</li>
-            <li className="rounded-xl border border-blue-100 bg-white p-5 shadow-sm">O&M and AMC support after commissioning</li>
-      </ul>
-      <div className="mt-10 flex flex-wrap gap-4">
-        <Link href="/contact" className="rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white">Industrial Enquiry</Link>
-        <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20am%20a%20solar%20dealer%2Fvendor%20and%20want%20panel%2Finverter%20supply%20details." target="_blank" rel="noopener noreferrer" className="rounded-lg border border-blue-700 px-6 py-3 font-semibold text-blue-700">Dealer Enquiry</a>
-        <a href="https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20want%20details%20for%20a%20commercial%2Findustrial%20solar%20project." target="_blank" rel="noopener noreferrer" className="rounded-lg bg-green-600 px-6 py-3 font-semibold text-white">WhatsApp +91 88188 80540</a>
-      </div>
-      <p className="mt-8 text-sm text-slate-600">For home rooftop solar and PM Surya Ghar subsidy, visit our sister company <a className="font-semibold text-blue-700 underline" href="https://www.autosyssolar.com" target="_blank" rel="noopener noreferrer">Autosys Indore</a>.</p>
-    </main><Footer /></div>);
+  const { isDay } = useTheme();
+  const t = pageTheme(isDay);
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <div className={`min-h-screen ${t.bg}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
+      <HeroBand
+        eyebrow="Why Autosys Sunergy"
+        title={<>Why businesses <span className="text-amber-300">choose us.</span></>}
+        sub="One accountable team from bill study to AMC — sized from your load and tariff, not from a package, with the maths shown before you sign."
+        image={PAGE_MEDIA.warehouse}
+        imageAlt="Solar panels across a large warehouse roof"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton label="Industrial enquiry on WhatsApp" />
+          <OutlineLink href="/projects">See 28 listed projects</OutlineLink>
+        </div>
+      </HeroBand>
+
+      <section className={`${CONTAINER} pt-10 sm:pt-14`}>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {PROOF.map((s) => (
+            <div key={s.label} className={`${CARD} ${t.card} p-5 sm:p-6`}>
+              <p className={`text-2xl font-black tracking-tight sm:text-3xl ${t.heading}`}>{s.value}</p>
+              <p className={`mt-1 text-[15px] font-semibold ${t.heading}`}>{s.label}</p>
+              <p className={`mt-1 text-[13px] leading-relaxed ${t.body}`}>{s.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className={`mt-3 text-[13px] ${t.body}`}>*Capacity computed from the client-provided project list shown on the Projects page.</p>
+      </section>
+
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <SectionHead
+          eyebrow="Four reasons"
+          title="What stays in-house, stays accountable"
+          sub="Design, structure, supply, installation, net metering and maintenance do not get handed between vendors — they stay with one team."
+          theme={t}
+        />
+        <div className="grid gap-5 sm:grid-cols-2">
+          {REASONS.map((r) => (
+            <article key={r.title} className={`group overflow-hidden ${CARD} ${t.card}`}>
+              <div className="relative overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={r.image} alt={r.alt} loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-3">
+                  <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${t.iconChip}`}>
+                    <r.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className={`text-lg font-black leading-snug tracking-tight ${t.heading}`}>{r.title}</h3>
+                </div>
+                <p className={`mt-3 ${BODY} ${t.body}`}>{r.desc}</p>
+                <Link href={r.href} className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-blue-600 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-600 hover:text-white">
+                  {r.label} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl bg-slate-900 p-6 shadow-sm sm:p-8">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-amber-300 ring-1 ring-white/15">
+              <Calculator className="h-5 w-5" />
+            </span>
+            <h3 className="mt-4 text-xl font-black tracking-tight text-white">Sized from your bill, not a package</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
+              Capacity follows your load, tariff and roof. The proposal shows generation and payback estimates for
+              your facility before you commit — share your monthly bill and roof area to start.
+            </p>
+            <div className="mt-6"><WhatsAppButton label="Share bill & roof area" /></div>
+          </div>
+          <div className={`${CARD} ${t.card} p-6 sm:p-8`}>
+            <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
+              <Landmark className="h-5 w-5" />
+            </span>
+            <h3 className={`mt-4 text-xl font-black tracking-tight ${t.heading}`}>Net-metering liaison in MP</h3>
+            <p className={`mt-2 ${BODY} ${t.body}`}>
+              DISCOM net-metering application and meter process support in Madhya Pradesh is handled with the
+              project, through to commissioning — not left for your team to chase.
+            </p>
+            <Link href="/certifications" className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-blue-600 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-600 hover:text-white">
+              Documents &amp; approvals <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-10"><SisterCompanyBlock theme={t} /></div>
+      </section>
+
+      <CtaBand
+        title="Industrial enquiry or dealer supply?"
+        sub="Factories and institutions: share your bill and roof area. Dealers and vendors: ask for panel and inverter supply details."
+        footnote="Autosys Sunergy · A-1/C, Pologround Industrial Area, Indore 452015"
+      >
+        <WhatsAppButton label="Industrial enquiry" />
+        <WhatsAppButton href={DEALER_WA} label="Dealer enquiry" />
+        <CallButton outline />
+        <OutlineLink href="/contact">Contact form</OutlineLink>
+      </CtaBand>
+      <Footer />
+    </div>
+  );
 }

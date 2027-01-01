@@ -1,215 +1,192 @@
 'use client';
+
 import React, { useState, useEffect } from 'react';
+import { Cookie, Database, Eye, Lock, Mail, Phone, RefreshCw, Shield, UserCheck, Users } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
-import { getThemeClasses } from '@/utils/themeUtils';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
-import { Shield, Eye, Lock, Database, Mail, Phone } from 'lucide-react';
+import {
+  BODY, CARD, CONTAINER, CtaBand, HeroBand, OutlineLink, PAGE_MEDIA, SECTION,
+  WhatsAppButton, CallButton, pageTheme, type PageTheme,
+} from '@/components/pages/design';
+
+/**
+ * Privacy Policy (redesign batch 3, 2027-01-01) — presentation only.
+ * Legal wording and entity name are unchanged from the previous page;
+ * only the layout (hero band, contents anchors, section cards) is new.
+ */
+interface LegalSection {
+  id: string;
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  blocks: Array<{ type: 'p' | 'h3' | 'ul'; text?: string; items?: string[] }>;
+}
+
+const SECTIONS: LegalSection[] = [
+  {
+    id: 'introduction', icon: Shield, title: 'Introduction',
+    blocks: [{ type: 'p', text: 'Autosys Sunergy Pvt. Ltd. ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.' }],
+  },
+  {
+    id: 'information-we-collect', icon: Database, title: 'Information We Collect',
+    blocks: [
+      { type: 'h3', text: 'Personal Information' },
+      { type: 'ul', items: ['Name and contact information (email, phone number, address)', 'Facility, roof and electricity-bill details you share for a solar proposal', 'Energy consumption data and utility bills', 'Payment and billing information', 'Communication preferences'] },
+      { type: 'h3', text: 'Technical Information' },
+      { type: 'ul', items: ['IP address and browser information', 'Website usage data and analytics', 'Cookies and tracking technologies', 'Device and operating system information'] },
+    ],
+  },
+  {
+    id: 'how-we-use', icon: Eye, title: 'How We Use Your Information',
+    blocks: [{ type: 'ul', items: ['Provide solar installation services and customer support', 'Process payments and manage billing', 'Send service updates and maintenance notifications', 'Improve our website and services', 'Comply with legal obligations', 'Marketing communications (with your consent)'] }],
+  },
+  {
+    id: 'information-sharing', icon: Users, title: 'Information Sharing and Disclosure',
+    blocks: [
+      { type: 'p', text: 'We do not sell, trade, or rent your personal information to third parties. We may share information in the following circumstances:' },
+      { type: 'ul', items: ['With service providers who assist in our operations', 'To comply with legal requirements or court orders', 'To protect our rights and prevent fraud', 'In connection with a business transaction (merger, acquisition)', 'With your explicit consent'] },
+    ],
+  },
+  {
+    id: 'data-security', icon: Lock, title: 'Data Security',
+    blocks: [
+      { type: 'p', text: 'We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These measures include:' },
+      { type: 'ul', items: ['Encryption of sensitive data in transit and at rest', 'Regular security assessments and updates', 'Access controls and employee training', 'Secure data centers and infrastructure'] },
+    ],
+  },
+  {
+    id: 'your-rights', icon: UserCheck, title: 'Your Rights and Choices',
+    blocks: [
+      { type: 'p', text: 'You have the right to:' },
+      { type: 'ul', items: ['Access and review your personal information', 'Request corrections to inaccurate data', 'Request deletion of your personal information', 'Opt-out of marketing communications', 'Object to certain processing activities', 'Data portability where applicable'] },
+    ],
+  },
+  {
+    id: 'cookies', icon: Cookie, title: 'Cookies and Tracking Technologies',
+    blocks: [{ type: 'p', text: 'We use cookies and similar technologies to enhance your browsing experience, analyze website traffic, and understand visitor preferences. You can control cookie settings through your browser preferences.' }],
+  },
+  {
+    id: 'policy-updates', icon: RefreshCw, title: 'Policy Updates',
+    blocks: [{ type: 'p', text: 'We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website and updating the "Last updated" date.' }],
+  },
+];
+
+function SectionCard({ section, theme }: { section: LegalSection; theme: PageTheme }) {
+  return (
+    <section id={section.id} className={`scroll-mt-28 ${CARD} ${theme.card} p-6 sm:p-8`}>
+      <div className="flex items-center gap-3">
+        <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${theme.iconChip}`}>
+          <section.icon className="h-5 w-5" />
+        </span>
+        <h2 className={`text-xl font-black tracking-tight sm:text-2xl ${theme.heading}`}>{section.title}</h2>
+      </div>
+      <div className="mt-4 space-y-4">
+        {section.blocks.map((b, i) => {
+          if (b.type === 'h3') return <h3 key={i} className={`pt-1 text-[17px] font-black tracking-tight ${theme.heading}`}>{b.text}</h3>;
+          if (b.type === 'ul') return (
+            <ul key={i} className="space-y-2.5">
+              {b.items?.map((item) => (
+                <li key={item} className={`flex gap-3 ${BODY} ${theme.body}`}>
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          );
+          return <p key={i} className={`${BODY} ${theme.body}`}>{b.text}</p>;
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function PrivacyPage() {
-  const { theme, isDay, isNight } = useTheme();
-  const themeClasses = getThemeClasses(theme);
   const [isScrolled, setIsScrolled] = useState(false);
-
+  const { isDay } = useTheme();
+  const t = pageTheme(isDay);
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <div className={`min-h-screen transition-all duration-500 ${themeClasses.background}`}>
-      <Header isScrolled={isScrolled} />
-      
-      {/* Hero Section */}
-      <section className={`pt-20 pb-16 transition-all duration-500 ${
-        isDay 
-          ? 'bg-gradient-to-br from-blue-50 via-white to-blue-50/30' 
-          : 'bg-gradient-to-br from-slate-900 via-blue-900/50 to-slate-800'
-      }`}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <Shield className={`w-16 h-16 mx-auto mb-6 ${
-              isDay ? 'text-blue-600' : 'text-blue-400'
-            }`} />
-            <h1 className={`text-4xl md:text-5xl font-bold mb-6 transition-colors duration-500 ${
-              isDay ? 'text-slate-800' : 'text-white'
-            }`}>
-              Privacy Policy
-            </h1>
-            <p className={`text-xl transition-colors duration-500 ${
-              isDay ? 'text-slate-600' : 'text-slate-300'
-            }`}>
-              Your privacy is important to us. Learn how we collect, use, and protect your information.
-            </p>
-            <p className={`text-sm mt-4 ${
-              isDay ? 'text-slate-500' : 'text-slate-400'
-            }`}>
-              Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015
-            </p>
-          </div>
+    <div className={`min-h-screen ${t.bg}`}>
+      <Header isScrolled={isScrolled} nonSticky={true} />
+      <HeroBand
+        eyebrow="Privacy Policy"
+        title={<>Your information, <span className="text-amber-300">handled carefully.</span></>}
+        sub="Your privacy is important to us. Learn how we collect, use, and protect your information. Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015."
+        image={PAGE_MEDIA.monitoring}
+        imageAlt="Solar generation monitoring screens in a control room"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton label="Ask us on WhatsApp" />
+          <OutlineLink href="/terms">Terms of Service</OutlineLink>
         </div>
-      </section>
+      </HeroBand>
 
-      {/* Content */}
-      <section className="py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`rounded-2xl shadow-lg p-8 ${
-            isDay ? 'bg-white border border-gray-200' : 'bg-slate-800 border border-slate-700'
-          }`}>
-            
-            {/* Introduction */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 ${themeClasses.textPrimary}`}>
-                Introduction
-              </h2>
-              <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                Autosys Sunergy Pvt. Ltd. (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
-              </p>
-            </div>
-
-            {/* Information We Collect */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 flex items-center gap-2 ${themeClasses.textPrimary}`}>
-                <Database className="w-6 h-6" />
-                Information We Collect
-              </h2>
-              
-              <h3 className={`text-lg font-semibold mb-3 ${themeClasses.textPrimary}`}>
-                Personal Information
-              </h3>
-              <ul className={`list-disc pl-6 mb-4 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>Name and contact information (email, phone number, address)</li>
-                <li>Facility, roof and electricity-bill details you share for a solar proposal</li>
-                <li>Energy consumption data and utility bills</li>
-                <li>Payment and billing information</li>
-                <li>Communication preferences</li>
-              </ul>
-
-              <h3 className={`text-lg font-semibold mb-3 ${themeClasses.textPrimary}`}>
-                Technical Information
-              </h3>
-              <ul className={`list-disc pl-6 mb-4 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>IP address and browser information</li>
-                <li>Website usage data and analytics</li>
-                <li>Cookies and tracking technologies</li>
-                <li>Device and operating system information</li>
-              </ul>
-            </div>
-
-            {/* How We Use Information */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 flex items-center gap-2 ${themeClasses.textPrimary}`}>
-                <Eye className="w-6 h-6" />
-                How We Use Your Information
-              </h2>
-              <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>Provide solar installation services and customer support</li>
-                <li>Process payments and manage billing</li>
-                <li>Send service updates and maintenance notifications</li>
-                <li>Improve our website and services</li>
-                <li>Comply with legal obligations</li>
-                <li>Marketing communications (with your consent)</li>
-              </ul>
-            </div>
-
-            {/* Information Sharing */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 ${themeClasses.textPrimary}`}>
-                Information Sharing and Disclosure
-              </h2>
-              <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                We do not sell, trade, or rent your personal information to third parties. We may share information in the following circumstances:
-              </p>
-              <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>With service providers who assist in our operations</li>
-                <li>To comply with legal requirements or court orders</li>
-                <li>To protect our rights and prevent fraud</li>
-                <li>In connection with a business transaction (merger, acquisition)</li>
-                <li>With your explicit consent</li>
-              </ul>
-            </div>
-
-            {/* Data Security */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 flex items-center gap-2 ${themeClasses.textPrimary}`}>
-                <Lock className="w-6 h-6" />
-                Data Security
-              </h2>
-              <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These measures include:
-              </p>
-              <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>Encryption of sensitive data in transit and at rest</li>
-                <li>Regular security assessments and updates</li>
-                <li>Access controls and employee training</li>
-                <li>Secure data centers and infrastructure</li>
-              </ul>
-            </div>
-
-            {/* Your Rights */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 ${themeClasses.textPrimary}`}>
-                Your Rights and Choices
-              </h2>
-              <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                You have the right to:
-              </p>
-              <ul className={`list-disc pl-6 space-y-2 ${themeClasses.textSecondary}`}>
-                <li>Access and review your personal information</li>
-                <li>Request corrections to inaccurate data</li>
-                <li>Request deletion of your personal information</li>
-                <li>Opt-out of marketing communications</li>
-                <li>Object to certain processing activities</li>
-                <li>Data portability where applicable</li>
-              </ul>
-            </div>
-
-            {/* Cookies */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 ${themeClasses.textPrimary}`}>
-                Cookies and Tracking Technologies
-              </h2>
-              <p className={`mb-4 leading-relaxed ${themeClasses.textSecondary}`}>
-                We use cookies and similar technologies to enhance your browsing experience, analyze website traffic, and understand visitor preferences. You can control cookie settings through your browser preferences.
-              </p>
-            </div>
-
-            {/* Updates */}
-            <div className="mb-8">
-              <h2 className={`text-2xl font-bold mb-4 ${themeClasses.textPrimary}`}>
-                Policy Updates
-              </h2>
-              <p className={`leading-relaxed ${themeClasses.textSecondary}`}>
-                We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website and updating the &quot;Last updated&quot; date.
-              </p>
-            </div>
-
-            {/* Contact */}
-            <div className={`p-6 rounded-lg ${
-              isDay ? 'bg-blue-50 border-l-4 border-blue-500' : 'bg-blue-900/20 border-l-4 border-blue-400'
-            }`}>
-              <h2 className={`text-xl font-bold mb-4 ${themeClasses.textPrimary}`}>
+      <section className={`${CONTAINER} ${SECTION}`}>
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <aside className={`lg:col-span-4 lg:sticky lg:top-28 ${CARD} ${t.card} p-6`}>
+            <h2 className={`text-lg font-black tracking-tight ${t.heading}`}>Contents</h2>
+            <nav aria-label="Privacy policy contents" className="mt-4 space-y-1">
+              {SECTIONS.map((s, i) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition ${isDay ? 'text-slate-700 hover:bg-blue-50 hover:text-blue-700' : 'text-slate-200 hover:bg-white/5 hover:text-blue-300'}`}
+                >
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[13px] font-black ${t.chip}`}>{i + 1}</span>
+                  {s.title}
+                </a>
+              ))}
+              <a
+                href="#contact-us"
+                className={`flex min-h-[44px] items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition ${isDay ? 'text-slate-700 hover:bg-blue-50 hover:text-blue-700' : 'text-slate-200 hover:bg-white/5 hover:text-blue-300'}`}
+              >
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[13px] font-black ${t.chip}`}>{SECTIONS.length + 1}</span>
                 Contact Us
-              </h2>
-              <p className={`mb-4 ${themeClasses.textSecondary}`}>
+              </a>
+            </nav>
+            <div className="mt-6 rounded-2xl bg-slate-900 p-5">
+              <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-amber-300">In short</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
+                We do not sell, trade, or rent your personal information to third parties. Details are in the
+                sections on this page.
+              </p>
+            </div>
+          </aside>
+
+          <div className="space-y-5 lg:col-span-8">
+            {SECTIONS.map((s) => <SectionCard key={s.id} section={s} theme={t} />)}
+            <section id="contact-us" className="scroll-mt-28 rounded-2xl bg-slate-900 p-6 shadow-sm sm:p-8">
+              <h2 className="text-xl font-black tracking-tight text-white sm:text-2xl">Contact Us</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300 sm:text-base">
                 If you have any questions about this Privacy Policy or our data practices, please contact us:
               </p>
-              <div className="space-y-2">
-                <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
-                  <Mail className="w-4 h-4" />
-                  <span>social@autosyssunergy.com</span>
-                </div>
-                <div className={`flex items-center gap-2 ${themeClasses.textSecondary}`}>
-                  <Phone className="w-4 h-4" />
-                  <span>+91 8818880540</span>
-                </div>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="mailto:social@autosyssunergy.com" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+                  <Mail className="h-4 w-4" /> social@autosyssunergy.com
+                </a>
+                <a href="tel:+918818880540" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                  <Phone className="h-4 w-4" /> +91 8818880540
+                </a>
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </section>
 
+      <CtaBand
+        title="Planning a plant for your facility?"
+        sub="Share your monthly electricity bill and roof area for a site-specific proposal. Dealer supply enquiries welcome."
+        footnote="Autosys Sunergy · A-1/C, Pologround Industrial Area, Indore 452015"
+      >
+        <WhatsAppButton />
+        <CallButton outline />
+        <OutlineLink href="/contact">Industrial enquiry</OutlineLink>
+      </CtaBand>
       <Footer />
     </div>
   );

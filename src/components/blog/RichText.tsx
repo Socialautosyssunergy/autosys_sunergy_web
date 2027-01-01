@@ -102,7 +102,6 @@ const RichText: React.FC<RichTextProps> = ({ content, className }) => {
           }`}>
             {children}
           </div>
-          <div className="mt-2 text-2xl opacity-30">💡</div>
         </blockquote>
       )
     },
