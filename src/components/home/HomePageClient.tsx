@@ -37,6 +37,11 @@ const FloatingActionButton = dynamic(() => import('@/components/ui/FloatingActio
   loading: () => null // No loading state needed, appears later
 });
 
+// Project videos section is hidden for now (Nitin, 2027-01-01): we do not
+// have the right real project videos yet. Flip this to true to restore the
+// section when verified videos with client permission are available.
+const SHOW_PROJECT_VIDEOS = false;
+
 // Video Review Section - Heavy component, far below fold
 const VideoReviewSection = dynamic(() => import('@/components/home/VideoReviewSection'), {
   ssr: false,
@@ -758,8 +763,9 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* Project Videos */}
-      <section 
+      {/* Project Videos — hidden until real videos are available (see SHOW_PROJECT_VIDEOS) */}
+      {SHOW_PROJECT_VIDEOS && (
+      <section
         aria-labelledby="project-videos-heading"
         className={`py-10 sm:py-16 transition-all duration-500 ${
           isDay ? 'bg-gradient-to-br from-blue-50 to-blue-100' : 'bg-slate-900'
@@ -786,6 +792,7 @@ export default function HomePageClient() {
           </Suspense>
         </div>
       </section>
+      )}
 
       {/* Enhanced Projects Showcase */}
       <section 
