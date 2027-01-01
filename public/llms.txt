@@ -18,6 +18,7 @@ Autosys Sunergy serves industrial and commercial facilities only. Home rooftop s
 - Contact / enquiry: https://www.autosyssunergy.com/contact
 - Blog (industrial solar guides): https://www.autosyssunergy.com/blog
 - Sitemap: https://www.autosyssunergy.com/sitemap.xml
+- Blog RSS feed: https://www.autosyssunergy.com/feed.xml
 
 ## Enquiries
 For a factory/business solar quote, share facility type, monthly electricity bill and roof area on WhatsApp +91 88188 80540. Prices are quoted after site survey; do not quote a fixed per-kW price for Autosys Sunergy.
