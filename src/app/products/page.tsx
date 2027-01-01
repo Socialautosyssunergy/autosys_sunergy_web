@@ -10,10 +10,13 @@ import {
   List,
   MessageCircle,
   Package,
-  Phone,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
+  Store,
+  Wrench,
   X,
+  Factory,
 } from 'lucide-react';
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
@@ -21,6 +24,10 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { productCategories } from '@/data/products';
 import type { Product, ProductCategory } from '@/data/products/types';
 import { getProductsWithFallback } from '@/lib/sanityCatalog';
+import {
+  CARD, CONTAINER, CallButton, CtaBand, HeroBand, OutlineLink, PAGE_MEDIA,
+  SectionHead, WhatsAppButton, pageTheme,
+} from '@/components/pages/design';
 
 /**
  * Product catalogue — authorised-distributor trading supply.
@@ -195,7 +202,7 @@ export default function ProductsPage() {
     ? 'bg-slate-100 text-slate-700'
     : 'bg-slate-800 text-slate-300';
   const pill = (active: boolean) =>
-    `shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+    `inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
       active
         ? 'bg-blue-700 text-white'
         : isDay
@@ -209,7 +216,7 @@ export default function ProductsPage() {
         href={product.dealerCtaLink || whatsappHref(product.title)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-green-700"
+        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-green-700"
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
         {product.dealerCtaText || 'Rate / Stock'}
@@ -217,7 +224,7 @@ export default function ProductsPage() {
       <Link
         href={`/products/${product.id}`}
         aria-label={`View details of ${product.title}`}
-        className={`inline-flex items-center justify-center gap-1 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition-colors ${
+        className={`inline-flex min-h-[44px] items-center justify-center gap-1 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-colors ${
           isDay
             ? 'border border-slate-300 text-slate-700 hover:border-blue-600 hover:text-blue-700'
             : 'border border-slate-700 text-slate-200 hover:border-blue-400 hover:text-blue-300'
@@ -231,16 +238,16 @@ export default function ProductsPage() {
 
   const badges = (product: Product) => (
     <>
-      <span className="absolute left-3 top-3 rounded-md bg-blue-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+      <span className="absolute left-3 top-3 rounded-full bg-blue-700 px-2.5 py-1 text-[13px] font-bold uppercase tracking-wide text-white">
         {product.brand}
       </span>
       {product.isFeatured && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[13px] font-bold text-amber-950">
           <BadgeCheck className="h-3 w-3" /> Featured
         </span>
       )}
       {(product.imageIsDemo ?? true) && (
-        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-white">
+        <span className="absolute bottom-2 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[13px] font-medium text-white">
           Demo media
         </span>
       )}
@@ -249,7 +256,7 @@ export default function ProductsPage() {
 
   const cardBody = (product: Product) => (
     <>
-      <p className={`text-xs font-semibold uppercase tracking-wider ${muted}`}>
+      <p className={`text-[13px] font-semibold uppercase tracking-wider ${muted}`}>
         {CATEGORY_LABELS[product.category] ?? product.category}
         {product.model ? ` · ${product.model}` : ''}
       </p>
@@ -260,7 +267,7 @@ export default function ProductsPage() {
       </h3>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {specChips(product).map((spec) => (
-          <span key={spec} className={`rounded-md px-2 py-1 text-xs font-medium ${chip}`}>
+          <span key={spec} className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${chip}`}>
             {spec}
           </span>
         ))}
@@ -273,7 +280,7 @@ export default function ProductsPage() {
         <span className={`text-[15px] font-bold ${isDay ? 'text-blue-700' : 'text-blue-400'}`}>
           {product.price}
         </span>
-        <span className={`text-xs ${muted}`}>Stock on enquiry</span>
+        <span className={`text-[13px] ${muted}`}>Stock on enquiry</span>
       </div>
     </>
   );
@@ -335,74 +342,80 @@ export default function ProductsPage() {
     <div className={`min-h-screen transition-colors duration-300 ${page}`}>
       <Header isScrolled={isScrolled} nonSticky={true} />
 
-      {/* ---------- Catalogue header ---------- */}
-      <section className={isDay ? 'bg-white' : 'bg-slate-900'}>
-        <div className="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className={`flex items-center gap-1 text-[13px] ${muted}`}
-          >
-            <Link href="/" className="hover:text-blue-700">Home</Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="font-medium">Products</span>
-          </nav>
+      {/* ---------- Hero + category / brand cards + distributor trust ---------- */}
+      <HeroBand
+        eyebrow="Authorised Distributor · Madhya Pradesh"
+        title="Solar Product Catalogue"
+        sub="Novasys & Avaada panels, Microtek grid-tied inverters and GI structure — bulk supply for dealers, installers and EPC companies. Price on request: share product, quantity and city, and rate & stock are confirmed on your enquiry."
+        image={PAGE_MEDIA.panel}
+        imageAlt="Close view of solar panel rows in warm sunlight"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <WhatsAppButton href={whatsappHref()} label="WhatsApp Rate / Stock" />
+          <CallButton outline />
+          <OutlineLink href="/contact">Bulk / Dealer Enquiry</OutlineLink>
+        </div>
+      </HeroBand>
 
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-                Authorised Distributor · Madhya Pradesh
-              </p>
-              <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-4xl">
-                Solar Product Catalogue
-              </h1>
-              <p className={`mt-3 text-[15px] leading-relaxed sm:text-base ${muted}`}>
-                Novasys &amp; Avaada panels, Microtek grid-tied inverters and GI
-                structure — bulk supply for dealers, installers and EPC companies.
-                Price on request: share product, quantity and city, and rate &amp;
-                stock are confirmed on your enquiry.
-              </p>
+      <section className={`${CONTAINER} pt-8 sm:pt-10`}>
+        <nav aria-label="Breadcrumb" className={`mb-5 flex items-center gap-1 text-[13px] ${muted}`}>
+          <Link href="/" className="inline-flex min-h-[44px] items-center hover:text-blue-700">Home</Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="font-semibold">Products</span>
+        </nav>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {[
+            [`${products.length || '—'}`, 'Product lines', 'Panels, inverters & structure'],
+            [`${brands.length || '—'}`, 'Authorised brands', 'Microtek · Novasys · Avaada'],
+            [`${categories.length || '—'}`, 'Categories', 'Tap a card below to filter'],
+            ['On request', 'Pricing', 'Rate & stock on enquiry'],
+          ].map(([value, label, note]) => (
+            <div key={label} className={`${CARD} ${pageTheme(isDay).card} p-5`}>
+              <p className={`text-2xl font-black tracking-tight sm:text-3xl ${isDay ? 'text-slate-900' : 'text-white'}`}>{value}</p>
+              <p className={`mt-1 text-sm font-semibold ${isDay ? 'text-slate-900' : 'text-white'}`}>{label}</p>
+              <p className={`mt-0.5 text-[13px] leading-relaxed ${muted}`}>{note}</p>
             </div>
-            <div className="flex flex-col gap-2.5 sm:flex-row">
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
-              >
-                <MessageCircle className="h-4 w-4" /> WhatsApp Rate / Stock
-              </a>
-              <Link
-                href="/contact"
-                className={`inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${
-                  isDay
-                    ? 'border border-slate-300 hover:border-blue-600 hover:text-blue-700'
-                    : 'border border-slate-700 hover:border-blue-400 hover:text-blue-300'
-                }`}
-              >
-                Bulk / Dealer Enquiry
-              </Link>
+          ))}
+        </div>
+
+        {categories.length > 0 && (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((category) => {
+              const img = category.id === 'inverters' ? PAGE_MEDIA.inverter : category.id === 'mounting' ? PAGE_MEDIA.mounting : PAGE_MEDIA.panel;
+              const active = selectedCategory === category.id;
+              return (
+                <button key={category.id} type="button" aria-pressed={active}
+                  onClick={() => { setSelectedCategory(active ? 'all' : category.id); document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' }); }}
+                  className={`group relative overflow-hidden rounded-2xl text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${active ? 'ring-4 ring-blue-600/40' : ''}`}>
+                  <img src={img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-slate-950/88 via-slate-950/35 to-transparent" />
+                  <span className="relative flex min-h-[168px] flex-col justify-end p-5">
+                    <span className="inline-flex w-fit rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold text-white ring-1 ring-white/25 backdrop-blur-sm">{category.totalProducts} product lines</span>
+                    <span className="mt-2 block text-xl font-black tracking-tight text-white">{category.label}</span>
+                    <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300">{active ? 'Showing below — tap to clear' : 'Browse category'} <ArrowRight className="h-4 w-4" /></span>
+                  </span>
+                </button>
+              );
+            })}
+            {/* Distributor trust block fills the row */}
+            <div className="relative overflow-hidden rounded-2xl bg-slate-900 p-6 shadow-sm sm:col-span-2 lg:col-span-1">
+              <ShieldCheck className="absolute -right-6 -top-6 h-28 w-28 text-blue-500/20" aria-hidden />
+              <div className="relative">
+                <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-amber-300">Authorised distributor</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {brands.map((brand) => (
+                    <button key={brand} type="button" aria-pressed={selectedBrand === brand}
+                      onClick={() => { setSelectedBrand(selectedBrand === brand ? 'all' : brand); document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' }); }}
+                      className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-bold ring-1 transition ${selectedBrand === brand ? 'bg-blue-600 text-white ring-blue-400' : 'bg-white/10 text-white ring-white/25 hover:bg-white/20'}`}>
+                      {brand}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">Catalogue, detail and enquiry stay with Autosys Sunergy, Indore — no brand redirect. Rate and stock are confirmed against your quantity and city.</p>
+              </div>
             </div>
           </div>
-
-          <dl
-            className={`mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t pt-5 text-sm ${
-              isDay ? 'border-slate-100' : 'border-slate-800'
-            }`}
-          >
-            {[
-              [`${products.length || '—'}`, 'product lines'],
-              [`${brands.length || '—'}`, 'authorised brands'],
-              [`${categories.length || '—'}`, 'categories'],
-              ['On request', 'pricing'],
-            ].map(([value, label]) => (
-              <div key={label} className="flex items-baseline gap-1.5">
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-base font-bold">{value}</dd>
-                <dd className={muted}>{label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        )}
       </section>
 
       {/* ---------- Toolbar: search / filters / sort ---------- */}
@@ -425,7 +438,7 @@ export default function ProductsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search model, brand, capacity…"
-                className={`w-full rounded-lg border py-2.5 pl-9 pr-8 text-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 ${
+                className={`min-h-[48px] w-full rounded-xl border py-3 pl-9 pr-11 text-sm outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 ${
                   isDay
                     ? 'border-slate-300 bg-white placeholder:text-slate-400'
                     : 'border-slate-700 bg-slate-900 placeholder:text-slate-500'
@@ -436,7 +449,7 @@ export default function ProductsPage() {
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-0.5 ${muted}`}
+                  className={`absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full ${muted}`}
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -451,7 +464,7 @@ export default function ProductsPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortKey)}
-                className={`appearance-none rounded-lg border py-2.5 pl-8 pr-3 text-sm font-medium outline-none focus:border-blue-600 ${
+                className={`min-h-[48px] appearance-none rounded-xl border py-3 pl-8 pr-3 text-sm font-medium outline-none focus:border-blue-600 ${
                   isDay
                     ? 'border-slate-300 bg-white'
                     : 'border-slate-700 bg-slate-900'
@@ -466,7 +479,7 @@ export default function ProductsPage() {
             </label>
 
             <div
-              className={`ml-auto hidden shrink-0 overflow-hidden rounded-lg border sm:flex ${
+              className={`ml-auto hidden shrink-0 overflow-hidden rounded-xl border sm:flex ${
                 isDay ? 'border-slate-300' : 'border-slate-700'
               }`}
               role="group"
@@ -484,7 +497,7 @@ export default function ProductsPage() {
                   onClick={() => setViewMode(mode)}
                   aria-label={label}
                   aria-pressed={viewMode === mode}
-                  className={`p-2.5 transition-colors ${
+                  className={`flex min-h-[48px] min-w-[48px] items-center justify-center p-3 transition-colors ${
                     viewMode === mode
                       ? 'bg-blue-700 text-white'
                       : isDay
@@ -540,7 +553,7 @@ export default function ProductsPage() {
       </div>
 
       {/* ---------- Catalogue grid ---------- */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main id="catalogue" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className={`text-sm ${muted}`} aria-live="polite">
             {loading ? (
@@ -563,7 +576,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="shrink-0 text-sm font-semibold text-blue-700 hover:underline"
+              className="inline-flex min-h-[44px] shrink-0 items-center text-sm font-bold text-blue-700 hover:underline"
             >
               Clear filters
             </button>
@@ -605,7 +618,7 @@ export default function ProductsPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+                className="inline-flex min-h-[48px] items-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800"
               >
                 Clear filters
               </button>
@@ -613,7 +626,7 @@ export default function ProductsPage() {
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700"
+                className="inline-flex min-h-[48px] items-center rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700"
               >
                 Ask on WhatsApp
               </a>
@@ -650,43 +663,41 @@ export default function ProductsPage() {
       {/* ---------- Who / how / FAQ ---------- */}
       <section className={isDay ? 'bg-white' : 'bg-slate-900'}>
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Who This Supply Is For
-          </h2>
+          <SectionHead eyebrow="Who we supply" title="Who This Supply Is For" theme={pageTheme(isDay)} />
           <div className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
-            {[
+            {([
               [
+                Store,
                 'Solar Dealers',
                 'Stock Novasys and Avaada panels, Microtek inverters and GI structure for your counter and project customers. Rate and stock are confirmed against your quantity and city.',
               ],
               [
+                Wrench,
                 'Installers',
                 'Source panels, inverters and structure for your ongoing rooftop and ground-mount jobs without holding every line yourself. Share the requirement, get rate and stock confirmed.',
               ],
               [
+                Factory,
                 'EPC Companies',
                 'Bulk material supply for commercial and industrial projects. Share the bill of quantities and delivery city so availability can be checked before you commit.',
               ],
-            ].map(([title, text]) => (
+            ] as [React.ElementType, string, string][]).map(([Icon, title, text]) => (
               <div
                 key={title}
                 className={`rounded-2xl border p-5 sm:p-6 ${
                   isDay ? 'border-slate-200' : 'border-slate-800'
                 }`}
               >
-                <h3 className="font-semibold">{title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{text}</p>
+                <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${pageTheme(isDay).iconChip}`}><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-3 text-base font-black tracking-tight">{title}</h3>
+                <p className={`mt-1.5 text-sm leading-relaxed ${muted}`}>{text}</p>
               </div>
             ))}
           </div>
 
-          <h2 className="mt-12 text-2xl font-extrabold tracking-tight sm:text-3xl">
-            How Ordering Works
-          </h2>
-          <p className={`mt-2 text-[15px] ${muted}`}>
-            Price on request — no published rate list, every quote is against a
-            real requirement.
-          </p>
+          <div className="mt-12">
+            <SectionHead eyebrow="How to enquire" title="How Ordering Works" sub="Price on request — no published rate list, every quote is against a real requirement." theme={pageTheme(isDay)} />
+          </div>
           <ol className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {[
               [
@@ -708,17 +719,17 @@ export default function ProductsPage() {
                   isDay ? 'border-slate-200' : 'border-slate-800'
                 }`}
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-base font-black text-white">
                   {index + 1}
                 </span>
-                <h3 className="mt-3 font-semibold">{title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{text}</p>
+                <h3 className="mt-3 text-base font-black tracking-tight">{title}</h3>
+                <p className={`mt-1.5 text-sm leading-relaxed ${muted}`}>{text}</p>
               </li>
             ))}
           </ol>
 
           <div className="mx-auto mt-12 max-w-3xl">
-            <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2 className="text-center text-[28px] font-black leading-tight tracking-tight sm:text-3xl lg:text-4xl">
               Dealer Enquiry FAQs
             </h2>
             <div className="mt-6 space-y-3">
@@ -742,11 +753,11 @@ export default function ProductsPage() {
               ].map(([question, answer]) => (
                 <details
                   key={question}
-                  className={`group rounded-xl border px-5 py-4 ${
+                  className={`group rounded-2xl border px-5 py-3 ${
                     isDay ? 'border-slate-200' : 'border-slate-800'
                   }`}
                 >
-                  <summary className="cursor-pointer list-none font-semibold marker:hidden">
+                  <summary className="flex min-h-[44px] cursor-pointer list-none items-center font-bold marker:hidden">
                     {question}
                   </summary>
                   <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{answer}</p>
@@ -758,39 +769,17 @@ export default function ProductsPage() {
       </section>
 
       {/* ---------- CTA ---------- */}
-      <section className="bg-blue-800">
-        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 sm:py-16">
-          <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
-            Need a Bulk Rate?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-[15px] text-blue-100">
-            Send the product, quantity and city — rate and stock are confirmed on
-            your enquiry. Call or WhatsApp +91 88188 80540.
-          </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-blue-800 transition-colors hover:bg-blue-50"
-            >
-              <Phone className="h-4 w-4" /> WhatsApp Rate / Stock
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-lg border border-white/70 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-800"
-            >
-              Bulk / Dealer Enquiry
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-800"
-            >
-              Installation Services
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="pt-10 sm:pt-14">
+        <CtaBand
+          title="Need a Bulk Rate?"
+          sub="Send the product, quantity and city — rate and stock are confirmed on your enquiry. Autosys Sunergy, A-1/C Pologround Industrial Area, Indore 452015."
+        >
+          <WhatsAppButton href={whatsappHref()} label="WhatsApp Rate / Stock" />
+          <CallButton outline />
+          <OutlineLink href="/contact">Bulk / Dealer Enquiry</OutlineLink>
+          <OutlineLink href="/services">Installation Services</OutlineLink>
+        </CtaBand>
+      </div>
 
       <Footer />
     </div>

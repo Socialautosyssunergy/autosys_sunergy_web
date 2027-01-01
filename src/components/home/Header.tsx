@@ -199,7 +199,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
             {/* Phone Number */}
             <a
               href="tel:+918818880540"
-              className={`hidden lg:flex items-center space-x-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg transition-all duration-300 hover:scale-105 ${
+              className={`hidden lg:flex items-center space-x-1.5 text-[13px] font-medium px-2.5 py-1.5 rounded-lg transition-all duration-300 hover:scale-105 ${
                 isScrolled 
                   ? 'text-gray-700 hover:text-amber-600 hover:bg-gray-50'
                   : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -213,7 +213,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
             <ThemeToggle isScrolled={isScrolled} />
             
             {/* Compact Get Quote Button */}
-            <Link href="/contact" className={`hidden sm:block px-4 py-1.5 rounded-lg text-xs font-semibold transition-all duration-300 hover:scale-105 shadow-md hover:shadow-lg ${
+            <Link href="/contact" className={`hidden sm:block px-4 py-1.5 rounded-lg text-[13px] font-semibold transition-all duration-300 hover:scale-105 shadow-md hover:shadow-lg ${
               isScrolled
                 ? 'bg-blue-600 hover:bg-blue-700 text-white'
                 : 'bg-yellow-500 hover:bg-yellow-600 text-gray-900'
@@ -277,7 +277,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
               
               {/* Mobile More Items */}
               <div className="border-t border-gray-200/20 pt-2 mt-2">
-                <div className={`px-6 py-1 text-xs font-semibold uppercase tracking-wide ${
+                <div className={`px-6 py-1 text-[13px] font-semibold uppercase tracking-wide ${
                   isScrolled ? 'text-gray-500' : 'text-white/60'
                 }`}>
                   More

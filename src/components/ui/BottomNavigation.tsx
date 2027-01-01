@@ -261,7 +261,7 @@ const BottomNavigation: React.FC = () => {
                         }`}>
                           {item.icon}
                         </div>
-                        <span className={`text-xs font-medium text-center leading-tight ${
+                        <span className={`text-[13px] font-medium text-center leading-tight ${
                           isItemActive
                             ? isDay ? 'text-blue-700' : 'text-blue-300'
                             : isDay ? 'text-gray-700' : 'text-gray-300'
@@ -353,7 +353,7 @@ const BottomNavigation: React.FC = () => {
                           }`} />
                         )}
                       </div>
-                      <span className={`text-xs font-medium mt-0.5 transition-colors duration-200 ${
+                      <span className={`text-[13px] font-medium mt-0.5 transition-colors duration-200 ${
                         isItemActive 
                           ? item.activeColor
                           : isDay ? 'text-gray-500 group-hover:text-gray-700' : 'text-gray-400 group-hover:text-gray-200'
@@ -386,7 +386,7 @@ const BottomNavigation: React.FC = () => {
                           }`} />
                         )}
                       </div>
-                      <span className={`text-xs font-medium mt-0.5 transition-colors duration-200 ${
+                      <span className={`text-[13px] font-medium mt-0.5 transition-colors duration-200 ${
                         isItemActive 
                           ? item.activeColor
                           : isDay ? 'text-gray-500 group-hover:text-gray-700' : 'text-gray-400 group-hover:text-gray-200'

@@ -18,6 +18,9 @@ import Footer from '@/components/home/Footer';
 import { useTheme } from '@/contexts/ThemeContext';
 import type { Product } from '@/data/products/types';
 import { getProductDetailWithFallback, getStaticProductDetail, getYouTubeEmbedUrl } from '@/lib/sanityCatalog';
+import {
+  CallButton, CtaBand, OutlineLink, WhatsAppButton,
+} from '@/components/pages/design';
 
 /**
  * Product detail — authorised-distributor trading supply.
@@ -257,17 +260,17 @@ export default function ProductDetailPage() {
   const badges = (item: Product) => (
     <>
       {isRealText(item.brand) && (
-        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-md bg-blue-700 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+        <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-blue-700 px-2.5 py-1 text-[13px] font-bold uppercase tracking-wide text-white">
           {item.brand}
         </span>
       )}
       {item.isFeatured && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-950">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[13px] font-bold text-amber-950">
           <BadgeCheck className="h-3 w-3" /> Featured
         </span>
       )}
       {(item.imageIsDemo ?? true) && (
-        <span className="absolute bottom-2 left-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium uppercase tracking-wide text-white">
+        <span className="absolute bottom-2 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[13px] font-medium uppercase tracking-wide text-white">
           Demo media
         </span>
       )}
@@ -280,14 +283,14 @@ export default function ProductDetailPage() {
         href={whatsApp}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+        className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
       >
         <MessageCircle className="h-4 w-4 shrink-0" />
         {product.dealerCtaText || 'Rate & Stock on WhatsApp'}
       </a>
       <Link
         href={enquiryHref}
-        className={`inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${outlineButton}`}
+        className={`inline-flex min-h-[48px] items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${outlineButton}`}
       >
         Send Enquiry Form
       </Link>
@@ -296,7 +299,7 @@ export default function ProductDetailPage() {
 
   const sectionCard = (title: string, children: React.ReactNode) => (
     <section className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
-      <h2 className="text-lg font-bold tracking-tight sm:text-xl">{title}</h2>
+      <h2 className="text-xl font-black tracking-tight sm:text-2xl">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -311,11 +314,11 @@ export default function ProductDetailPage() {
           aria-label="Breadcrumb"
           className={`flex min-w-0 items-center gap-1 text-[13px] ${muted}`}
         >
-          <Link href="/" className="shrink-0 transition-colors hover:text-blue-700">
+          <Link href="/" className="inline-flex min-h-[44px] shrink-0 items-center transition-colors hover:text-blue-700">
             Home
           </Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          <Link href="/products" className="shrink-0 transition-colors hover:text-blue-700">
+          <Link href="/products" className="inline-flex min-h-[44px] shrink-0 items-center transition-colors hover:text-blue-700">
             Products
           </Link>
           <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -366,7 +369,7 @@ export default function ProductDetailPage() {
               {badges(product)}
               {images.length > 1 && (
                 <>
-                  <span className="absolute bottom-2 right-3 rounded bg-black/60 px-1.5 py-0.5 text-xs font-medium text-white">
+                  <span className="absolute bottom-2 right-3 rounded-full bg-black/60 px-2.5 py-1 text-[13px] font-medium text-white">
                     {activeImage + 1} / {images.length}
                   </span>
                   <button
@@ -374,7 +377,7 @@ export default function ProductDetailPage() {
                     onClick={() => goToImage(activeImage - 1)}
                     disabled={activeImage === 0}
                     aria-label="Previous image"
-                    className="absolute left-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
+                    className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -383,7 +386,7 @@ export default function ProductDetailPage() {
                     onClick={() => goToImage(activeImage + 1)}
                     disabled={activeImage === images.length - 1}
                     aria-label="Next image"
-                    className="absolute right-2 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
+                    className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow transition-opacity hover:bg-white disabled:opacity-0 md:flex"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -402,7 +405,7 @@ export default function ProductDetailPage() {
                       onClick={() => goToImage(index)}
                       aria-label={`Show image ${index + 1}`}
                       aria-current={index === activeImage}
-                      className="flex min-h-[32px] items-center px-1.5"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center px-1.5"
                     >
                       <span
                         className={`h-2 rounded-full transition-all ${
@@ -442,7 +445,7 @@ export default function ProductDetailPage() {
             )}
 
             {isRealText(product.imageCredit) && (
-              <p className={`mt-2.5 text-xs leading-relaxed ${muted}`}>
+              <p className={`mt-2.5 text-[13px] leading-relaxed ${muted}`}>
                 {product.imageCredit}
               </p>
             )}
@@ -450,11 +453,11 @@ export default function ProductDetailPage() {
 
           {/* Summary */}
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-blue-700">
               {categoryLabel}
               {isRealText(product.brand) ? ` · ${product.brand}` : ''}
             </p>
-            <h1 className="mt-2 break-words text-[28px] font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+            <h1 className="mt-2 break-words text-[32px] font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-[44px]">
               {product.title}
             </h1>
             {isRealText(product.shortDesc) && (
@@ -468,9 +471,9 @@ export default function ProductDetailPage() {
                 {keySpecs.map((spec) => (
                   <div
                     key={spec.label}
-                    className={`rounded-lg px-3 py-2 ${chip}`}
+                    className={`rounded-xl px-3.5 py-2.5 ${chip}`}
                   >
-                    <dt className={`text-xs font-bold uppercase tracking-wider ${muted}`}>
+                    <dt className={`text-[13px] font-bold uppercase tracking-wider ${muted}`}>
                       {spec.label}
                     </dt>
                     <dd className="break-words text-sm font-semibold leading-snug">
@@ -566,7 +569,7 @@ export default function ProductDetailPage() {
                       className="grid gap-0.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
                     >
                       <dt
-                        className={`break-words text-xs font-bold uppercase tracking-wider sm:pt-0.5 sm:text-xs ${muted}`}
+                        className={`break-words text-[13px] font-bold uppercase tracking-wider sm:pt-0.5 sm:text-[13px] ${muted}`}
                       >
                         {key}
                       </dt>
@@ -613,7 +616,7 @@ export default function ProductDetailPage() {
               )}
 
             {(isRealText(product.sourceCredit) || datasheet || additionalDocs.length > 0) && (
-              <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-relaxed ${muted}`}>
+              <p className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] leading-relaxed ${muted}`}>
                 <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {isRealText(product.sourceCredit) && <span>{product.sourceCredit}</span>}
                 {datasheet && (
@@ -650,7 +653,7 @@ export default function ProductDetailPage() {
                     {applications.map((application) => (
                       <li
                         key={application}
-                        className={`max-w-full break-words rounded-md px-2.5 py-1.5 text-[13px] font-medium ${chip}`}
+                        className={`max-w-full break-words rounded-full px-3.5 py-2 text-[13px] font-semibold ${chip}`}
                       >
                         {application}
                       </li>
@@ -681,7 +684,7 @@ export default function ProductDetailPage() {
                   </p>
                 )}
               <section className={`hidden rounded-2xl border p-5 sm:p-6 lg:block ${card}`}>
-                <h2 className="text-lg font-bold tracking-tight">Bulk / Dealer Enquiry</h2>
+                <h2 className="text-xl font-black tracking-tight">Bulk / Dealer Enquiry</h2>
                 <p className={`mt-2 text-sm leading-relaxed ${muted}`}>
                   Price on request. Share quantity and city — rate &amp; stock are
                   confirmed on your enquiry.
@@ -696,12 +699,12 @@ export default function ProductDetailPage() {
         {relatedProducts.length > 0 && (
           <section className="mt-12 sm:mt-14" aria-label="Related products">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-2xl">
+              <h2 className="text-[28px] font-black leading-tight tracking-tight sm:text-3xl">
                 Related Products
               </h2>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 transition-colors hover:text-blue-800"
+                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-bold text-blue-700 transition-colors hover:text-blue-800"
               >
                 View catalogue
                 <ChevronRight className="h-4 w-4" aria-hidden />
@@ -735,7 +738,7 @@ export default function ProductDetailPage() {
                     {badges(related)}
                   </Link>
                   <div className="flex flex-1 flex-col p-4">
-                    <p className={`truncate text-xs font-semibold uppercase tracking-wider ${muted}`}>
+                    <p className={`truncate text-[13px] font-semibold uppercase tracking-wider ${muted}`}>
                       {CATEGORY_LABELS[related.category] ?? related.category}
                       {isRealText(related.model) ? ` · ${related.model}` : ''}
                     </p>
@@ -752,7 +755,7 @@ export default function ProductDetailPage() {
                       >
                         {isRealText(related.price) ? related.price : 'Price on request'}
                       </span>
-                      <span className={`shrink-0 text-xs ${muted}`}>Stock on enquiry</span>
+                      <span className={`shrink-0 text-[13px] ${muted}`}>Stock on enquiry</span>
                     </div>
                   </div>
                 </article>
@@ -760,7 +763,37 @@ export default function ProductDetailPage() {
             </div>
           </section>
         )}
+
+        {/* ---------- How enquiry works + CTA ---------- */}
+        <section className="mt-12 sm:mt-14" aria-label="How enquiry works">
+          <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-blue-600">Authorised distributor supply</p>
+          <h2 className="mt-2 text-[28px] font-black leading-tight tracking-tight sm:text-3xl">How Your Enquiry Works</h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
+            {[
+              ['Send product & quantity', 'WhatsApp or the enquiry form with this product, your quantity, city, and whether you are a dealer, installer or EPC company.'],
+              ['Rate & stock confirmed', 'Autosys Sunergy confirms the current rate and stock position for that quantity and city — price is on request, nothing assumed from this page.'],
+              ['Dispatch as confirmed', 'Once the quote is accepted, dispatch is arranged as confirmed with you. Delivery terms for your city are settled on the enquiry itself.'],
+            ].map(([title, text], index) => (
+              <li key={title} className={`rounded-2xl border p-5 sm:p-6 ${card}`}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-base font-black text-white">{index + 1}</span>
+                <h3 className="mt-3 text-base font-black tracking-tight">{title}</h3>
+                <p className={`mt-1.5 text-sm leading-relaxed ${muted}`}>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
+      <div className="pt-2">
+        <CtaBand
+          title={`Need the ${product.brand ?? ''} rate for your quantity?`.replace('  ', ' ')}
+          sub="Price on request. Share quantity and city on WhatsApp — rate and stock are confirmed on your enquiry by Autosys Sunergy, Indore."
+          footnote="Autosys Sunergy · A-1/C, Pologround Industrial Area, Indore 452015"
+        >
+          <WhatsAppButton href={whatsApp} label="WhatsApp Rate / Stock" />
+          <CallButton outline />
+          <OutlineLink href="/products">View catalogue</OutlineLink>
+        </CtaBand>
+      </div>
 
       <Footer />
       {/* Spacer so the sticky mobile bar never covers the footer */}
@@ -783,14 +816,14 @@ export default function ProductDetailPage() {
             href={whatsApp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-green-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-green-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-green-700"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
             WhatsApp
           </a>
           <Link
             href={enquiryHref}
-            className={`inline-flex min-h-[48px] items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors ${outlineButton} ${
+            className={`inline-flex min-h-[48px] items-center justify-center rounded-xl px-4 text-sm font-semibold transition-colors ${outlineButton} ${
               isDay ? 'bg-white' : 'bg-slate-900'
             }`}
           >

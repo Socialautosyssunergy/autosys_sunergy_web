@@ -190,7 +190,7 @@ const Footer = () => {
                   </div>
                 </div>
                 
-                <p className="text-gray-300 text-xs leading-relaxed max-w-xs mx-auto mb-2">
+                <p className="text-gray-300 text-[13px] leading-relaxed max-w-xs mx-auto mb-2">
                   Industrial & commercial solar EPC and distribution, based in Pologround Industrial Area, Indore. Home rooftop solar: sister company Autosys Indore (autosyssolar.com).
                 </p>
               </div>
@@ -198,7 +198,7 @@ const Footer = () => {
               {/* Mobile Contact Info - Ultra Compact Grid */}
               <div className="grid grid-cols-1 gap-0.5 mb-2">
                 <motion.div 
-                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-xs p-1 rounded footer-glass-effect border border-white/10"
+                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-[13px] p-1 rounded footer-glass-effect border border-white/10"
                   whileHover={{ scale: 1.02 }}
                 >
                   <MapPinIcon className="w-3 h-3 flex-shrink-0" />
@@ -207,7 +207,7 @@ const Footer = () => {
                 
                 <motion.a
                   href="tel:+918818880540"
-                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-xs p-1 rounded footer-glass-effect border border-white/10"
+                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-[13px] p-1 rounded footer-glass-effect border border-white/10"
                   whileHover={{ scale: 1.02 }}
                 >
                   <PhoneIcon className="w-3 h-3 flex-shrink-0" />
@@ -216,7 +216,7 @@ const Footer = () => {
                 
                 <motion.a
                   href="mailto:social@autosyssunergy.com"
-                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-xs p-1 rounded footer-glass-effect border border-white/10"
+                  className="flex items-center justify-center space-x-1 text-gray-300 hover:text-amber-400 transition-colors duration-300 text-[13px] p-1 rounded footer-glass-effect border border-white/10"
                   whileHover={{ scale: 1.02 }}
                 >
                   <EnvelopeIcon className="w-3 h-3 flex-shrink-0" />
@@ -227,26 +227,26 @@ const Footer = () => {
               {/* Mobile Stats Grid - Ultra Compact */}
               <div className="grid grid-cols-4 gap-1 mb-2">
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
-                  <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.customersServed}</div>
-                  <div className="text-gray-400 text-xs">Business Clients</div>
+                  <div className="footer-gradient-text font-bold text-[13px]">{companyProfile.statistics.customersServed}</div>
+                  <div className="text-gray-400 text-[13px]">Business Clients</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
-                  <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.yearsOfExperience}</div>
-                  <div className="text-gray-400 text-xs">Industrial EPC</div>
+                  <div className="footer-gradient-text font-bold text-[13px]">{companyProfile.statistics.yearsOfExperience}</div>
+                  <div className="text-gray-400 text-[13px]">Industrial EPC</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
-                  <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.totalCapacityInstalled}</div>
-                  <div className="text-gray-400 text-xs">AMC Support</div>
+                  <div className="footer-gradient-text font-bold text-[13px]">{companyProfile.statistics.totalCapacityInstalled}</div>
+                  <div className="text-gray-400 text-[13px]">AMC Support</div>
                 </div>
                 <div className="text-center p-1 footer-glass-effect rounded border border-amber-400/20">
-                  <div className="footer-gradient-text font-bold text-xs">{companyProfile.statistics.awardsReceived}</div>
-                  <div className="text-gray-400 text-xs">Madhya Pradesh</div>
+                  <div className="footer-gradient-text font-bold text-[13px]">{companyProfile.statistics.awardsReceived}</div>
+                  <div className="text-gray-400 text-[13px]">Madhya Pradesh</div>
                 </div>
               </div>
 
               {/* Mobile Social Links - Ultra Compact */}
               <div className="text-center">
-                <h4 className="text-white font-semibold mb-1 text-xs">Connect With Us</h4>
+                <h4 className="text-white font-semibold mb-1 text-[13px]">Connect With Us</h4>
                 <div className="flex justify-center flex-wrap gap-1">
                   {socialLinks.slice(0, 6).map((social, index) => (
                     <motion.a
@@ -276,7 +276,7 @@ const Footer = () => {
 
             {/* Mobile Quick Links - Ultra Compact */}
             <motion.div variants={itemVariants}>
-              <h3 className="text-xs font-semibold text-white mb-1 text-center flex items-center justify-center">
+              <h3 className="text-[13px] font-semibold text-white mb-1 text-center flex items-center justify-center">
                 <span className="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-orange-500 mr-1"></span>
                 Quick Links
                 <span className="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-orange-500 ml-1"></span>
@@ -286,13 +286,13 @@ const Footer = () => {
                   <motion.a
                     key={index}
                     href={link.href}
-                    className="flex flex-col items-center justify-center space-y-0.5 text-gray-300 hover:text-amber-400 transition-all duration-300 group text-xs p-1 rounded footer-glass-effect border border-white/10"
+                    className="flex flex-col items-center justify-center space-y-0.5 text-gray-300 hover:text-amber-400 transition-all duration-300 group text-[13px] p-1 rounded footer-glass-effect border border-white/10"
                     whileHover={{ scale: 1.02 }}
                     onMouseEnter={() => setActiveSection(link.name)}
                     onMouseLeave={() => setActiveSection(null)}
                   >
                     <link.icon className="w-3 h-3 group-hover:scale-110 transition-transform duration-300" />
-                    <span className="group-hover:translate-x-1 transition-transform duration-300 text-center text-xs leading-tight">
+                    <span className="group-hover:translate-x-1 transition-transform duration-300 text-center text-[13px] leading-tight">
                       {link.name}
                     </span>
                   </motion.a>
@@ -302,7 +302,7 @@ const Footer = () => {
 
             {/* Mobile Services - Ultra Compact */}
             <motion.div variants={itemVariants}>
-              <h3 className="text-xs font-semibold text-white mb-1 text-center flex items-center justify-center">
+              <h3 className="text-[13px] font-semibold text-white mb-1 text-center flex items-center justify-center">
                 <span className="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-orange-500 mr-1"></span>
                 Services
                 <span className="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-orange-500 ml-1"></span>
@@ -311,11 +311,11 @@ const Footer = () => {
                 {services.slice(0, 4).map((service, index) => (  
                   <motion.div 
                     key={index}
-                    className="text-gray-300 hover:text-amber-400 transition-colors duration-300 text-xs cursor-pointer flex items-center group p-1 rounded footer-glass-effect border border-white/10"
+                    className="text-gray-300 hover:text-amber-400 transition-colors duration-300 text-[13px] cursor-pointer flex items-center group p-1 rounded footer-glass-effect border border-white/10"
                     whileHover={{ scale: 1.02 }}
                   >
                     <div className="w-1 h-1 bg-amber-400 rounded-full mr-1 group-hover:scale-150 transition-transform duration-300"></div>
-                    <span className="truncate text-xs">{service}</span>
+                    <span className="truncate text-[13px]">{service}</span>
                   </motion.div>
                 ))}
               </div>
@@ -324,7 +324,7 @@ const Footer = () => {
               <motion.div className="mt-1 text-center">
                 <Link href="/services" passHref legacyBehavior>
                   <motion.a
-                    className="inline-flex items-center space-x-1 px-2 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded font-medium text-xs hover:from-amber-500 hover:to-orange-600 transition-all duration-300"
+                    className="inline-flex items-center space-x-1 px-2 py-1 bg-gradient-to-r from-amber-400 to-orange-500 text-white rounded font-medium text-[13px] hover:from-amber-500 hover:to-orange-600 transition-all duration-300"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
@@ -443,19 +443,19 @@ const Footer = () => {
               <div className="grid grid-cols-2 gap-2 mb-4">
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.customersServed}</div>
-                  <div className="text-gray-400 text-xs">Business Clients</div>
+                  <div className="text-gray-400 text-[13px]">Business Clients</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.yearsOfExperience}</div>
-                  <div className="text-gray-400 text-xs">Industrial EPC</div>
+                  <div className="text-gray-400 text-[13px]">Industrial EPC</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.totalCapacityInstalled}</div>
-                  <div className="text-gray-400 text-xs">AMC Support</div>
+                  <div className="text-gray-400 text-[13px]">AMC Support</div>
                 </div>
                 <div className="text-center p-2 footer-glass-effect rounded border border-amber-400/20">
                   <div className="footer-gradient-text font-bold text-sm">{companyProfile.statistics.awardsReceived}</div>
-                  <div className="text-gray-400 text-xs">Madhya Pradesh</div>
+                  <div className="text-gray-400 text-[13px]">Madhya Pradesh</div>
                 </div>
               </div>
 
@@ -463,9 +463,9 @@ const Footer = () => {
               <div className="mb-4 p-3 footer-glass-effect rounded border border-amber-400/10">
                 <div className="flex items-center mb-1">
                   <div className="w-2 h-2 bg-amber-400 rounded-full mr-2"></div>
-                  <span className="text-amber-400 text-xs font-semibold">Start an Enquiry</span>
+                  <span className="text-amber-400 text-[13px] font-semibold">Start an Enquiry</span>
                 </div>
-                <p className="text-gray-300 text-xs leading-relaxed">
+                <p className="text-gray-300 text-[13px] leading-relaxed">
                   WhatsApp your electricity bill & roof area: +91 88188 80540
                 </p>
               </div>
@@ -513,10 +513,10 @@ const Footer = () => {
             {/* Mobile Bottom Bar - Ultra Compact */}
             <div className="block sm:hidden">
               <div className="flex flex-col items-center space-y-1">
-                <p className="text-xs text-gray-400">
+                <p className="text-[13px] text-gray-400">
                   &copy; {new Date().getFullYear()} {companyProfile.name}. All rights reserved.
                 </p>
-                <div className="flex items-center space-x-2 text-xs text-gray-400">
+                <div className="flex items-center space-x-2 text-[13px] text-gray-400">
                   <Link href="/privacy" className="hover:text-amber-400 transition-colors duration-300">Privacy</Link>
                   <span>•</span>
                   <Link href="/terms" className="hover:text-amber-400 transition-colors duration-300">Terms</Link>
@@ -537,7 +537,7 @@ const Footer = () => {
 
             {/* Desktop Bottom Bar - Ultra Compact */}
             <div className="hidden sm:flex justify-between items-center">
-              <div className="flex items-center space-x-4 text-xs text-gray-400">
+              <div className="flex items-center space-x-4 text-[13px] text-gray-400">
                 <p>&copy; {new Date().getFullYear()} {companyProfile.name}. All rights reserved.</p>
                 <div className="flex items-center space-x-3">
                   <Link href="/privacy" className="hover:text-amber-400 transition-colors duration-300">Privacy Policy</Link>
