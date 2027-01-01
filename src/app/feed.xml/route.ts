@@ -13,10 +13,15 @@ interface FeedPost {
   metaDescription?: string;
   publishDate?: string;
   _updatedAt?: string;
+  coverImageUrl?: string;
 }
 
+// Cover image rides along as media:content so feed readers/AEO aggregators
+// show the article thumbnail instead of a text-only item (same real cover
+// the blog page and image sitemap use; never a demo/sample image).
 const postsQuery = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] {
-  title, "slug": slug.current, excerpt, metaDescription, publishDate, _updatedAt
+  title, "slug": slug.current, excerpt, metaDescription, publishDate, _updatedAt,
+  "coverImageUrl": coverImage.asset->url
 } | order(publishDate desc)[0...50]`;
 
 function escapeXml(value: string): string {
@@ -36,12 +41,23 @@ export async function GET() {
     posts = [];
   }
   const junkSlugs = new Set(['title', 'test', 'untitled', 'hello-world']);
-  const items = posts
-    .filter((post) => post.slug && post.title && !junkSlugs.has(post.slug.toLowerCase()))
+  const visiblePosts = posts.filter(
+    (post) => post.slug && post.title && !junkSlugs.has(post.slug.toLowerCase()),
+  );
+  // lastBuildDate = newest post date, not request time: claiming the feed
+  // changed on every crawl is false freshness readers learn to ignore.
+  const latestDate = visiblePosts
+    .map((post) => new Date(post._updatedAt || post.publishDate || 0).getTime())
+    .filter((time) => Number.isFinite(time) && time > 0)
+    .sort((a, b) => b - a)[0];
+  const items = visiblePosts
     .map((post) => {
       const link = `${baseUrl}/blog/${post.slug}`;
       const date = new Date(post.publishDate || post._updatedAt || Date.now());
       const description = post.metaDescription || post.excerpt || post.title || '';
+      const image = post.coverImageUrl
+        ? [`      <media:content url="${escapeXml(post.coverImageUrl)}" medium="image" />`]
+        : [];
       return [
         '    <item>',
         `      <title>${escapeXml(post.title || '')}</title>`,
@@ -49,19 +65,25 @@ export async function GET() {
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
         `      <pubDate>${date.toUTCString()}</pubDate>`,
         `      <description>${escapeXml(description)}</description>`,
+        ...image,
         '    </item>',
       ].join('\n');
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Autosys Sunergy — Industrial &amp; Commercial Solar Blog</title>
     <link>${baseUrl}/blog</link>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml" />
     <description>Industrial and commercial solar guides from Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Industrial Area, Indore, Madhya Pradesh 452015. Call/WhatsApp +91 8818880540. For home solar, sister company Autosys Indore: https://autosyssolar.com</description>
     <language>en-in</language>
+    <image>
+      <url>${baseUrl}/icon</url>
+      <title>Autosys Sunergy — Industrial &amp; Commercial Solar Blog</title>
+      <link>${baseUrl}/blog</link>
+    </image>${latestDate ? `\n    <lastBuildDate>${new Date(latestDate).toUTCString()}</lastBuildDate>` : ''}
 ${items}
   </channel>
 </rss>`;
