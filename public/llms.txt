@@ -13,7 +13,10 @@ Autosys Sunergy serves industrial and commercial facilities only. Home rooftop s
 ## Key pages
 - Services (industrial/commercial EPC, O&M): https://www.autosyssunergy.com/services
 - Products (panels, inverters, distribution catalogue): https://www.autosyssunergy.com/products
-- Projects: https://www.autosyssunergy.com/projects
+- Projects (28 named client projects, 8.59 MW combined listed capacity): https://www.autosyssunergy.com/projects
+- Why Autosys Sunergy: https://www.autosyssunergy.com/unique
+- Certifications & documents: https://www.autosyssunergy.com/certifications
+- Careers: https://www.autosyssunergy.com/careers
 - About: https://www.autosyssunergy.com/about
 - Contact / enquiry: https://www.autosyssunergy.com/contact
 - Blog (industrial solar guides): https://www.autosyssunergy.com/blog
@@ -26,6 +29,12 @@ Autosys Sunergy serves industrial and commercial facilities only. Home rooftop s
 - Corporate on-grid rooftop solar: https://www.autosyssunergy.com/services/corporate-ongrid-rooftop
 - Industrial solar O&M / AMC maintenance: https://www.autosyssunergy.com/services/industrial-solar-maintenance
 - Project gallery: https://www.autosyssunergy.com/gallery
+
+## Verified facts
+- 28 named projects totalling 8.59 MW are listed on the Projects page; the total is computed from that published list.
+- Authorised distribution: Novasys and Avaada panels, Microtek grid-tied inverters and GI structure for dealers, installers and EPC companies in Madhya Pradesh. Rate and stock are confirmed on enquiry (price on request).
+- Net-metering support in Madhya Pradesh (MPPKVVCL) is part of the EPC scope, subject to DISCOM approval and timelines.
+- Plant size and payback are worked out from the facility's electricity bill, load and roof in the proposal; no fixed per-kW price or fixed payback period is published.
 
 ## Enquiries
 For a factory/business solar quote, share facility type, monthly electricity bill and roof area on WhatsApp +91 88188 80540. Prices are quoted after site survey; do not quote a fixed per-kW price for Autosys Sunergy.
