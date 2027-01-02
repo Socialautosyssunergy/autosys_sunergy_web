@@ -174,6 +174,31 @@ const WHY_US = [
   },
 ];
 
+/**
+ * ItemList schema from the same WHAT_WE_DO array the page renders (no
+ * drift): the four capability areas, each linked to its detail page.
+ * Verified proof only — 28 projects / 8.59 MW from the published list.
+ */
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': 'https://www.autosyssunergy.com/about#what-we-do',
+  name: 'About Autosys Sunergy — What We Do, Industrial & Commercial Solar, Indore',
+  description:
+    'Autosys Sunergy Pvt. Ltd., A-1/C, Pologround Industrial Area, Indore 452015 — industrial solar EPC, commercial and institutional solar, O&M/AMC support, and trading and distribution for factories, warehouses, hospitals and schools in Madhya Pradesh. 28 projects and 8.59 MW on the published project list. Home rooftop solar is handled by sister company AutoSys Indore (autosyssolar.com). Call 8818880540.',
+  url: 'https://www.autosyssunergy.com/about',
+  isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+  publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+  numberOfItems: WHAT_WE_DO.length,
+  itemListElement: WHAT_WE_DO.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.title,
+    description: item.desc,
+    url: `https://www.autosyssunergy.com${item.href}`,
+  })),
+};
+
 export default function AboutPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDay } = useTheme();
@@ -187,6 +212,7 @@ export default function AboutPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
 
       <HeroBand
