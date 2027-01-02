@@ -35,6 +35,40 @@ const WORK_TYPES = [
   { icon: Wrench, title: 'Operation, maintenance & AMC', desc: 'Scheduled cleaning, generation monitoring and fault response visits.' },
 ];
 
+/**
+ * ImageGallery schema from the same arrays the page renders (no drift):
+ * facility photos carry their client/source caption, generic scenes are
+ * named as generic illustrations so search/AI engines never attribute
+ * them to a named client site.
+ */
+const galleryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  '@id': 'https://www.autosyssunergy.com/gallery#gallery',
+  name: 'Project Gallery — Autosys Sunergy, Industrial & Commercial Solar, Indore',
+  description:
+    'Industrial and commercial solar project gallery by Autosys Sunergy Pvt. Ltd., Indore: labelled client facility photos plus generic illustrations of factory, warehouse and institution work areas. Home rooftop solar is handled by sister company Autosys Indore (autosyssolar.com). Call 8818880540.',
+  url: 'https://www.autosyssunergy.com/gallery',
+  isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+  publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+  associatedMedia: [
+    ...FACILITY_PHOTOS.map((p) => ({
+      '@type': 'ImageObject',
+      contentUrl: p.facilityImage,
+      name: `${p.client} facility, ${p.city}`,
+      caption: `${p.client} (${p.sector}, ${p.location}, ${formatCapacity(p.capacityKw)}). ${p.mediaSource}`,
+      representativeOfPage: false,
+    })),
+    ...GENERIC_SCENES.map((s) => ({
+      '@type': 'ImageObject',
+      contentUrl: s.image,
+      name: `Generic illustration — ${s.title}`,
+      caption: `Generic illustration, not a photograph of a named client site. ${s.alt}. ${s.desc}`,
+      representativeOfPage: false,
+    })),
+  ],
+};
+
 export default function GalleryPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDay } = useTheme();
@@ -47,6 +81,7 @@ export default function GalleryPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(galleryJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Project Gallery"
