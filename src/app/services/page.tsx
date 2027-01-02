@@ -99,6 +99,29 @@ export default function ServicesPage() {
   return (
     <div className={`min-h-screen ${t.bg}`}>
       <Header isScrolled={isScrolled} nonSticky={true} />
+      {/* Delivery process as HowTo from the same PROCESS array the page
+          renders, so schema never drifts. No timeline or price claim:
+          both are fixed per facility in the site-specific proposal. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: 'How an industrial or commercial solar plant is delivered — Autosys Sunergy, Indore',
+            description:
+              'Autosys Sunergy Pvt. Ltd. (industrial and commercial solar EPC, Indore) delivers factory, warehouse, hospital and school solar plants in five steps, from survey to AMC/O&M. Home rooftop solar is handled by sister company AutoSys Indore (autosyssolar.com). Call/WhatsApp 8818880540.',
+            url: 'https://www.autosyssunergy.com/services',
+            step: PROCESS.map((p, i) => ({
+              '@type': 'HowToStep',
+              position: i + 1,
+              name: p.title,
+              text: p.desc,
+              url: `https://www.autosyssunergy.com/services#process`,
+            })),
+          }),
+        }}
+      />
 
       {/* Compact hero */}
       <section className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
@@ -191,7 +214,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Process */}
-      <section className={`border-y ${isDay ? 'border-slate-200 bg-white' : 'border-white/10 bg-white/[0.03]'}`}>
+      <section id="process" className={`border-y ${isDay ? 'border-slate-200 bg-white' : 'border-white/10 bg-white/[0.03]'}`}>
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
           <h2 className={`text-2xl font-black tracking-tight sm:text-3xl lg:text-4xl ${t.heading}`}>One partner, survey to AMC.</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
