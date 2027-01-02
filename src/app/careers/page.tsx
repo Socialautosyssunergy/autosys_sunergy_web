@@ -203,6 +203,30 @@ export default function CareersPage() {
           }),
         }}
       />
+      {/* Role areas as an ItemList from the same WORK_AREAS the page
+          renders, so schema never drifts. Deliberately not JobPosting:
+          openings change with project load and are confirmed on apply,
+          so no opening, salary or headcount is claimed. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Role areas at Autosys Sunergy, Indore',
+            description:
+              'Work areas Autosys Sunergy Pvt. Ltd. (industrial and commercial solar EPC, Indore) hires for. Openings change with project load and are confirmed when a candidate applies. Home rooftop solar is handled by sister company AutoSys Indore (autosyssolar.com). Call/WhatsApp 8818880540.',
+            url: 'https://www.autosyssunergy.com/careers',
+            numberOfItems: WORK_AREAS.length,
+            itemListElement: WORK_AREAS.map((role, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: `${role.area} — ${role.title}`,
+              description: `${role.desc} Work includes: ${role.work.join('; ')}. Background: ${role.background}`,
+            })),
+          }),
+        }}
+      />
 
       <HeroBand
         eyebrow="Careers at Autosys Sunergy"
