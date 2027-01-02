@@ -126,8 +126,10 @@ export class SEOOptimizer {
       other: {
         'geo.region': 'IN-MP',
         'geo.placename': 'Indore, Madhya Pradesh',
-        'geo.position': '22.7196;75.8577',
-        'ICBM': '22.7196, 75.8577',
+        // No geo.position/ICBM: the old values were generic Indore-centre
+        // coordinates, not A-1/C, Pologround Industrial Area. Precise
+        // coordinates go back only once the verified map pin is confirmed;
+        // until then the locked postal address is the location signal.
         'theme-color': '#3b82f6',
         'author': 'Midgrow Studio – Custom Web & App Solutions',
         'developer': 'Midgrow Studio – Next.js Experts',
@@ -186,12 +188,12 @@ export class SEOOptimizer {
           ...baseOrganization,
           '@type': 'LocalBusiness',
           priceRange: '₹₹₹',
-          hasMap: 'https://maps.google.com/?q=Autosys+Sunergy+Indore',
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: 22.7196,
-            longitude: 75.8577,
-          },
+          // Address-based map link (there is no separate Autosys Sunergy
+          // Google Business Profile; a brand search lands on sister
+          // company AutoSys Indore). No geo coordinates until the exact
+          // Pologround pin is verified — generic city-centre coordinates
+          // in LocalBusiness schema reinforce a wrong map location.
+          hasMap: 'https://maps.google.com/?q=A-1%2FC%2C+Pologround+Industrial+Area%2C+Indore%2C+Madhya+Pradesh+452015',
           openingHours: 'Mo-Sa 09:00-18:00',
           ...data,
         };
