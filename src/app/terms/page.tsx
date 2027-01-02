@@ -71,6 +71,38 @@ export default function TermsPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      {/* WebPage schema from the same SECTIONS the page renders (no drift,
+          no legal wording changed): section anchors machine-readable for
+          search/AI engines, sister-company line kept explicit. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': 'https://www.autosyssunergy.com/terms#webpage',
+            url: 'https://www.autosyssunergy.com/terms',
+            name: 'Terms of Use | Autosys Sunergy',
+            description:
+              'Terms for using the Autosys Sunergy Pvt. Ltd. website and industrial/commercial solar enquiry services, Indore. Home rooftop solar is handled by sister company Autosys Indore (autosyssolar.com). Call 8818880540.',
+            inLanguage: 'en-IN',
+            isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+            about: { '@id': 'https://www.autosyssunergy.com/#organization' },
+            hasPart: [
+              ...SECTIONS.map((section) => ({
+                '@type': 'WebPageElement',
+                name: section.title,
+                url: `https://www.autosyssunergy.com/terms#${section.id}`,
+              })),
+              {
+                '@type': 'WebPageElement',
+                name: 'Contact Information',
+                url: 'https://www.autosyssunergy.com/terms#contact-information',
+              },
+            ],
+          }),
+        }}
+      />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Terms of Service"

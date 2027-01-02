@@ -112,6 +112,38 @@ export default function PrivacyPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      {/* WebPage schema from the same SECTIONS the page renders (no drift,
+          no legal wording changed): section anchors machine-readable for
+          search/AI engines, sister-company line kept explicit. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': 'https://www.autosyssunergy.com/privacy#webpage',
+            url: 'https://www.autosyssunergy.com/privacy',
+            name: 'Privacy Policy | Autosys Sunergy',
+            description:
+              'How Autosys Sunergy Pvt. Ltd., Indore (industrial/commercial solar EPC) handles enquiry and website data. Home rooftop solar is handled by sister company Autosys Indore (autosyssolar.com). Call 8818880540.',
+            inLanguage: 'en-IN',
+            isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+            about: { '@id': 'https://www.autosyssunergy.com/#organization' },
+            hasPart: [
+              ...SECTIONS.map((section) => ({
+                '@type': 'WebPageElement',
+                name: section.title,
+                url: `https://www.autosyssunergy.com/privacy#${section.id}`,
+              })),
+              {
+                '@type': 'WebPageElement',
+                name: 'Contact Us',
+                url: 'https://www.autosyssunergy.com/privacy#contact-us',
+              },
+            ],
+          }),
+        }}
+      />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Privacy Policy"
