@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://www.autosyssunergy.com/blog',
+    languages: { 'en-IN': 'https://www.autosyssunergy.com/blog', 'x-default': 'https://www.autosyssunergy.com/blog' },
     types: {
       'application/rss+xml': [
         { url: 'https://www.autosyssunergy.com/feed.xml', title: 'Autosys Sunergy — Industrial & Commercial Solar Blog' },

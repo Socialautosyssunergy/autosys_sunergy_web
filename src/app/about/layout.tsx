@@ -6,7 +6,7 @@ import PageSchema from "@/components/seo/PageSchema";
 export const metadata: Metadata = {
   title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore',
   description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.',
-  alternates: { canonical: 'https://www.autosyssunergy.com/about' },
+  alternates: { canonical: 'https://www.autosyssunergy.com/about', languages: { 'en-IN': 'https://www.autosyssunergy.com/about', 'x-default': 'https://www.autosyssunergy.com/about' } },
   openGraph: { title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', url: 'https://www.autosyssunergy.com/about', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
   twitter: { card: 'summary_large_image', title: 'About Autosys Sunergy Pvt. Ltd. — Industrial Solar EPC, Indore', description: 'Autosys Sunergy Pvt. Ltd. is the commercial and industrial solar arm based in Pologround Industrial Area, Indore. Sister company of Autosys Indore.', images: ['/opengraph-image'] },
 };

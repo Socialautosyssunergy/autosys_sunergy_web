@@ -7,7 +7,7 @@ import { SERVICES_FAQS } from "@/data/servicesFaqs";
 export const metadata: Metadata = {
   title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy',
   description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.',
-  alternates: { canonical: 'https://www.autosyssunergy.com/services' },
+  alternates: { canonical: 'https://www.autosyssunergy.com/services', languages: { 'en-IN': 'https://www.autosyssunergy.com/services', 'x-default': 'https://www.autosyssunergy.com/services' } },
   openGraph: { title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy', description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.', url: 'https://www.autosyssunergy.com/services', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
   twitter: { card: 'summary_large_image', title: 'Industrial & Commercial Solar Services in Madhya Pradesh | Autosys Sunergy', description: 'Industrial solar EPC, commercial rooftop solar, O&M/AMC and solar distribution for factories, warehouses, hospitals and schools in Madhya Pradesh.', images: ['/opengraph-image'] },
 };

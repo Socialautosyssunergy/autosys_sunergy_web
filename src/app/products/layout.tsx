@@ -6,7 +6,7 @@ import { allProducts } from "@/data/products";
 export const metadata: Metadata = {
   title: 'Solar Panels, Inverters & Distribution | Autosys Sunergy',
   description: 'Solar panels, inverters and structures for industrial projects and trade partners. Dealer and bulk enquiries: +91 88188 80540.',
-  alternates: { canonical: 'https://www.autosyssunergy.com/products' },
+  alternates: { canonical: 'https://www.autosyssunergy.com/products', languages: { 'en-IN': 'https://www.autosyssunergy.com/products', 'x-default': 'https://www.autosyssunergy.com/products' } },
   openGraph: { title: 'Solar Panels, Inverters & Distribution | Autosys Sunergy', description: 'Solar panels, inverters and structures for industrial projects and trade partners. Dealer and bulk enquiries: +91 88188 80540.', url: 'https://www.autosyssunergy.com/products', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
   twitter: { card: 'summary_large_image', title: 'Solar Panels, Inverters & Distribution | Autosys Sunergy', description: 'Solar panels, inverters and structures for industrial projects and trade partners. Dealer and bulk enquiries: +91 88188 80540.', images: ['/opengraph-image'] },
 };

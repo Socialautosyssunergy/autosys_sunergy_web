@@ -6,7 +6,7 @@ import PageSchema from "@/components/seo/PageSchema";
 export const metadata: Metadata = {
   title: 'Why Businesses Choose Autosys Sunergy',
   description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.',
-  alternates: { canonical: 'https://www.autosyssunergy.com/unique' },
+  alternates: { canonical: 'https://www.autosyssunergy.com/unique', languages: { 'en-IN': 'https://www.autosyssunergy.com/unique', 'x-default': 'https://www.autosyssunergy.com/unique' } },
   openGraph: { title: 'Why Businesses Choose Autosys Sunergy', description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.', url: 'https://www.autosyssunergy.com/unique', siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Autosys Sunergy — industrial and commercial solar EPC, Indore' }]  },
   twitter: { card: 'summary_large_image', title: 'Why Businesses Choose Autosys Sunergy', description: 'Why businesses choose Autosys Sunergy, Indore — industrial solar EPC, GI mounting structures, distribution and AMC across Madhya Pradesh. Call 8818880540.', images: ['/opengraph-image'] },
 };

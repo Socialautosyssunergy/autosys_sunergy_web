@@ -6,7 +6,7 @@ import { formatCapacity } from '@/data/projects';
 export const metadata: Metadata = {
   title: 'Solar Projects Portfolio | Industrial & Commercial Clients in MP',
   description: 'Autosys Sunergy on-grid solar projects: Trident Group 5.42 MW, Medicaps University 465 kW, Pushp Masale, Bonton Furniture and more across Indore, Ratlam, Jabalpur, Madhya Pradesh.',
-  alternates: { canonical: 'https://www.autosyssunergy.com/projects' },
+  alternates: { canonical: 'https://www.autosyssunergy.com/projects', languages: { 'en-IN': 'https://www.autosyssunergy.com/projects', 'x-default': 'https://www.autosyssunergy.com/projects' } },
 };
 
 export default async function Page() {
