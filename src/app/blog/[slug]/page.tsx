@@ -83,6 +83,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     },
     alternates: {
       canonical: `https://www.autosyssunergy.com/blog/${post.slug.current}`,
+      languages: { 'en-IN': `https://www.autosyssunergy.com/blog/${post.slug.current}`, 'x-default': `https://www.autosyssunergy.com/blog/${post.slug.current}` },
     },
     robots: {
       index: true,

@@ -65,6 +65,7 @@ export class SEOOptimizer {
       // home solar stays with sister company Autosys Indore)
       alternates: {
         canonical: canonicalUrl,
+        languages: { 'en-IN': canonicalUrl, 'x-default': canonicalUrl },
         types: {
           'application/rss+xml': [
             { url: 'https://www.autosyssunergy.com/feed.xml', title: 'Autosys Sunergy — Industrial & Commercial Solar Blog' },

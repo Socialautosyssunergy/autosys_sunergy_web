@@ -25,7 +25,7 @@ export async function generateMetadata(
   return {
     title,
     description,
-    alternates: { canonical: `https://www.autosyssunergy.com/products/${product.id}` },
+    alternates: { canonical: `https://www.autosyssunergy.com/products/${product.id}`, languages: { 'en-IN': `https://www.autosyssunergy.com/products/${product.id}`, 'x-default': `https://www.autosyssunergy.com/products/${product.id}` } },
     openGraph: { title, description, url: `https://www.autosyssunergy.com/products/${product.id}`, siteName: 'Autosys Sunergy', type: 'website', locale: 'en_IN', images: [{ url: product.image && !product.imageIsDemo ? product.image : '/opengraph-image', alt: `${product.title} — Autosys Sunergy, Indore` }] },
     twitter: { card: 'summary_large_image', title, description, images: [product.image && !product.imageIsDemo ? product.image : '/opengraph-image'] },
   };
