@@ -23,7 +23,10 @@ export async function generateMetadata(
   // industrial/commercial service pages; valid catalogue slugs unaffected.
   if (!service) return { title: 'Service | Autosys Sunergy', robots: { index: false, follow: false } };
   const title = `${service.title} in Indore | Autosys Sunergy`;
-  const description = `${service.shortDesc} — Autosys Sunergy, Indore (industrial/commercial EPC, MP). Call 8818880540.`;
+  // shortDesc is shared across the industrial/commercial/corporate variants
+  // of each service, so prefix the segment title — otherwise 18 pages carry
+  // only 6 distinct meta descriptions and Google sees duplicates.
+  const description = `${service.title} in Indore: ${service.shortDesc} — Autosys Sunergy (industrial/commercial EPC, MP). Call 8818880540.`;
   return {
     title,
     description,
