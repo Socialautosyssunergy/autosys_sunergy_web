@@ -70,15 +70,18 @@ const Footer = () => {
     { name: 'Blog', href: '/blog', icon: SunIcon },
   ];
 
+  // Footer service labels link to the matching detail/listing page so
+  // every page passes internal-link equity to the money pages (these
+  // were cursor-pointer divs that went nowhere).
   const services = [
-    'Industrial Solar EPC',
-    'Commercial Rooftop Solar',
-    'Net-Metering Liaison (MP)',
-    'Mounting Structures',
-    'Panel & Inverter Distribution',
-    'Dealer / Bulk Supply',
-    'O&M / AMC',
-    'Plant Health Support'
+    { name: 'Industrial Solar EPC', href: '/services/industrial-ongrid-rooftop' },
+    { name: 'Commercial Rooftop Solar', href: '/services/business-ongrid-rooftop' },
+    { name: 'Net-Metering Liaison (MP)', href: '/services' },
+    { name: 'Mounting Structures', href: '/products/gi-structure' },
+    { name: 'Panel & Inverter Distribution', href: '/products' },
+    { name: 'Dealer / Bulk Supply', href: '/products' },
+    { name: 'O&M / AMC', href: '/services/industrial-solar-maintenance' },
+    { name: 'Plant Health Support', href: '/services/industrial-solar-maintenance' }
   ];
 
   const socialLinks = [
@@ -308,15 +311,16 @@ const Footer = () => {
                 <span className="w-4 h-0.5 bg-gradient-to-r from-amber-400 to-orange-500 ml-1"></span>
               </h3>
               <div className="grid grid-cols-2 gap-0.5">
-                {services.slice(0, 4).map((service, index) => (  
-                  <motion.div 
-                    key={index}
+                {services.slice(0, 4).map((service) => (
+                  <motion.a
+                    key={service.name}
+                    href={service.href}
                     className="text-gray-300 hover:text-amber-400 transition-colors duration-300 text-[13px] cursor-pointer flex items-center group p-1 rounded footer-glass-effect border border-white/10"
                     whileHover={{ scale: 1.02 }}
                   >
                     <div className="w-1 h-1 bg-amber-400 rounded-full mr-1 group-hover:scale-150 transition-transform duration-300"></div>
-                    <span className="truncate text-[13px]">{service}</span>
-                  </motion.div>
+                    <span className="truncate text-[13px]">{service.name}</span>
+                  </motion.a>
                 ))}
               </div>
               
@@ -419,14 +423,16 @@ const Footer = () => {
                 Our Services
               </h3>
               <ul className="space-y-1.5">
-                {services.slice(0, 6).map((service, index) => (  
-                  <motion.li 
-                    key={index}
-                    className="text-gray-300 hover:text-amber-400 transition-colors duration-300 text-sm cursor-pointer flex items-center group"
+                {services.slice(0, 6).map((service) => (
+                  <motion.li
+                    key={service.name}
+                    className="text-gray-300 hover:text-amber-400 transition-colors duration-300 text-sm cursor-pointer group"
                     whileHover={{ x: 3 }}
                   >
-                    <div className="w-1 h-1 bg-amber-400 rounded-full mr-2 group-hover:scale-150 transition-transform duration-300"></div>
-                    {service}
+                    <Link href={service.href} className="flex items-center">
+                      <div className="w-1 h-1 bg-amber-400 rounded-full mr-2 group-hover:scale-150 transition-transform duration-300"></div>
+                      {service.name}
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
