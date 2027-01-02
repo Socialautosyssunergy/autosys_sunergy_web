@@ -82,7 +82,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
       <div className="w-full max-w-none px-6">
         <div className="flex items-center justify-between h-14">
           {/* Logo Section - Full logo with integrated text */}
-          <a href="/" className="flex items-center">
+          <Link href="/" aria-label="Autosys Sunergy — industrial and commercial solar EPC, Indore (home)" className="flex items-center">
             <div className={`h-12 w-12 rounded-lg overflow-hidden border transition-all duration-300 hover:scale-105 relative ${
               isScrolled
                 ? 'bg-white border-blue-300 shadow-sm'
@@ -97,10 +97,10 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                 imgClassName="object-contain p-0.5"
               />
             </div>
-          </a>
+          </Link>
 
           {/* Compact Navigation */}
-          <nav className="hidden md:flex items-center space-x-9">
+          <nav aria-label="Primary" className="hidden md:flex items-center space-x-9">
             {navItems.map((item) => {
               const isActive = pathname === item.href || (item.href.startsWith('#') && pathname === '/');
               const isExternalLink = item.href.startsWith('#');
@@ -131,7 +131,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                   {linkContent}
                 </a>
               ) : (
-                <Link key={item.name} href={item.href}>
+                <Link key={item.name} href={item.href} aria-current={isActive ? 'page' : undefined}>
                   {linkContent}
                 </Link>
               );
@@ -140,6 +140,9 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
             {/* More Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={isMoreMenuOpen}
                 onClick={() => setIsMoreMenuOpen(!isMoreMenuOpen)}
                 className={`relative text-sm font-medium px-3 py-1.5 rounded-lg transition-all duration-300 hover:scale-105 flex items-center space-x-1 ${
                   moreItems.some(item => pathname === item.href)
@@ -171,7 +174,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                     {moreItems.map((item) => {
                       const isActive = pathname === item.href;
                       return (
-                        <Link key={item.name} href={item.href} onClick={() => setIsMoreMenuOpen(false)}>
+                        <Link key={item.name} href={item.href} aria-current={isActive ? 'page' : undefined} onClick={() => setIsMoreMenuOpen(false)}>
                           <span
                             className={`block px-4 py-2 text-sm font-medium transition-all duration-300 ${
                               isActive 
@@ -223,6 +226,9 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`md:hidden p-2 rounded-lg transition-all duration-300 ${
                 isScrolled 
@@ -242,7 +248,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
               ? 'bg-gradient-to-br from-blue-50/95 to-blue-100/95 border-blue-200/20'
               : 'bg-black/60 border-white/10'
           }`}>
-            <nav className="py-4 space-y-2">
+            <nav aria-label="Mobile" className="py-4 space-y-2">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href.startsWith('#') && pathname === '/');
                 const isExternalLink = item.href.startsWith('#');
@@ -269,7 +275,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                     {linkContent}
                   </a>
                 ) : (
-                  <Link key={item.name} href={item.href}>
+                  <Link key={item.name} href={item.href} aria-current={isActive ? 'page' : undefined}>
                     {linkContent}
                   </Link>
                 );
@@ -285,7 +291,7 @@ export default function Header({ isScrolled, nonSticky = false }: HeaderProps) {
                 {moreItems.map((item) => {
                   const isActive = pathname === item.href;
                   return (
-                    <Link key={item.name} href={item.href}>
+                    <Link key={item.name} href={item.href} aria-current={isActive ? 'page' : undefined}>
                       <span
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`block px-6 py-2 text-sm font-medium transition-all duration-300 ${
