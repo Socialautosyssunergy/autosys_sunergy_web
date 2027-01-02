@@ -295,7 +295,7 @@ const BottomNavigation: React.FC = () => {
                       <span className="text-sm font-medium">Call</span>
                     </a>
                     <a
-                      href="mailto:info@autosysindore.com"
+                      href="mailto:social@autosyssunergy.com"
                       className={`flex-1 flex items-center justify-center space-x-2 py-3 px-4 rounded-xl transition-all duration-200 active:scale-95 ${
                         isDay 
                           ? 'bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-100' 
