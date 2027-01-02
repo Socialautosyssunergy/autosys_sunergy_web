@@ -29,6 +29,31 @@ const PROOF = [
   { value: 'EPC + O&M', label: 'Design to maintenance', note: 'Plus panel & inverter distribution' },
 ];
 
+/**
+ * ItemList schema from the same REASONS array the page renders (no drift):
+ * the four in-house capabilities, each linked to its detail page. Verified
+ * proof only (28 listed projects / 8.59 MW computed from the project list).
+ */
+const uniqueJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': 'https://www.autosyssunergy.com/unique#reasons',
+  name: 'Why Businesses Choose Autosys Sunergy — Industrial & Commercial Solar, Indore',
+  description:
+    'Why factories, warehouses, hospitals and schools choose Autosys Sunergy Pvt. Ltd., Indore for industrial and commercial solar: in-house EPC, structure focus, panel and inverter distribution, and O&M/AMC. 28 listed projects, 8.59 MW combined listed capacity. Home rooftop solar is handled by sister company Autosys Indore (autosyssolar.com). Call 8818880540.',
+  url: 'https://www.autosyssunergy.com/unique',
+  isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+  publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+  numberOfItems: REASONS.length,
+  itemListElement: REASONS.map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: r.title,
+    description: r.desc,
+    url: `https://www.autosyssunergy.com${r.href}`,
+  })),
+};
+
 const DEALER_WA =
   'https://wa.me/918818880540?text=Hello%20Autosys%20Sunergy%2C%20I%20am%20a%20solar%20dealer%2Fvendor%20and%20want%20panel%2Finverter%20supply%20details.';
 
@@ -44,6 +69,7 @@ export default function UniquePage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(uniqueJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Why Autosys Sunergy"
