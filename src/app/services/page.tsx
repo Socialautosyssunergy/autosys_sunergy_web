@@ -164,6 +164,32 @@ export default function ServicesPage() {
         )}
       </section>
 
+      {/* All services index: every detail page linked in server HTML, not only the active tab.
+          Commercial/corporate variants were reachable only via sitemap before this. */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-label="All solar services">
+        <h2 className={`text-2xl font-black tracking-tight sm:text-3xl ${t.heading}`}>All solar services</h2>
+        <p className={`mt-2 max-w-2xl text-sm sm:text-base ${t.body}`}>
+          Industrial, commercial and corporate solar EPC from Autosys Sunergy, Indore — quote after survey. Call 8818880540.
+          Home rooftop solar is handled by our sister company Autosys Indore at autosyssolar.com.
+        </p>
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          {userTypes.map((ut) => (
+            <div key={ut.id}>
+              <h3 className={`font-bold ${t.heading}`}>{ut.label} solar</h3>
+              <ul className="mt-3 space-y-2">
+                {sortServices(getServicesByUserType(ut.id), 'recommended').map((service) => (
+                  <li key={service.id}>
+                    <Link href={`/services/${service.id}`} className="text-sm font-medium text-blue-600 underline-offset-2 hover:underline">
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Process */}
       <section className={`border-y ${isDay ? 'border-slate-200 bg-white' : 'border-white/10 bg-white/[0.03]'}`}>
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
@@ -205,7 +231,8 @@ export default function ServicesPage() {
                 {faq.question}
                 <ChevronDown className={`h-5 w-5 shrink-0 transition ${expandedFAQ === i ? 'rotate-180' : ''}`} />
               </button>
-              {expandedFAQ === i && <p className={`pb-5 text-sm leading-relaxed sm:text-base ${t.body}`}>{faq.answer}</p>}
+              {/* Answer stays in the DOM (hidden when collapsed) so crawlers/AEO read the same text the FAQ schema carries. */}
+              <p hidden={expandedFAQ !== i} className={`pb-5 text-sm leading-relaxed sm:text-base ${t.body}`}>{faq.answer}</p>
             </div>
           ))}
         </div>
