@@ -167,6 +167,32 @@ export default function ContactPage() {
           }),
         }}
       />
+      {/* Enquiry process as HowTo from the same NEXT_STEPS/SHARE_ITEMS the
+          page renders (no drift, no price/timeline claim — proposal is
+          sized from bill, load and roof after survey). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: 'How to get an industrial or commercial solar proposal from Autosys Sunergy, Indore',
+            description:
+              'Share facility type, monthly electricity bill, roof area and city; Autosys Sunergy sizes the plant and confirms scope after a site survey. Call/WhatsApp 8818880540. Home rooftop solar is handled by sister company AutoSys Indore at autosyssolar.com.',
+            supply: SHARE_ITEMS.map((item) => ({
+              '@type': 'HowToSupply',
+              name: item.title,
+            })),
+            step: NEXT_STEPS.map((s, i) => ({
+              '@type': 'HowToStep',
+              position: i + 1,
+              name: s.title,
+              text: s.desc,
+              url: 'https://www.autosyssunergy.com/contact',
+            })),
+          }),
+        }}
+      />
 
       <HeroBand
         eyebrow="Contact Autosys Sunergy"
