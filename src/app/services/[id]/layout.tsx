@@ -56,7 +56,10 @@ export default async function Layout(
     '@type': 'Service',
     '@id': `https://www.autosyssunergy.com/services/${service.id}#service`,
     name: service.title,
-    description: service.shortDesc,
+    // Same unique-description rule as the meta description above:
+    // shortDesc alone is shared across industrial/commercial/corporate
+    // variants, so prefix the segment title and add the enquiry phone.
+    description: `${service.title} in Indore: ${service.shortDesc} — Autosys Sunergy (industrial/commercial EPC, MP). Call 8818880540.`,
     serviceType: 'Industrial and commercial solar EPC',
     provider: { '@id': 'https://www.autosyssunergy.com/#organization' },
     areaServed: [

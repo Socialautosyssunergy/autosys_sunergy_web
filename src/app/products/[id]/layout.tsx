@@ -48,7 +48,9 @@ export default async function Layout(
   };
   // No offers/price/rating in schema: dealer rates are enquiry-only
   // (+91 8818880540) and no verified review data exists — schema must
-  // never claim what the page cannot prove.
+  // never claim what the page cannot prove. Demo/sample images are also
+  // excluded (same rule as OG image and sitemap): a placeholder must not
+  // be presented to search engines as the real product photo.
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -58,7 +60,7 @@ export default async function Layout(
     brand: { '@type': 'Brand', name: product.brand },
     model: product.model,
     category: product.category,
-    ...(product.image ? { image: product.image.startsWith('http') ? product.image : `https://www.autosyssunergy.com${product.image}` } : {}),
+    ...(product.image && !product.imageIsDemo ? { image: product.image.startsWith('http') ? product.image : `https://www.autosyssunergy.com${product.image}` } : {}),
     url: `https://www.autosyssunergy.com/products/${product.id}`,
   };
   return (
