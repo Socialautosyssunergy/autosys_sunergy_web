@@ -52,10 +52,10 @@ function PostCard({ post, theme, isDay }: { post: BlogPost; theme: PageTheme; is
       <Link href={`/blog/${post.slug.current}`} className="relative block overflow-hidden" aria-label={post.title}>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt={post.title} loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+          <img src={cover} alt={post.title} loading="lazy" decoding="async" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={PAGE_MEDIA.panel} alt="Close view of solar panel rows in warm sunlight" loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+          <img src={PAGE_MEDIA.panel} alt="Close view of solar panel rows in warm sunlight" loading="lazy" decoding="async" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
         )}
         {post.category?.name ? (
           <span className="absolute left-3 top-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-[13px] font-bold text-white backdrop-blur-sm">
@@ -175,6 +175,8 @@ export default function BlogListingContent({ posts, featuredPosts, categories }:
                   src={featuredCover || PAGE_MEDIA.panel}
                   alt={featured.title}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {featured.category?.name ? (

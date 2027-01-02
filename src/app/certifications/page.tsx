@@ -78,7 +78,7 @@ export default function CertificationsPage() {
         <div className="mt-10 grid overflow-hidden rounded-2xl bg-slate-900 shadow-sm lg:grid-cols-5">
           <div className="relative min-h-[240px] lg:col-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PAGE_MEDIA.monitoring} alt="Solar generation monitoring screens in a control room" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={PAGE_MEDIA.monitoring} alt="Solar generation monitoring screens in a control room" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
           </div>
           <div className="p-6 sm:p-8 lg:col-span-3">

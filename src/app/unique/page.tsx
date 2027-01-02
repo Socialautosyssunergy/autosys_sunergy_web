@@ -83,7 +83,7 @@ export default function UniquePage() {
             <article key={r.title} className={`group overflow-hidden ${CARD} ${t.card}`}>
               <div className="relative overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={r.image} alt={r.alt} loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img src={r.image} alt={r.alt} loading="lazy" decoding="async" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
               </div>
               <div className="p-6">

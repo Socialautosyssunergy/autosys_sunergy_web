@@ -61,7 +61,7 @@ export default function CsrPage() {
             <article key={f.title} className={`group overflow-hidden ${CARD} ${t.card}`}>
               <div className="relative overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.image} alt={f.alt} loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img src={f.image} alt={f.alt} loading="lazy" decoding="async" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
               </div>
               <div className="p-6">
@@ -95,7 +95,7 @@ export default function CsrPage() {
           </div>
           <div className="relative min-h-[240px] lg:col-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PAGE_MEDIA.commercialRooftop} alt="Commercial building rooftop with solar panels" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={PAGE_MEDIA.commercialRooftop} alt="Commercial building rooftop with solar panels" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
           </div>
         </div>

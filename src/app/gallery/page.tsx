@@ -73,7 +73,7 @@ export default function GalleryPage() {
             <article key={p.slug} className={`group overflow-hidden ${CARD} ${t.card}`}>
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.facilityImage} alt={`${p.client} facility, ${p.city}`} loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img src={p.facilityImage} alt={`${p.client} facility, ${p.city}`} loading="lazy" decoding="async" className="h-52 w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-[13px] font-bold text-white backdrop-blur-sm">
                   {formatCapacity(p.capacityKw)}
                 </span>
@@ -123,7 +123,7 @@ export default function GalleryPage() {
             <figure key={s.title} className={`group overflow-hidden ${CARD} ${t.card}`}>
               <div className="relative overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.image} alt={s.alt} loading="lazy" className="h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
+                <img src={s.image} alt={s.alt} loading="lazy" decoding="async" className="h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-slate-800">Generic illustration</span>
               </div>
               <figcaption className="p-5">

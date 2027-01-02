@@ -113,6 +113,7 @@ export function HeroBand({
         alt={imageAlt}
         className="absolute inset-0 h-full w-full object-cover"
         loading="eager"
+        fetchPriority="high"
         decoding="async"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-900/20" />
