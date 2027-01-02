@@ -4,6 +4,10 @@ import { allServices } from '@/data/services';
 import { allProjects } from '@/data/projects';
 import { allProducts } from '@/data/products';
 
+// Sanity edits/new posts must go live without a redeploy: hourly ISR
+// (the Sanity webhook is not configured on the new project, and fetch
+// calls carry no cache tags, so time-based revalidation is the route).
+export const revalidate = 3600;
 interface BlogPost { slug: string; _updatedAt?: string; publishDate?: string; coverImageUrl?: string; }
 const blogPostsQuery = `*[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] { "slug": slug.current, publishDate, _updatedAt, "coverImageUrl": coverImage.asset->url } | order(publishDate desc)`;
 // Image sitemap entries help Google Images/AEO discover the real photos on

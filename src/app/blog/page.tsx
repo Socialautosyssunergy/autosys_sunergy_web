@@ -4,6 +4,10 @@ import { blogPostsQuery, featuredBlogPostsQuery, categoriesQuery } from '@/lib/s
 import { BlogPost, Category } from '@/types/blog';
 import BlogListingContent from './BlogListingContent';
 
+// Sanity edits/new posts must go live without a redeploy: hourly ISR
+// (the Sanity webhook is not configured on the new project, and fetch
+// calls carry no cache tags, so time-based revalidation is the route).
+export const revalidate = 3600;
 // Generate metadata for SEO
 export const metadata: Metadata = {
   title: 'Industrial Solar Blog | Autosys Sunergy, Indore',

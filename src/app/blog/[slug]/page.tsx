@@ -5,6 +5,10 @@ import { singleBlogPostQuery } from '@/lib/sanity';
 import { BlogPost } from '@/types/blog';
 import BlogPostContent from './BlogPostContent';
 
+// Sanity edits/new posts must go live without a redeploy: hourly ISR
+// (the Sanity webhook is not configured on the new project, and fetch
+// calls carry no cache tags, so time-based revalidation is the route).
+export const revalidate = 3600;
 interface BlogPostPageProps {
   params: Promise<{
     slug: string;

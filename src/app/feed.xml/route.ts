@@ -1,5 +1,9 @@
 import { client } from '@/lib/sanity';
 
+// Sanity edits/new posts must go live without a redeploy: hourly ISR
+// (the Sanity webhook is not configured on the new project, and fetch
+// calls carry no cache tags, so time-based revalidation is the route).
+export const revalidate = 3600;
 // RSS feed for the industrial/commercial blog — feed readers and AEO
 // aggregators had no machine-readable article list to subscribe to.
 // Residential/home solar stays with sister company Autosys Indore
