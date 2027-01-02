@@ -223,6 +223,8 @@ const BottomNavigation: React.FC = () => {
                     More Options
                   </h3>
                   <button
+                    type="button"
+                    aria-label="Close more options"
                     onClick={() => setIsMoreOpen(false)}
                     className={`p-2 rounded-full transition-colors duration-200 ${
                       isDay 
@@ -241,6 +243,7 @@ const BottomNavigation: React.FC = () => {
                       <Link
                         key={item.name}
                         href={item.href}
+                        aria-current={isItemActive ? 'page' : undefined}
                         onClick={() => setIsMoreOpen(false)}
                         className={`group flex flex-col items-center p-3 rounded-2xl transition-all duration-200 hover:scale-105 active:scale-95 ${
                           isItemActive
@@ -313,7 +316,8 @@ const BottomNavigation: React.FC = () => {
         )}
 
         {/* Bottom Navigation Bar */}
-        <nav 
+        <nav
+          aria-label="Mobile"
           className={`more-menu-container fixed bottom-0 left-0 right-0 z-50 bottom-nav-container transition-all duration-300 ease-in-out ${
             isVisible ? 'translate-y-0' : 'translate-y-full'
           }`}
@@ -333,6 +337,10 @@ const BottomNavigation: React.FC = () => {
                   return (
                     <button
                       key={item.name}
+                      type="button"
+                      aria-haspopup="true"
+                      aria-expanded={isMoreOpen}
+                      aria-label="More options"
                       onClick={handleMoreClick}
                       className={`group bottom-nav-item flex flex-col items-center justify-center min-w-[60px] h-12 rounded-xl transition-all duration-200 active:scale-95 ${
                         isItemActive
@@ -367,6 +375,7 @@ const BottomNavigation: React.FC = () => {
                     <Link
                       key={item.name}
                       href={item.href}
+                      aria-current={isItemActive ? 'page' : undefined}
                       className={`group bottom-nav-item flex flex-col items-center justify-center min-w-[60px] h-12 rounded-xl transition-all duration-200 active:scale-95 ${
                         isItemActive
                           ? `${item.bgColor} ${item.activeColor} shadow-sm`
