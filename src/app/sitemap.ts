@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/products', 0.8, 'weekly'], ['/about', 0.8, 'monthly'], ['/contact', 0.8, 'monthly'],
     ['/blog', 0.7, 'weekly'], ['/certifications', 0.6, 'monthly'], ['/gallery', 0.6, 'monthly'],
     ['/careers', 0.5, 'monthly'], ['/csr', 0.4, 'monthly'], ['/unique', 0.5, 'monthly'],
-    ['/privacy', 0.3, 'yearly'], ['/terms', 0.3, 'yearly'],
+    ['/privacy', 0.3, 'yearly'], ['/terms', 0.3, 'yearly'], ['/sitemap', 0.3, 'monthly'],
   ];
   const staticPages = pages.map(([path, priority, changeFrequency]) => ({
     url: `${baseUrl}${path}`, lastModified: CONTENT_UPDATED, changeFrequency, priority,

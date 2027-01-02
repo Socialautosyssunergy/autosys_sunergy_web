@@ -70,10 +70,16 @@ export const metadata: Metadata = {
 async function getBlogData() {
   try {
     // Fetch all blog posts
-    const posts: BlogPost[] = await client.fetch(blogPostsQuery);
+    const allPosts: BlogPost[] = await client.fetch(blogPostsQuery);
+    // Junk/placeholder Sanity posts stay out of the listing and its
+    // ItemList schema, same gate as sitemap.xml and feed.xml; a
+    // placeholder post must never be presented as a real guide.
+    const junkSlugs = new Set(['title', 'test', 'untitled', 'hello-world']);
+    const posts = allPosts.filter((post) => post.slug?.current && !junkSlugs.has(post.slug.current.toLowerCase()));
     
     // Fetch featured posts
-    const featuredPosts: BlogPost[] = await client.fetch(featuredBlogPostsQuery);
+    const allFeatured: BlogPost[] = await client.fetch(featuredBlogPostsQuery);
+    const featuredPosts = allFeatured.filter((post) => post.slug?.current && !junkSlugs.has(post.slug.current.toLowerCase()));
     
     // Fetch categories
     const categories: Category[] = await client.fetch(categoriesQuery);
@@ -100,8 +106,8 @@ export default async function BlogPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Autosys Sunergy Solar Energy Blog',
-    description: 'Expert insights on solar energy, installation guides, maintenance tips, and industry updates.',
+    name: 'Industrial & Commercial Solar Blog | Autosys Sunergy, Indore',
+    description: 'Industrial and commercial solar guides for Madhya Pradesh by Autosys Sunergy Pvt. Ltd., Indore — factory plant sizing and cost factors, net metering, AMC and dealer supply. Home rooftop solar belongs to sister company Autosys Indore (autosyssolar.com). Call +91 88188 80540.',
     url: 'https://www.autosyssunergy.com/blog',
     publisher: {
       '@type': 'Organization',
