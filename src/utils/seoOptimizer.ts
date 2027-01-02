@@ -183,11 +183,47 @@ export class SEOOptimizer {
     };
 
     switch (type) {
-      case 'LocalBusiness':
+      case 'LocalBusiness': {
+        // Callers pass `industry`/`services`, which are not schema.org
+        // LocalBusiness properties; emitting them verbatim gave crawlers
+        // invalid fields and no machine-readable offer list. Convert the
+        // same rendered service names into hasOfferCatalog/knowsAbout and
+        // drop the invalid keys. Telephone/email/areaServed/opening hours
+        // were also missing at entity level (phone sat only inside
+        // contactPoint), weakening call/AEO entity signals sitewide.
+        const { industry: _industry, services, ...entityData } = data;
+        const serviceNames = Array.isArray(services)
+          ? services.filter((s): s is string => typeof s === 'string')
+          : [];
         return {
           ...baseOrganization,
           '@type': 'LocalBusiness',
+          telephone: '+91-8818880540',
+          email: 'social@autosyssunergy.com',
           priceRange: '₹₹₹',
+          areaServed: [
+            { '@type': 'City', name: 'Indore' },
+            { '@type': 'State', name: 'Madhya Pradesh' },
+          ],
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '09:00',
+            closes: '18:00',
+          },
+          ...(serviceNames.length
+            ? {
+                knowsAbout: serviceNames,
+                hasOfferCatalog: {
+                  '@type': 'OfferCatalog',
+                  name: 'Industrial & Commercial Solar Services',
+                  itemListElement: serviceNames.map((name) => ({
+                    '@type': 'Offer',
+                    itemOffered: { '@type': 'Service', name },
+                  })),
+                },
+              }
+            : {}),
           // Address-based map link (there is no separate Autosys Sunergy
           // Google Business Profile; a brand search lands on sister
           // company AutoSys Indore). No geo coordinates until the exact
@@ -195,8 +231,9 @@ export class SEOOptimizer {
           // in LocalBusiness schema reinforce a wrong map location.
           hasMap: 'https://maps.google.com/?q=A-1%2FC%2C+Pologround+Industrial+Area%2C+Indore%2C+Madhya+Pradesh+452015',
           openingHours: 'Mo-Sa 09:00-18:00',
-          ...data,
+          ...entityData,
         };
+      }
 
       case 'Product':
         return {
