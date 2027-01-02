@@ -173,6 +173,17 @@ const nextConfig: NextConfig = {
   // Redirects for SEO
   async redirects() {
     return [
+      // Canonical host: www is the indexed host (canonicals, sitemap and
+      // Search Console property all use www). The bare domain was serving
+      // the full site with no redirect, splitting signals across two hosts.
+      // permanent:true is a 308 in Next.js, so POSTs (enquiry forms) keep
+      // their method and body — no lead loss.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'autosyssunergy.com' }],
+        destination: 'https://www.autosyssunergy.com/:path*',
+        permanent: true,
+      },
       // Redirect old URLs to new structure
       {
         source: '/home',
