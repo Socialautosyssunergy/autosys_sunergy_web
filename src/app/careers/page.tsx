@@ -189,6 +189,20 @@ export default function CareersPage() {
   return (
     <div className={`min-h-screen ${t.bg}`}>
       <Header isScrolled={isScrolled} nonSticky={true} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
+          }),
+        }}
+      />
 
       <HeroBand
         eyebrow="Careers at Autosys Sunergy"
@@ -403,7 +417,7 @@ export default function CareersPage() {
                     {faq.q}
                     <ChevronDown className={`h-5 w-5 shrink-0 text-blue-600 transition ${openFaq === i ? 'rotate-180' : ''}`} />
                   </button>
-                  {openFaq === i ? <p className={`${BODY} pb-5 ${t.body}`}>{faq.a}</p> : null}
+                  <p className={`${BODY} pb-5 ${t.body}`} hidden={openFaq !== i}>{faq.a}</p>
                 </div>
               ))}
             </div>
