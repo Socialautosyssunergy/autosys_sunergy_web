@@ -21,7 +21,7 @@ import {
 import Header from '@/components/home/Header';
 import Footer from '@/components/home/Footer';
 import { useTheme } from '@/contexts/ThemeContext';
-import { productCategories } from '@/data/products';
+import { allProducts, productCategories } from '@/data/products';
 import type { Product, ProductCategory } from '@/data/products/types';
 import { getProductsWithFallback } from '@/lib/sanityCatalog';
 import {
@@ -81,10 +81,18 @@ function specChips(product: Product): string[] {
 export default function ProductsPage() {
   const { isDay } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<ProductCategory[]>([]);
-  const [brands, setBrands] = useState<string[]>([]);
+  // Seed with the static verified catalogue so the prerendered HTML
+  // already contains every product card and internal link for crawlers
+  // and AEO engines; the Sanity fetch below still refreshes the list
+  // after mount (published Sanity products win, empty/error keeps this).
+  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState<Product[]>(allProducts);
+  const [categories, setCategories] = useState<ProductCategory[]>(
+    productCategories.filter((category) => category.totalProducts > 0)
+  );
+  const [brands, setBrands] = useState<string[]>(
+    Array.from(new Set(allProducts.map((p) => p.brand).filter(Boolean))).sort()
+  );
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -647,15 +655,20 @@ export default function ProductsPage() {
         )}
 
         <p className={`mt-6 text-center text-[13px] ${muted}`}>
-          Trading / bulk supply only. Need a home or commercial rooftop
-          installation? See our{' '}
+          Trading / bulk supply only. For a commercial or industrial
+          rooftop installation, see our{' '}
           <Link href="/services" className="font-semibold text-blue-700 hover:underline">
             Services
-          </Link>{' '}
-          or{' '}
-          <Link href="/contact" className="font-semibold text-blue-700 hover:underline">
-            contact us
           </Link>
+          . Home rooftop solar is handled by our sister company{' '}
+          <a
+            href="https://www.autosyssolar.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-700 hover:underline"
+          >
+            Autosys Indore (autosyssolar.com)
+          </a>
           .
         </p>
       </main>
@@ -748,7 +761,7 @@ export default function ProductsPage() {
                 ],
                 [
                   'I need a rooftop system for my home or business, not bulk material. Where do I go?',
-                  'This page is only for trading / bulk supply. For installation, see our Services page or contact us and the requirement will be routed correctly.',
+                  'This page is only for trading / bulk supply. For a commercial or industrial rooftop system, see our Services page. Home rooftop solar and PM Surya Ghar subsidy enquiries are handled by our sister company Autosys Indore at autosyssolar.com.',
                 ],
               ].map(([question, answer]) => (
                 <details
