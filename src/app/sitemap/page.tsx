@@ -10,6 +10,9 @@ import {
   BODY, CARD, CONTAINER, CallButton, CtaBand, HeroBand, OutlineLink, PAGE_MEDIA,
   SECTION, SectionHead, WhatsAppButton, pageTheme,
 } from '@/components/pages/design';
+import { allServices } from '@/data/services';
+import { allProducts } from '@/data/products';
+import { allProjects, formatCapacity } from '@/data/projects';
 
 /** HTML sitemap (redesign batch 3, 2027-01-01): grouped link cards. */
 const GROUPS = [
@@ -59,6 +62,27 @@ const GROUPS = [
     links: [
       { name: 'AutoSys Indore (Home Solar)', href: 'https://www.autosyssolar.com', description: 'Home rooftop solar & PM Surya Ghar subsidy' },
     ],
+  },
+];
+
+/** Detail pages from the same arrays sitemap.xml submits (no drift):
+ *  every service/product/project page is one click from here, so crawl
+ *  depth stays shallow for search and AI engines. */
+const DEEP = [
+  {
+    category: 'All Service Pages', icon: Briefcase,
+    links: allServices.map((s) => ({ name: s.title, href: `/services/${s.id}` })),
+  },
+  {
+    category: 'All Product Pages', icon: Package,
+    links: allProducts.map((p) => ({ name: p.title, href: `/products/${p.id}` })),
+  },
+  {
+    category: 'All Project Pages', icon: Images,
+    links: allProjects.map((p) => ({
+      name: `${p.client} — ${formatCapacity(p.capacityKw)}, ${p.city}`,
+      href: `/projects/${p.slug}`,
+    })),
   },
 ];
 
@@ -130,6 +154,32 @@ export default function SitemapPage() {
           ))}
         </div>
 
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {DEEP.map((g) => (
+            <div key={g.category} className={`${CARD} ${t.card} p-6`}>
+              <div className="flex items-center gap-3">
+                <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
+                  <g.icon className="h-5 w-5" />
+                </span>
+                <h2 className={`text-lg font-black tracking-tight ${t.heading}`}>{g.category}</h2>
+              </div>
+              <ul className="mt-5 space-y-1">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className={`flex min-h-[44px] items-center justify-between gap-3 rounded-lg px-3 py-2 text-[14px] font-semibold transition ${isDay ? 'text-slate-700 hover:bg-blue-50 hover:text-blue-700' : 'text-slate-200 hover:bg-white/5 hover:text-white'}`}
+                    >
+                      <span>{l.name}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-blue-600" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
         <div className={`mt-10 ${CARD} ${t.card} p-6 sm:p-8`}>
           <div className="flex items-center gap-3">
             <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${t.iconChip}`}>
@@ -151,8 +201,8 @@ export default function SitemapPage() {
           </div>
           <p className={`mt-5 flex items-start gap-2 ${BODY} ${t.body}`}>
             <FileText className="mt-1 h-4 w-4 shrink-0 text-blue-600" />
-            Looking for a specific service or product page? Start from All Services or All Products above — every
-            detail page is linked from those listings.
+            Looking for a specific service, product or project page? Every detail page is linked directly above —
+            home rooftop solar stays with our sister company AutoSys Indore at autosyssolar.com, call 8818880540.
           </p>
         </div>
       </section>
