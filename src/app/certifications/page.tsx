@@ -29,6 +29,26 @@ const STEPS = [
   { step: '03', title: 'Proposal with documents attached', desc: 'Your site-specific proposal carries the company documents your team needs to approve us as a vendor.' },
 ];
 
+// ItemList built from the same DOCUMENTS array the page renders, so the
+// structured data can never claim a document the visible page does not.
+// No certificate/empanelment is named here — verified-only rule above.
+const documentsJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': 'https://www.autosyssunergy.com/certifications#documents',
+  name: 'Autosys Sunergy vendor-registration documents',
+  description:
+    'Documents Autosys Sunergy (industrial and commercial solar EPC, Indore) shares at proposal and vendor-registration stage. Home rooftop solar stays with sister company AutoSys Indore (autosyssolar.com). Call 8818880540.',
+  url: 'https://www.autosyssunergy.com/certifications',
+  numberOfItems: DOCUMENTS.length,
+  itemListElement: DOCUMENTS.map((doc, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: doc.title,
+    description: `${doc.desc} ${doc.when}.`,
+  })),
+};
+
 export default function CertificationsPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDay } = useTheme();
@@ -41,6 +61,7 @@ export default function CertificationsPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(documentsJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Certifications & Approvals"
