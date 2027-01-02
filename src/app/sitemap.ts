@@ -19,7 +19,7 @@ const absoluteImage = (src?: string): string[] =>
 const baseUrl = 'https://www.autosyssunergy.com';
 // Stable content date: lastModified = crawl time on every request is false
 // freshness and teaches Google to ignore the field. Bump when content changes.
-const CONTENT_UPDATED = new Date('2027-01-01T00:00:00+05:30');
+const CONTENT_UPDATED = new Date('2027-01-02T00:00:00+05:30');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Array<[string, number, MetadataRoute.Sitemap[number]['changeFrequency']]> = [
