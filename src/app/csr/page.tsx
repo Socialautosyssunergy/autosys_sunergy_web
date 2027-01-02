@@ -23,6 +23,31 @@ const FOCUS = [
   { icon: Leaf, image: PAGE_MEDIA.cleaning, alt: 'Technician cleaning solar panels on a rooftop plant', title: 'Responsible site practice', desc: 'Responsible material handling and site cleanliness during installation and every O&M visit after commissioning.' },
 ];
 
+/**
+ * ItemList schema from the same FOCUS array the page renders (no drift):
+ * the four responsibility focus areas. No initiative, date or number is
+ * claimed — verified-only rule, same as the visible page.
+ */
+const csrJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': 'https://www.autosyssunergy.com/csr#focus-areas',
+  name: 'Responsibility & Community — Autosys Sunergy, Industrial & Commercial Solar, Indore',
+  description:
+    'Responsibility focus areas of Autosys Sunergy Pvt. Ltd., Indore for industrial and commercial solar in Madhya Pradesh: safe work at industrial sites, local employment and training, solar awareness, and responsible site practice. Community initiatives are published only when verified. Home rooftop solar is handled by sister company Autosys Indore (autosyssolar.com). Call 8818880540.',
+  url: 'https://www.autosyssunergy.com/csr',
+  isPartOf: { '@id': 'https://www.autosyssunergy.com/#website' },
+  publisher: { '@id': 'https://www.autosyssunergy.com/#organization' },
+  numberOfItems: FOCUS.length,
+  itemListElement: FOCUS.map((f, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: f.title,
+    description: f.desc,
+    url: 'https://www.autosyssunergy.com/csr',
+  })),
+};
+
 export default function CsrPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const { isDay } = useTheme();
@@ -35,6 +60,7 @@ export default function CsrPage() {
 
   return (
     <div className={`min-h-screen ${t.bg}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(csrJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
       <HeroBand
         eyebrow="Responsibility & Community"
