@@ -295,6 +295,11 @@ export default function ProductsPage() {
     </>
   );
 
+  // Demo media must be labelled in alt text too, not only by the visible
+  // badge — image search/AEO must not read a demo image as the real product.
+  const productImageAlt = (product: Product) =>
+    (product.imageIsDemo ?? true) ? `${product.title} (demo media)` : product.title;
+
   const cardBody = (product: Product) => (
     <>
       <p className={`text-[13px] font-semibold uppercase tracking-wider ${muted}`}>
@@ -338,7 +343,7 @@ export default function ProductsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.image}
-          alt={product.title}
+          alt={productImageAlt(product)}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04] sm:p-6"
@@ -364,7 +369,7 @@ export default function ProductsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={product.image}
-          alt={product.title}
+          alt={productImageAlt(product)}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-contain p-5 transition-transform duration-300 group-hover:scale-[1.04]"
@@ -429,7 +434,7 @@ export default function ProductsPage() {
                 <button key={category.id} type="button" aria-pressed={active}
                   onClick={() => { setSelectedCategory(active ? 'all' : category.id); document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' }); }}
                   className={`group relative overflow-hidden rounded-2xl text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${active ? 'ring-4 ring-blue-600/40' : ''}`}>
-                  <img src={img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
+                  <img src={img} alt={`${category.label} — Autosys Sunergy, Indore`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]" />
                   <span className="absolute inset-0 bg-gradient-to-t from-slate-950/88 via-slate-950/35 to-transparent" />
                   <span className="relative flex min-h-[168px] flex-col justify-end p-5">
                     <span className="inline-flex w-fit rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold text-white ring-1 ring-white/25 backdrop-blur-sm">{category.totalProducts} product lines</span>
