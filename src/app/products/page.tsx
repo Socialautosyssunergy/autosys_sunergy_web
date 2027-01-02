@@ -53,6 +53,39 @@ const CATEGORY_LABELS: Record<string, string> = {
   monitoring: 'Monitoring',
 };
 
+// Single source for the visible Dealer Enquiry FAQs and the FAQPage schema
+// below, so the structured data can never drift from what visitors read.
+// Home rooftop stays with sister company Autosys Indore (autosyssolar.com);
+// this page is commercial/industrial trading supply only. Phone 8818880540.
+const DEALER_FAQS: [string, string][] = [
+  [
+    'How is bulk pricing decided?',
+    'Pricing is on request and depends on the product, quantity and delivery city. Share those three details on WhatsApp or the contact form and the current rate is confirmed on your enquiry.',
+  ],
+  [
+    'Is stock available right now?',
+    'Stock position changes with orders, so it is not published here. Ask on WhatsApp with the product and quantity and availability is confirmed on your enquiry before you commit.',
+  ],
+  [
+    'Which areas do you supply to?',
+    'This trading supply is aimed at dealers, installers and EPC companies in Madhya Pradesh. Delivery feasibility and terms for your specific city are confirmed on enquiry.',
+  ],
+  [
+    'I need a rooftop system for my home or business, not bulk material. Where do I go?',
+    'This page is only for trading / bulk supply. For a commercial or industrial rooftop system, see our Services page. Home rooftop solar and PM Surya Ghar subsidy enquiries are handled by our sister company Autosys Indore at autosyssolar.com.',
+  ],
+];
+
+const dealerFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: DEALER_FAQS.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+
 type SortKey = 'featured' | 'capacity-desc' | 'capacity-asc' | 'name-asc' | 'name-desc';
 
 /** Numeric capacity for sorting: "5 kW" -> 5000, "720 Wp" -> 720, range -> upper value. */
@@ -348,6 +381,7 @@ export default function ProductsPage() {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${page}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dealerFaqJsonLd) }} />
       <Header isScrolled={isScrolled} nonSticky={true} />
 
       {/* ---------- Hero + category / brand cards + distributor trust ---------- */}
@@ -746,24 +780,7 @@ export default function ProductsPage() {
               Dealer Enquiry FAQs
             </h2>
             <div className="mt-6 space-y-3">
-              {[
-                [
-                  'How is bulk pricing decided?',
-                  'Pricing is on request and depends on the product, quantity and delivery city. Share those three details on WhatsApp or the contact form and the current rate is confirmed on your enquiry.',
-                ],
-                [
-                  'Is stock available right now?',
-                  'Stock position changes with orders, so it is not published here. Ask on WhatsApp with the product and quantity and availability is confirmed on your enquiry before you commit.',
-                ],
-                [
-                  'Which areas do you supply to?',
-                  'This trading supply is aimed at dealers, installers and EPC companies in Madhya Pradesh. Delivery feasibility and terms for your specific city are confirmed on enquiry.',
-                ],
-                [
-                  'I need a rooftop system for my home or business, not bulk material. Where do I go?',
-                  'This page is only for trading / bulk supply. For a commercial or industrial rooftop system, see our Services page. Home rooftop solar and PM Surya Ghar subsidy enquiries are handled by our sister company Autosys Indore at autosyssolar.com.',
-                ],
-              ].map(([question, answer]) => (
+              {DEALER_FAQS.map(([question, answer]) => (
                 <details
                   key={question}
                   className={`group rounded-2xl border px-5 py-3 ${
